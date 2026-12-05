@@ -135,14 +135,7 @@ Output (general solution): a n = c₁*2^n + c₂*3^n
 `a n = -1 + 2 * 2 ^ n` for every `n`. -/
 theorem rsolve_closed_form (a : ℕ → ℝ) (h : ∀ n, a (n + 1) = 2 * a n + 1) (h₀ : a 0 = 1) :
     ∀ n, a n = -1 + 2 * 2 ^ n := by
-  intro n
-  induction n with
-  | zero =>
-    rw [h₀]
-    norm_num
-  | succ n ih =>
-    rw [h, ih]
-    ring
+  cas
 
 /--
 info: 'CAS.Examples.Reference.Sums.rsolve_closed_form' depends on axioms: [propext,

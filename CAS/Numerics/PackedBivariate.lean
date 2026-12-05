@@ -75,6 +75,13 @@ for the same integral after subdivision.
 The rows are polynomials on the unit square in the monomial basis; a factor that is not a
 polynomial (the phase slope of a logarithmic radial phase) needs a polynomial enclosure with a
 remainder. The partial derivatives are computed slot by slot.
+
+## References
+
+* David Harvey, "Faster polynomial multiplication via multipoint Kronecker substitution",
+  *Journal of Symbolic Computation* 44 (2009), no. 10, pp. 1502-1510,
+  <https://doi.org/10.1016/j.jsc.2009.05.004>. The Kronecker substitution, used here in two
+  variables.
 -/
 
 @[expose] public section

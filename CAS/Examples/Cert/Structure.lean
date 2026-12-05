@@ -18,8 +18,10 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 ## Motivation
 
-The hypothesis of a computer-assisted theorem, such as `CellLayerSystem.CellSystemCondition` of
-BlowupZoo's Navier-Stokes statement, is a structure of conditions on data: relations between
+The hypothesis of a computer-assisted theorem, such as
+`Breakdown.CellLayerSystem.CellSystemCondition` of BlowupZoo's statement of the unforced
+Navier-Stokes blowup (`ComparatorChallenges/NavierStokesUnforced/CellLayerChallenge.lean`,
+<https://github.com/lean-dojo/BlowupZoo>), is a structure of conditions on data: relations between
 numbers, bounds at every point of an interval or a box, bounds on polynomials, and facts that
 no finite computation decides, such as an integral or a regularity statement. For given data,
 what does the framework close, what does it leave, and how is a checker for such a structure
@@ -55,14 +57,13 @@ pairs of entries and `Check.onCover` for a field on an interval that is checked 
 field is one application of `holds_closed` or `rel_of_ratTest`. `check` uses the combinators of
 [Check](../../Cert/Check.lean) with `Cond.holds_of_run` ([Cond](../../Cert/Cond.lean)) at every
 leaf, and `exists_cell` for the cover. The listing is that of
-[Leaves](../../Cert/Leaves.lean). The NSCert checker of BlowupZoo runs its `nscert_reduce` on a
-structure of the same shape.
+[Leaves](../../Cert/Leaves.lean).
 
 ## Scope
 
-The data are invented. `CellLayerSystem.CellSystemCondition` has 3,007 leaves and data of seven
-kinds; its fields about integrals and about the definitions of its own package need bridge
-theorems that are not part of this library.
+The data are invented. `CellLayerSystem.CellSystemCondition` takes data of seven kinds, and most
+of its fifteen fields are structures of conditions again. Its fields about integrals and about
+the definitions of its own package need bridge theorems that are not part of this library.
 -/
 
 set_option linter.hashCommand false

@@ -59,7 +59,7 @@ the kernel checks it, so everything the ranges compute is defined here, in the m
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, 2026, <https://github.com/lean-dojo/FloatLib>. We use its elementary
+  Arithmetic in Lean*, v4.3.0, 2026, <https://github.com/lean-dojo/FloatLib>. We use its elementary
   table, its exact reciprocal and power, and its enclosure of `π`.
 * Siegfried M. Rump, "Verification methods: Rigorous results using floating-point arithmetic",
   *Acta Numerica* 19 (2010), pp. 287-449, <https://doi.org/10.1017/S096249291000005X>.

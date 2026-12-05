@@ -61,8 +61,8 @@ choice only affects sharpness.
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, 2026, <https://github.com/lean-dojo/FloatLib>. We use its affine models
-  and `Expr.containsReal_affineRange?`.
+  Arithmetic in Lean*, v4.3.0, 2026, <https://github.com/lean-dojo/FloatLib>. We use its affine
+  models and `Expr.containsReal_affineRange?`.
 -/
 
 @[expose] public section

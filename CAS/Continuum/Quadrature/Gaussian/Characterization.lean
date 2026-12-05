@@ -13,12 +13,15 @@ public import CAS.Continuum.Quadrature.Gaussian.Weighted
 
 For `n > 0` and a continuous weight that is positive on `[a, b]`, `a < b`, exactness through
 degree `2n - 1` determines the nodes and weights up to reindexing. The weight at a node is the
-integral of that node's cardinal polynomial (`weights_eq_interpolatoryWeight`), and the nodal
-polynomial is orthogonal to every polynomial of degree below `n` (`nodal_orthogonal`), hence,
-for such a weight, equal to the monic orthogonal polynomial of `Orthogonal`
-(`nodal_eq_integralOrthogonalPolynomial`). So independently constructed rules, such
-as the explicit Legendre rules, have the same nodal polynomials as the rules built by
-projection.
+integral of that node's cardinal polynomial (`GaussianRule.weights_eq_interpolatoryWeight`), and
+the nodal polynomial is orthogonal to every polynomial of degree below `n`
+(`GaussianRule.nodal_orthogonal`), hence, for such a weight, equal to the monic orthogonal
+polynomial of `Orthogonal` (`GaussianRule.nodal_eq_integralOrthogonalPolynomial`). The same holds
+for a weight on any interval, finite or infinite: the nodal polynomial of a `Weight.Rule` with `n`
+nodes is the monic orthogonal polynomial of the weight
+(`Weight.Rule.nodal_eq_orthogonalPolynomial`), so its nodes are the roots of that polynomial.
+So independently constructed rules, such as the explicit Legendre rules, have the same nodal
+polynomials as the rules built by projection.
 
 ## References
 
@@ -31,12 +34,14 @@ projection.
 
 @[expose] public section
 
-namespace CAS.Continuum.GaussianRule
+namespace CAS.Continuum
 
 open Polynomial Set
 open scoped BigOperators
 
 noncomputable section
+
+namespace GaussianRule
 
 variable {a b : ℝ} {w : ℝ → ℝ} {hw : ContinuousOn w (uIcc a b)} {n : ℕ}
 
@@ -56,20 +61,11 @@ theorem weights_eq_interpolatoryWeight (rule : GaussianRule a b w hw n)
   simpa [interpolatoryWeight, Lagrange.eval_basis_self hinj (Finset.mem_univ i)] using h
 
 /-- The nodal polynomial of a Gaussian rule is orthogonal to every polynomial `q` of degree
-below `n`. The product has degree below `2n` and vanishes at every node, so its rule value,
-and hence its integral, is zero. -/
+below `n`, by `nodal_orthogonal_of_exact`. -/
 theorem nodal_orthogonal (rule : GaussianRule a b w hw n)
     (q : ℝ[X]) (hq : q.degree < n) :
-    polynomialIntegral a b w hw (Lagrange.nodal Finset.univ rule.nodes * q) = 0 := by
-  by_cases hq0 : q = 0
-  · simp [hq0]
-  have hqd : q.natDegree < n := (natDegree_lt_iff_degree_lt hq0).mpr hq
-  have hdegree : (Lagrange.nodal Finset.univ rule.nodes * q).natDegree < 2 * n := by
-    have hd : (Lagrange.nodal Finset.univ rule.nodes).natDegree = n := by
-      simp [Lagrange.natDegree_nodal]
-    exact (natDegree_mul_le).trans_lt (by rw [hd]; omega)
-  rw [← rule.exact _ hdegree]
-  exact Finset.sum_eq_zero fun i _ ↦ by simp [Lagrange.eval_nodal_at_node (Finset.mem_univ i)]
+    polynomialIntegral a b w hw (Lagrange.nodal Finset.univ rule.nodes * q) = 0 :=
+  nodal_orthogonal_of_exact _ rule.nodes rule.weights rule.exact q hq
 
 /-- The nodal polynomial of any Gaussian rule with `n` nodes for a continuous positive weight
 is the monic orthogonal polynomial of degree `n`, by `orthogonalPolynomial_unique`. -/
@@ -81,5 +77,17 @@ theorem nodal_eq_integralOrthogonalPolynomial (rule : GaussianRule a b w hw n)
     (polynomialIntegral_square_pos hab w hw hwpos) n _ Lagrange.nodal_monic
     (by simp [Lagrange.degree_nodal]) rule.nodal_orthogonal
 
+end GaussianRule
+
+/-- The nodal polynomial of any Gaussian rule with `n` nodes for a weight on `S` is the monic
+orthogonal polynomial of degree `n` of the weight, by `orthogonalPolynomial_unique`: it is monic of
+degree `n` and orthogonal to lower degrees by `nodal_orthogonal_of_exact`. -/
+theorem Weight.Rule.nodal_eq_orthogonalPolynomial {S : Set ℝ} {w : ℝ → ℝ} {hw : Weight S w}
+    {n : ℕ} (rule : hw.Rule n) :
+    Lagrange.nodal Finset.univ rule.nodes = hw.orthogonalPolynomial n :=
+  orthogonalPolynomial_unique hw.integral hw.integral_square_pos n _ Lagrange.nodal_monic
+    (by simp [Lagrange.degree_nodal])
+    (nodal_orthogonal_of_exact _ rule.nodes rule.weights rule.exact)
+
 end
-end CAS.Continuum.GaussianRule
+end CAS.Continuum

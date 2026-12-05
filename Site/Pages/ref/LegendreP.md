@@ -4,7 +4,7 @@ kind = "call"
 title = "LegendreP"
 summary = "The Legendre polynomial $P_n$ in monomials, proved at every real $x$, and its exact values at rational points."
 calls = ["LegendreP"]
-see_also = ["ChebyshevT", "HermiteHe", "BernoulliB", "expand", "N"]
+see_also = ["ChebyshevT", "HermiteHe", "JacobiP", "GegenbauerC", "BernoulliB", "expand", "N"]
 guide = "special-functions"
 tutorials = ["proving"]
 +++

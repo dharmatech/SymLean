@@ -30,6 +30,13 @@ the dictionary (`GaussianRule.toNodalRule`) has two consequences.
 The remainder formula is also restated with the monic orthogonal polynomial in place of the
 nodal polynomial (`GaussianRule.remainder_orthogonal`).
 
+For a weight `w` on an interval `S`, finite or infinite (`Weight`), the same holds with the
+integral over `S`. If `S` lies in a compact interval `[a, b]`, every sequence of rules with `n + 1`
+nodes converges to `∫_S f w` for every `f` continuous on `[a, b]` (`Weight.Rule.tendsto_value`),
+by the Pólya-Steklov theorem `NodalRule.tendsto_eval_setIntegral_of_positive` for an integrable
+weight. The remainder with the monic orthogonal polynomial `pₙ` of the weight holds on every `S`,
+bounded or not (`Weight.Rule.remainder_orthogonal`).
+
 ## Implementation notes
 
 `GaussianRule.toNodalRule` keeps what the theory of positive rules needs: the nodes, the
@@ -154,6 +161,40 @@ theorem remainder_orthogonal (hab : a < b) (hwpos : ∀ x ∈ Icc a b, 0 < w x) 
   exact rule.remainder hwpos hn hf
 
 end GaussianRule
+
+namespace Weight.Rule
+
+variable {S : Set ℝ} {w : ℝ → ℝ} {hw : Weight S w}
+
+/-- Every sequence of Gaussian rules for a weight `w` on a set `S` inside a compact interval
+`[a, b]`, the `n`-th with `n + 1` nodes, converges to `∫_S f w` for every `f` continuous on
+`[a, b]`. The rules are positive with nodes in `[a, b]`, and the `n`-th is exact to degree
+`2n + 1`, so this is the Pólya-Steklov theorem `NodalRule.tendsto_eval_setIntegral_of_positive`. -/
+theorem tendsto_value {a b : ℝ} (hS : S ⊆ Icc a b) (rules : ∀ n : ℕ, hw.Rule (n + 1))
+    {f : ℝ → ℝ} (hf : ContinuousOn f (Icc a b)) :
+    Tendsto (fun n ↦ (rules n).value f) atTop (𝓝 (∫ x in S, f x * w x)) := by
+  have hdeg : Tendsto (fun n : ℕ ↦ 2 * (n + 1) - 1) atTop atTop :=
+    tendsto_atTop_mono (fun n ↦ show n ≤ 2 * (n + 1) - 1 by omega) tendsto_id
+  exact NodalRule.tendsto_eval_setIntegral_of_positive
+    (Q := fun n ↦ ⟨n + 1, (rules n).nodes, (rules n).weights⟩) hS hw.measurableSet
+    (by simpa using hw.integrableOn 0) (fun n i ↦ ((rules n).positive i).le)
+    (fun n i ↦ hS (interior_subset ((rules n).mem_interior i)))
+    (fun n p hp ↦ (rules n).exact p (by omega)) hdeg hf
+
+/-- The Gaussian remainder with the monic orthogonal polynomial `pₙ` of a weight `w` on `S`: for a
+rule `Q` with `n > 0` nodes and `f` that is `C^{2n}` on `S` with `f w` integrable on `S`, there is
+`ξ ∈ S` with `∫_S f w - Q f = f^(2n)(ξ) / (2n)! * ∫_S pₙ² w`. This is `Weight.Rule.remainder` with
+the nodal polynomial rewritten as `pₙ` by `Weight.Rule.nodal_eq_orthogonalPolynomial`. -/
+theorem remainder_orthogonal {n : ℕ} (hn : 0 < n) (rule : hw.Rule n) {f : ℝ → ℝ}
+    (hf : ContDiffOn ℝ (2 * n) f S) (hfw : IntegrableOn (fun x ↦ f x * w x) S) :
+    ∃ ξ ∈ S,
+      (∫ x in S, f x * w x) - rule.value f =
+      iteratedDerivWithin (2 * n) f S ξ / (2 * n).factorial *
+        hw.integral (hw.orthogonalPolynomial n ^ 2) := by
+  rw [← rule.nodal_eq_orthogonalPolynomial]
+  exact rule.remainder hn hf hfw
+
+end Weight.Rule
 
 /-- For continuous `f` and a continuous strictly positive weight on `[a, b]`, `a < b`, the
 Gaussian rules `gaussianRule` with `n + 1` nodes converge to `∫ f w` as `n → ∞`. -/

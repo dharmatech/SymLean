@@ -79,7 +79,7 @@ positive lower end, and so does its logarithm in the default enclosures.
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, 2026, <https://github.com/lean-dojo/FloatLib>. We use its expression
+  Arithmetic in Lean*, v4.3.0, 2026, <https://github.com/lean-dojo/FloatLib>. We use its expression
   language, its interval backends, its standard calls and their soundness theorems.
 -/
 

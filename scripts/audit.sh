@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright (c) 2026 SymLean Team. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 # Check the axioms of CAS after `lake build`. Pass CASOracle to check the optional oracle library.
 # The report lists compiler hooks and unsafe definitions as well.
 # Use --inventory to print the same report without enforcing the axiom check.

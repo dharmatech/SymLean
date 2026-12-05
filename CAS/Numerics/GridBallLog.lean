@@ -53,9 +53,9 @@ sum at every step; `oddLogLoop_spec` bounds the accumulated error a priori by `3
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, <https://github.com/lean-dojo/FloatLib>.
-  The enclosed intervals are those of `FloatLib.Numerics.Enclosure.log`, with its inversion below
-  one, its reduction by a power of two and its series in `t = (x - 1) / (x + 1)`.
+  Arithmetic in Lean*, v4.3.0, <https://github.com/lean-dojo/FloatLib>. The enclosed intervals are
+  those of `FloatLib.Numerics.Enclosure.log`, with its inversion below one, its reduction by a power
+  of two and its series in `t = (x - 1) / (x + 1)`.
 * Joris van der Hoeven, "Ball arithmetic", *Logical approaches to Barriers in Computing and
   Complexity*, Preprint-Reihe Mathematik 6, Ernst-Moritz-Arndt-Universität Greifswald, 2010,
   pp. 179-208, <https://www.texmacs.org/joris/ball/ball-abs.html>. Section 3.6, (15), for the

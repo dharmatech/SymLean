@@ -40,9 +40,9 @@ row instead of once per term.
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, <https://github.com/lean-dojo/FloatLib>.
-  The grid intervals, `BinaryGrid.mul` with four integer products and two outward-rounded
-  shifts, and its enclosure `BinaryGrid.containsReal_mul`.
+  Arithmetic in Lean*, v4.3.0, <https://github.com/lean-dojo/FloatLib>. The grid intervals,
+  `BinaryGrid.mul` with four integer products and two outward-rounded shifts, and its enclosure
+  `BinaryGrid.containsReal_mul`.
 -/
 
 @[expose] public section

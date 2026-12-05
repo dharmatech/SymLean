@@ -304,6 +304,19 @@ error: cas proves interval integrals with Mathlib's default Lebesgue measure on 
 example : ∫ x in (0 : ℝ)..1, x ∂(MeasureTheory.Measure.dirac 0) = 0 := by
   cas
 
+/-! ## Recurrences
+
+The route that reads a recurrence and its initial values from the hypotheses prints them and
+elaborates the theorem of `rsolve` again, which must work in both kinds of file. -/
+
+example (a : ℕ → ℝ) (h : ∀ n, a (n + 2) = a (n + 1) + a n) (h₀ : a 0 = 0) (h₁ : a 1 = 1)
+    (n : ℕ) : a n = (((1 + √5) / 2) ^ n - ((1 - √5) / 2) ^ n) / √5 := by
+  cas
+
+example (u : ℕ → ℝ) (h : ∀ k, u (k + 1) = u k + k) (h₀ : u 0 = 1) :
+    ∀ m, u m = m ^ 2 / 2 - m / 2 + 1 := by
+  cas
+
 /-! ## Commands -/
 
 /--

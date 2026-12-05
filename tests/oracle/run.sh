@@ -3,8 +3,9 @@
 # Released under Apache 2.0 license as described in the file LICENSE.
 # Tests of the optional oracle library `CASOracle`. They call external programs, so they are
 # elaborated here against the built library instead of being part of `lake build`. Run from any
-# directory, with the oracles configured as in the manual (SYMLEAN_ORACLE_PYTHON or the per-oracle
-# Python variables, SYMLEAN_SAGE_PATH, SYMLEAN_MAXIMA_PATH, SYMLEAN_GIAC_PATH,
+# directory, with the oracles configured as on the oracle page of the documentation,
+# https://lean-dojo.github.io/SymLean/docs/ref/oracle.html (SYMLEAN_ORACLE_PYTHON or the
+# per-oracle Python variables, SYMLEAN_SAGE_PATH, SYMLEAN_MAXIMA_PATH, SYMLEAN_GIAC_PATH,
 # SYMLEAN_SINGULAR_PATH, SYMLEAN_GAPPA_PATH).
 # `Oracles.lean` calls the real oracles, one positive per oracle and task; `EdgeCases.lean` the
 # edge cases of the numerical searches, with SymPy and FLINT only; `Refusals.lean` runs with the

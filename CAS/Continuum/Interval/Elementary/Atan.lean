@@ -34,7 +34,7 @@ normalizes once, so the kernel evaluates it as it stands.
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, <https://github.com/lean-dojo/FloatLib>.
+  Arithmetic in Lean*, v4.3.0, <https://github.com/lean-dojo/FloatLib>.
 * NIST Digital Library of Mathematical Functions, §4.24 Inverse Trigonometric Functions: Further
   Properties, Version 1.2.8 (2026-09-15), <https://dlmf.nist.gov/4.24>. Equation (4.24.3), the
   series of `arctan z` for `|z| ≤ 1`.

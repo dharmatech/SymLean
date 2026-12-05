@@ -31,7 +31,7 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "977034049972c6d559debd6ba7603b9619ec98df",
+      "rev": "cae852a3ad458573386ec4574c0a46960fb5ac30",
       "name": "floatlib",
       "manifestFile": "lake-manifest.json",
       "inputRev": "main",

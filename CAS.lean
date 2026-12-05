@@ -46,6 +46,7 @@ public import CAS.Command.ParamSystems
 public import CAS.Command.PolySystems
 public import CAS.Command.Product
 public import CAS.Command.RSolve
+public import CAS.Command.RSolveGoals
 public import CAS.Command.Reduce
 public import CAS.Command.Roots
 public import CAS.Command.RootSplit
@@ -189,6 +190,7 @@ their own domains, including real scalar expressions, complex roots and matrix l
 modes take finite-dimensional boxes with exact rational endpoints.
 The reflected `Verified.Expr` API lives in the modules under `CAS/Expr`, `CAS/ClosedForm` and
 `CAS/Exact`.
-The manual in `Site/` documents the calculator syntax, public imports and supported integration
+The documentation, <https://lean-dojo.github.io/SymLean/docs/index.html>, built from
+`Site/Pages`, describes the calculator syntax, the public imports and the supported integration
 fragment.
 -/

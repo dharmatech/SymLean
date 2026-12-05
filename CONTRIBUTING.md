@@ -65,8 +65,9 @@ yet, please send it over!
   numerical routine computes its enclosures with FloatLib as well, and new interval or
   floating-point arithmetic belongs in FloatLib itself, not in a second copy here.
 - **Connect another system.** `CASOracle` lets SymPy, SageMath, Maxima, Giac, Singular, PARI/GP,
-  FLINT and Gappa propose answers through [DSLean](https://github.com/taterowney/DSLean). Its files
-  are ordinary Lean files rather than modules, like DSLean's, so no module of `CAS` can import them.
+  FLINT and Gappa propose answers through [DSLean](https://github.com/taterowney/DSLean), in our
+  port to Lean 4.36 ([NOTICE](NOTICE) lists its changes). Its files are ordinary Lean files rather
+  than modules, like DSLean's, so no module of `CAS` can import them.
   A new task or a new system comes with its checker on the Lean side and a test against a program
   that answers wrongly.
 - **Improve the examples, tests and documentation.** A calculation from your own work as an

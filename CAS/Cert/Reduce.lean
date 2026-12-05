@@ -64,12 +64,8 @@ every structure of conditions and every checker.
 proof of `cert_cond`, and of `cert_scalar` by balls, is one application of the soundness theorem
 of conditions. `rel_of_ratTest` is `Expr.evalRat?_sound`
 ([RationalEvaluation](../Expr/RationalEvaluation.lean)) at both sides; `cert_scalar` uses it
-when the balls do not decide. The commands are the
-general forms of `nscert_scalar`, `nscert_fields` and `nscert_reduce` of BlowupZoo's NSCert, with
-`CAS.Verified.Expr` and the balls in place of `NSCert.Ex` and `NSCert.IV`, with the closing
-tactic as a parameter, and with intervals and boxes in place of one polynomial on a rectangle
-(`NSCert.Poly.subdiv`). [Leaves](Leaves.lean) lists the leaf conditions of a statement without
-proving anything. [Structure](../Examples/Cert/Structure.lean) runs `cert_reduce` and
+when the balls do not decide. [Leaves](Leaves.lean) lists the leaf conditions of a statement
+without proving anything. [Structure](../Examples/Cert/Structure.lean) runs `cert_reduce` and
 `#cert_leaves` on one structure, and `tests/cert/Refusals.lean` calls `cert_scalar`, `cert_cond`
 and `cert_fields` directly.
 

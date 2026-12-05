@@ -387,6 +387,260 @@ def legendreP : CallableFunction :=
     forms := [.bare, .expand, .numeric],
     summary := "Legendre polynomial" }
 
+/-- `#cas (LaguerreL n x)` prints the Laguerre polynomial `L_n = L_n^(0)` in monomials and proves
+the expansion in every field of characteristic zero, as `#cas (LaguerreL n 0 x)` does.
+
+## Theorem
+`∀ (K : Type) [Field K] [CharZero K] (x : K),
+Polynomial.eval x (CAS.Analysis.SpecialFunctions.laguerre n 0) = p` for the printed `p`; at a
+rational `q`, the value of `L_n` at `q` in `ℝ`, and with `[N d]` its first `d` significant digits.
+
+## Conditions and limits
+As for `LaguerreL n a x`: `n ≤ 30`, a natural number.
+
+## Options
+None.
+
+## Examples
+```lean
+#cas (LaguerreL 3 x)
+```
+```output
+Output (polynomial with exact rational coefficients): -1/6*x^3 + 3/2*x^2 - 3*x + 1
+```
+```lean
+#cas (LaguerreL 3 (1/2))
+```
+```output
+Output (exact rational value): -7/48
+```
+
+## In a proof
+```lean
+theorem laguerre_three (x : ℝ) :
+    (CAS.Analysis.SpecialFunctions.laguerre 3 (0 : ℝ)).eval x =
+      -1 / 6 * x ^ 3 + 3 / 2 * x ^ 2 - 3 * x + 1 := by
+  cas
+```
+
+## See also
+Mathematica `LaguerreL`, SymPy `laguerre`. The call `LaguerreL n a x`.
+
+## Possible issues
+```lean
+#cas (LaguerreL 31 x)
+```
+```output
+LaguerreL accepts degrees up to 30
+```
+`CAS.Analysis.SpecialFunctions.laguerre_add_two` gives higher degrees from two lower ones.
+-/
+def laguerreL : CallableFunction :=
+  { name := "LaguerreL", usage := "LaguerreL n x", arity := 2,
+    forms := [.bare, .expand, .numeric],
+    summary := "Laguerre polynomial" }
+
+/-- `#cas (LaguerreL n a x)` prints the generalized Laguerre polynomial `L_n^(a)` in monomials
+with exact rational coefficients and proves the expansion in every field of characteristic zero.
+
+## Theorem
+For the printed polynomial `p`, the report proves `∀ (K : Type) [Field K] [CharZero K] (x : K),
+Polynomial.eval x (CAS.Analysis.SpecialFunctions.laguerre n a) = p`, with `a` written in `K`.
+SymLean defines `laguerre` by the three-term recurrence of DLMF (18.9.1); the kernel checks each
+coefficient against the explicit representation `CAS.Analysis.SpecialFunctions.laguerre_eval`. At
+a rational `q`, `#cas (LaguerreL n a q)` proves the exact value of `L_n^(a)` at `q` in `ℝ`, and
+`#cas [N d] (LaguerreL n a q)` adds its first `d` significant digits, truncated toward zero, with
+their decimal bounds in the theorem.
+
+## Conditions and limits
+`n` is a natural number with `n ≤ 30` and `a` a rational number, both literals or closed
+expressions. The last argument is a variable, which the printed polynomial is written in, or a
+rational number. `#cas [expand] (LaguerreL n a x)` prints the same polynomial.
+
+## Options
+None.
+
+## Examples
+```lean
+#cas (LaguerreL 2 (1/2) x)
+```
+```output
+Output (polynomial with exact rational coefficients): 1/2*x^2 - 5/2*x + 15/8
+```
+```lean
+#cas [expand] (LaguerreL 1 (-1/2) t)
+```
+```output
+Output (polynomial with exact rational coefficients): -t + 1/2
+```
+```lean
+#cas (LaguerreL 2 (1/2) 1)
+```
+```output
+Output (exact rational value): -1/8
+```
+
+## In a proof
+```lean
+theorem laguerre_two_half (x : ℝ) :
+    (CAS.Analysis.SpecialFunctions.laguerre 2 (1 / 2 : ℝ)).eval x =
+      x ^ 2 / 2 - 5 / 2 * x + 15 / 8 := by
+  cas
+```
+`cas` proves the expansion and compares it with the other side by `ring1`.
+
+## See also
+Mathematica `LaguerreL`, SymPy `assoc_laguerre`. The calls `LaguerreL n x`, `JacobiP n a b x` and
+`GegenbauerC n a x`.
+
+## Possible issues
+```lean
+#cas (LaguerreL 2 a x)
+```
+```output
+LaguerreL needs a closed expression; free symbols: a
+```
+The parameter is a number; the explicit representation
+`CAS.Analysis.SpecialFunctions.laguerre_eval` holds for every `a`.
+-/
+def generalizedLaguerreL : CallableFunction :=
+  { name := "LaguerreL", usage := "LaguerreL n a x", arity := 3,
+    forms := [.bare, .expand, .numeric],
+    summary := "generalized Laguerre polynomial" }
+
+/-- `#cas (JacobiP n a b x)` prints the Jacobi polynomial `P_n^(a,b)` in monomials with exact
+rational coefficients and proves the expansion in every field of characteristic zero.
+
+## Theorem
+For the printed polynomial `p`, the report proves `∀ (K : Type) [Field K] [CharZero K] (x : K),
+Polynomial.eval x (CAS.Analysis.SpecialFunctions.jacobi n a b) = p`. SymLean defines `jacobi` by
+its explicit representation in powers of `(x - 1) / 2`, DLMF (18.5.7); the kernel checks each of
+its coefficients and `ring` multiplies the powers out. `jacobi n 0 0` is the Legendre polynomial
+(`CAS.Analysis.SpecialFunctions.jacobi_zero_zero`). At a rational `q`, `#cas (JacobiP n a b q)`
+proves the exact value at `q` in `ℝ`, and `#cas [N d] (JacobiP n a b q)` adds its first `d`
+significant digits, truncated toward zero, with their decimal bounds in the theorem.
+
+## Conditions and limits
+`n` is a natural number with `n ≤ 20` and `a`, `b` are rational numbers, literals or closed
+expressions. The last argument is a variable, which the printed polynomial is written in, or a
+rational number. `#cas [expand] (JacobiP n a b x)` prints the same polynomial.
+
+## Options
+None.
+
+## Examples
+```lean
+#cas (JacobiP 2 1 0 x)
+```
+```output
+Output (polynomial with exact rational coefficients): 5/2*x^2 + x - 1/2
+```
+```lean
+#cas [expand] (JacobiP 3 (-1/2) (-1/2) x)
+```
+```output
+Output (polynomial with exact rational coefficients): 5/4*x^3 - 15/16*x
+```
+```lean
+#cas (JacobiP 2 1 0 (1/3))
+```
+```output
+Output (exact rational value): 1/9
+```
+
+## In a proof
+```lean
+theorem jacobi_two_one_zero (x : ℝ) :
+    (CAS.Analysis.SpecialFunctions.jacobi 2 (1 : ℝ) 0).eval x = 5 / 2 * x ^ 2 + x - 1 / 2 := by
+  cas
+```
+
+## See also
+Mathematica `JacobiP`, SymPy `jacobi`. The calls `LegendreP n x`, `ChebyshevT n x`,
+`GegenbauerC n a x` and `LaguerreL n a x`.
+
+## Possible issues
+```lean
+#cas (JacobiP 21 0 0 x)
+```
+```output
+JacobiP accepts degrees up to 20
+```
+`CAS.Analysis.SpecialFunctions.jacobi_add_two` gives higher degrees from two lower ones.
+-/
+def jacobiP : CallableFunction :=
+  { name := "JacobiP", usage := "JacobiP n a b x", arity := 4,
+    forms := [.bare, .expand, .numeric],
+    summary := "Jacobi polynomial" }
+
+/-- `#cas (GegenbauerC n a x)` prints the Gegenbauer (ultraspherical) polynomial `C_n^(a)` in
+monomials with exact rational coefficients and proves the expansion in every field of
+characteristic zero.
+
+## Theorem
+For the printed polynomial `p`, the report proves `∀ (K : Type) [Field K] [CharZero K] (x : K),
+Polynomial.eval x (CAS.Analysis.SpecialFunctions.gegenbauer n a) = p`. SymLean defines
+`gegenbauer` by the three-term recurrence of DLMF (18.9.1); the kernel checks each coefficient
+against the explicit representation `CAS.Analysis.SpecialFunctions.coeff_gegenbauer`. At a
+rational `q`, `#cas (GegenbauerC n a q)` proves the exact value at `q` in `ℝ`, and
+`#cas [N d] (GegenbauerC n a q)` adds its first `d` significant digits, truncated toward zero,
+with their decimal bounds in the theorem.
+
+## Conditions and limits
+`n` is a natural number with `n ≤ 30` and `a` a rational number, literals or closed
+expressions. The last argument is a variable, which the printed polynomial is written in, or a
+rational number. At `a = 0` the polynomial is `0` for `n ≥ 1`, as the recurrence gives; this is
+not Mathematica's `GegenbauerC[n, 0, x] = 2 T_n (x) / n`.
+
+## Options
+None.
+
+## Examples
+```lean
+#cas (GegenbauerC 3 (3/2) x)
+```
+```output
+Output (polynomial with exact rational coefficients): 35/2*x^3 - 15/2*x
+```
+```lean
+#cas [expand] (GegenbauerC 4 1 x)
+```
+```output
+Output (polynomial with integer coefficients): 16*x^4 - 12*x^2 + 1
+```
+```lean
+#cas (GegenbauerC 3 (3/2) (1/2))
+```
+```output
+Output (exact rational value): -25/16
+```
+
+## In a proof
+```lean
+theorem gegenbauer_three (x : ℝ) :
+    (CAS.Analysis.SpecialFunctions.gegenbauer 3 (3 / 2 : ℝ)).eval x =
+      35 / 2 * x ^ 3 - 15 / 2 * x := by
+  cas
+```
+
+## See also
+Mathematica `GegenbauerC`, SymPy `gegenbauer`. The calls `LegendreP n x`, which is
+`GegenbauerC n (1/2) x`, `ChebyshevU n x`, which is `GegenbauerC n 1 x`, and `JacobiP n a b x`.
+
+## Possible issues
+```lean
+#cas (GegenbauerC 3 0 x)
+```
+```output
+Output (polynomial with integer coefficients): 0
+```
+The recurrence gives `C_n^(0) = 0` for `n ≥ 1`.
+-/
+def gegenbauerC : CallableFunction :=
+  { name := "GegenbauerC", usage := "GegenbauerC n a x", arity := 3,
+    forms := [.bare, .expand, .numeric],
+    summary := "Gegenbauer polynomial" }
+
 /-- `#cas (BernoulliB n x)` prints the Bernoulli polynomial `B_n` in monomials with exact rational
 coefficients and proves the expansion at every real `x`.
 
@@ -1242,9 +1496,10 @@ def moebiusMu : CallableFunction :=
 
 /-- The call table, in the order of the reference. -/
 def callableFunctions : List CallableFunction :=
-  [chebyshevT, chebyshevU, hermiteH, hermiteHe, legendreP, bernoulliPolynomial, bernoulliNumber,
-    zeta, gamma, erf, besselJ, eulerPhi, divisorSigma, binomial, factorial, fibonacci, powerMod,
-    modularInverse, jacobiSymbol, primeQ, moebiusMu]
+  [chebyshevT, chebyshevU, hermiteH, hermiteHe, legendreP, laguerreL, generalizedLaguerreL, jacobiP,
+    gegenbauerC, bernoulliPolynomial, bernoulliNumber, zeta, gamma, erf, besselJ, eulerPhi,
+    divisorSigma, binomial, factorial, fibonacci, powerMod, modularInverse, jacobiSymbol, primeQ,
+    moebiusMu]
 
 /-- The entry of the table with the name `name` and `arity` arguments. -/
 def find? (name : String) (arity : Nat) : Option CallableFunction :=

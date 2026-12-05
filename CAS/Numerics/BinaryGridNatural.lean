@@ -35,8 +35,8 @@ kernel evaluates on literals, and FloatLib's enclosure theorems apply to the res
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, <https://github.com/lean-dojo/FloatLib>.
-  The binary-grid interval operations that the natural-number definitions restate.
+  Arithmetic in Lean*, v4.3.0, <https://github.com/lean-dojo/FloatLib>. The binary-grid interval
+  operations that the natural-number definitions restate.
 -/
 
 @[expose] public section

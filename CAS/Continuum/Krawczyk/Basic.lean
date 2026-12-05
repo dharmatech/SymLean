@@ -18,6 +18,12 @@ For a map `F` on `EuclideanSpace ℝ n` and a proposed inverse `B`, `fixedPointM
 point (`isFixedPt_fixedPointMap_of_eq_zero`). `B` is numerical data and is not assumed
 invertible. `Krawczyk.Certificate` shows that a bound on the residual makes the map a contraction
 and that `B` is then invertible.
+
+## References
+
+* R. Krawczyk, "Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken",
+  *Computing* 4 (1969), pp. 187-201, <https://doi.org/10.1007/BF02234767>. The preconditioned map
+  `x ↦ x - B F(x)` of the Krawczyk operator.
 -/
 
 @[expose] public section

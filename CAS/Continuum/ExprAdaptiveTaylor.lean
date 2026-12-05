@@ -37,6 +37,13 @@ caller proves smoothness. The interval of the compiled derivative yields the rat
 builder, recompiling every child panel. The search proposes the panels; the kernel checks each
 leaf and `adaptiveToTolerance?_sound` gives `ApproxOn` with the requested tolerance. No module of
 SymLean imports this one; it is an entry point for code built on the library.
+
+## References
+
+* Kyoko Makino and Martin Berz, "Taylor models and other validated functional inclusion methods",
+  *International Journal of Pure and Applied Mathematics* 4 (2003), no. 4, pp. 379-456,
+  <https://zbmath.org/?q=an:1022.65051>. A Taylor polynomial with a proved remainder bound on its
+  domain, the model that each panel here is.
 -/
 
 @[expose] public section

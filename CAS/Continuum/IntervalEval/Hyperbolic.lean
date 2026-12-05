@@ -35,7 +35,7 @@ route at once when it applies.
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, 2026, <https://github.com/lean-dojo/FloatLib>. We use its enclosures
+  Arithmetic in Lean*, v4.3.0, 2026, <https://github.com/lean-dojo/FloatLib>. We use its enclosures
   `Interval.sinhBounds`, `Interval.coshBounds` and `Interval.tanhBounds`.
 -/
 

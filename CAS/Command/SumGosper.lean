@@ -40,6 +40,13 @@ or `x` would have a degree above `maxDegree`, and when the root search leaves a 
 The kernel check of the closed form grows with its degree. The search checks `maxHeartbeats` at
 each step, including the linear system for `x`. The one exception is the call to
 `RootIsolation.rationalRoots` that finds the integer roots of the resultant.
+
+## References
+
+* R. William Gosper, Jr., "Decision procedure for indefinite hypergeometric summation",
+  *Proceedings of the National Academy of Sciences of the USA* 75 (1978), no. 1, pp. 40-42,
+  <https://doi.org/10.1073/pnas.75.1.40>. The decomposition of the ratio `t (k + 1) / t k`, the
+  equation for `x` and its degree bound.
 -/
 
 public meta section

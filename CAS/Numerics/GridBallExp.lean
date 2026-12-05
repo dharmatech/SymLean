@@ -43,9 +43,9 @@ is widened by eight times the radius, since the Taylor sum is Lipschitz with con
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, <https://github.com/lean-dojo/FloatLib>.
-  The enclosed intervals are those of `FloatLib.Numerics.Enclosure.exp`, with its reduction by a
-  power of two, its Taylor remainder and its repeated squaring.
+  Arithmetic in Lean*, v4.3.0, <https://github.com/lean-dojo/FloatLib>. The enclosed intervals are
+  those of `FloatLib.Numerics.Enclosure.exp`, with its reduction by a power of two, its Taylor
+  remainder and its repeated squaring.
 * Joris van der Hoeven, "Ball arithmetic", *Logical approaches to Barriers in Computing and
   Complexity*, Preprint-Reihe Mathematik 6, Ernst-Moritz-Arndt-Universität Greifswald, 2010,
   pp. 179-208, <https://www.texmacs.org/joris/ball/ball-abs.html>. Section 3.6, (15), for the

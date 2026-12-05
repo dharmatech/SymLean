@@ -14,10 +14,13 @@ public import CAS.Cert.Run
 ## Motivation
 
 A typical hypothesis of a computer-assisted proof in analysis says that a function given by
-coefficients stays below a bound on every cell of a mesh, as the cell conditions of
-`NumericalBounds` in BlowupZoo's `Boussinesq/BoundaryBlowup` do. How is such a hypothesis
-written once, so that the same text is checked whether the tables are stored in one module, cut
-into parts over many modules, recomputed from a seed, or read from files by a program?
+coefficients stays below a bound on every cell of a mesh. The final inequalities of
+`Boussinesq.BoundaryBlowup.NumericalBounds` in BlowupZoo
+(`BoussinesqBlowup/Boundary/Interfaces/Bundle.lean`, <https://github.com/lean-dojo/BlowupZoo>),
+for instance, compare tables at every point of a box, and Chen and Hou check them cell by cell.
+How is such a hypothesis written once, so that the same text is checked whether the tables are
+stored in one module, cut into parts over many modules, recomputed from a seed, or read from
+files by a program?
 
 ## The idea
 

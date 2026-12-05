@@ -12,12 +12,17 @@ public import CAS.Continuum.Quadrature.Gaussian.Gaussian
 /-!
 # Weighted Gaussian rules
 
-`GaussianRule a b w hw n` packages `n` nodes and weights with the facts that the nodes are
-distinct and lie in `(a, b)`, the weights are positive, and the rule is exact against `w`
-for polynomials with `natDegree < 2n`. For `n > 0` this is exactness through degree `2n - 1`;
-when `n = 0` the exactness field is vacuous. `gaussianRule` builds a rule for `n > 0` from
-`exists_gaussian_quadrature`. For `n > 0`, exactness on constants makes the total mass of the
-rule equal to `∫ w` (`GaussianRule.sum_weights`), so each weight is at most `∫ w`
+For a weight `w` on an interval `S`, finite or infinite (`Weight`), a rule `Weight.Rule hw n`
+packages `n` nodes and weights with the facts that the nodes are distinct and lie in the interior
+of `S`, the weights are positive, and the rule is exact against `w` on `S` for polynomials with
+`natDegree < 2n`. `Weight.rule` builds one for `n > 0` from `Weight.exists_gaussian_quadrature`.
+
+On a finite interval, `GaussianRule a b w hw n` packages `n` nodes and weights with the facts
+that the nodes are distinct and lie in `(a, b)`, the weights are positive, and the rule is exact
+against `w` for polynomials with `natDegree < 2n`. For `n > 0` this is exactness through degree
+`2n - 1`; when `n = 0` the exactness field is vacuous. `gaussianRule` builds a rule for `n > 0`
+from `exists_gaussian_quadrature`. For `n > 0`, exactness on constants makes the total mass of
+the rule equal to `∫ w` (`GaussianRule.sum_weights`), so each weight is at most `∫ w`
 (`GaussianRule.weight_le_mass`). The rules converge for every continuous integrand by the
 Pólya-Steklov theorem for positive rules (`gaussian_rules_converge` in `Nodal`).
 
@@ -38,6 +43,43 @@ open Polynomial MeasureTheory Set
 open scoped BigOperators
 
 noncomputable section
+
+/-- A Gaussian rule with `n` nodes for a weight `w` on `S`: `n` distinct nodes in the interior of
+`S`, positive weights, and exactness against `w` on `S` for every polynomial of degree below
+`2n`. -/
+structure Weight.Rule {S : Set ℝ} {w : ℝ → ℝ} (hw : Weight S w) (n : ℕ) where
+  /-- The points where the rule evaluates its integrand. -/
+  nodes : Fin n → ℝ
+  /-- The coefficient multiplying the integrand at each node. -/
+  weights : Fin n → ℝ
+  /-- The nodes are pairwise distinct. -/
+  injective : Function.Injective nodes
+  /-- Every node lies in the interior of `S`. -/
+  mem_interior : ∀ i, nodes i ∈ interior S
+  /-- Every weight is strictly positive. -/
+  positive : ∀ i, 0 < weights i
+  /-- The rule integrates every polynomial of degree below `2n` exactly against `w`:
+  `∑ i, weights i * p (nodes i) = ∫_S p w`. -/
+  exact : ∀ p : ℝ[X], p.natDegree < 2 * n →
+    ∑ i, weights i * p.eval (nodes i) = hw.integral p
+
+/-- The Gaussian rule with `n > 0` nodes for a weight supplied by
+`Weight.exists_gaussian_quadrature`: nodes at the roots of the monic orthogonal polynomial `p_n`
+of the weight, weights the Christoffel numbers. -/
+def Weight.rule {S : Set ℝ} {w : ℝ → ℝ} (hw : Weight S w) (n : ℕ) (hn : 0 < n) : hw.Rule n :=
+  let h := hw.exists_gaussian_quadrature n hn
+  { nodes := h.choose
+    weights := interpolatoryWeight hw.integral h.choose
+    injective := h.choose_spec.1
+    mem_interior := h.choose_spec.2.1
+    positive := h.choose_spec.2.2.1
+    exact := h.choose_spec.2.2.2 }
+
+/-- The rule applied to a real function `f`: the sum over the nodes of the weight times the
+value of `f` at that node. -/
+def Weight.Rule.value {S : Set ℝ} {w : ℝ → ℝ} {hw : Weight S w} {n : ℕ} (rule : hw.Rule n)
+    (f : ℝ → ℝ) : ℝ :=
+  ∑ i, rule.weights i * f (rule.nodes i)
 
 /-- A Gaussian rule on `[a, b]` for the weight `w`: `n` distinct nodes in `(a, b)`, positive
 weights, and exactness against `w` for every polynomial of degree below `2n`. -/
@@ -94,6 +136,23 @@ theorem weight_le_mass (rule : GaussianRule a b w hw n) (i : Fin n) :
     rule.weights i ≤ polynomialIntegral a b w hw 1 := by
   rw [← rule.sum_weights i.pos]
   exact Finset.single_le_sum (fun j _ ↦ (rule.positive j).le) (Finset.mem_univ i)
+
+/-- A Gaussian rule on `[a, b]` is a rule of every weight `w` on `[a, b]`, with the same nodes and
+weights: the interior of `[a, b]` is `(a, b)`, and for `n > 0` the nodes give `a < b`, where
+`polynomialIntegral` is `Weight.integral`. -/
+def toRule (rule : GaussianRule a b w hw n) (hw' : Weight (Icc a b) w) : hw'.Rule n where
+  nodes := rule.nodes
+  weights := rule.weights
+  injective := rule.injective
+  mem_interior i := by
+    rw [interior_Icc]
+    exact rule.interior i
+  positive := rule.positive
+  exact p hp := by
+    have i : Fin n := ⟨0, by omega⟩
+    rw [← polynomialIntegral_eq_integral (hw := hw) ((rule.interior i).1.trans
+      (rule.interior i).2).le hw']
+    exact rule.exact p hp
 
 end GaussianRule
 

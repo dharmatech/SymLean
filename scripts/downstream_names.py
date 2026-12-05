@@ -1,3 +1,5 @@
+# Copyright (c) 2026 SymLean Team. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Write the declarations of SymLean that built downstream projects reference or cite.
 
 Usage, from the repository root after `lake build`:
@@ -25,7 +27,8 @@ rebuilt.
 The index holds the identifiers that are written in a source file. It does not see a constant
 that only a tactic or a macro puts into a term, such as a `simp` lemma found by its attribute.
 LABEL is free text without spaces that names the state read, for instance `PDEAtlas@REV` for the
-commit REV of PDEAtlas, or `PDEAtlas@REV+local` for a tree with local commits on top of that one.
+commit REV of PDEAtlas, `PDEAtlas@REV+local` for a tree with local commits on top of that one, or
+`PDEAtlas/Blueprint` for the folder `Blueprint/` of PDEAtlas.
 Read a tree when no build runs in it: the script stops when a file disappears while it reads or
 when a directory gives no name.
 """

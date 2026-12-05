@@ -948,14 +948,19 @@ def ivpTheorem (rec : Recurrence) (part : List (ℚ × Nat × ℚ)) (roots : Roo
 
 /-! ## The command -/
 
-/-- Run `#cas [rsolve a n, a k₀ = v₀, …] equation`: read the recurrence, split its characteristic
-polynomial with `RootSplit.rootsHere`, and prove the general solution or, with initial values at
-`d` consecutive indices, the solution with these values. -/
-def logRSolve (ref : Syntax) (seqId indexId : TSyntax `ident) (initialStx : Array Syntax)
-    (equation : Syntax) : CommandElabM Unit := do
-  let seq := seqId.getId
-  let index := indexId.getId
-  let equation := LinearAlgebra.unparen equation
+/-- A recurrence read off its equation, with its particular solution and the roots of its
+characteristic polynomial. -/
+structure Problem where
+  /-- The recurrence in normal form. -/
+  recurrence : Recurrence
+  /-- The particular solution of `particular`. -/
+  part : List (ℚ × Nat × ℚ)
+  /-- The roots of the characteristic polynomial, from `RootSplit.rootsHere`. -/
+  roots : RootSplit.Roots
+
+/-- Read the recurrence `equation` for the sequence `seq` in the index `index`, find a
+particular solution and split the characteristic polynomial. -/
+def readRecurrence (seq index : Name) (equation : Syntax) : CommandElabM Problem := do
   let (lhs, rhs) ← match equation with
     | `($l = $r) => pure (l, r)
     | _ => throwErrorAt equation "rsolve: expected an equation"
@@ -979,12 +984,18 @@ def logRSolve (ref : Syntax) (seqId indexId : TSyntax `ident) (initialStx : Arra
         | some geo => pure (Sum.gScale (-1) geo)
         | none => throwErrorAt equation
             "rsolve: the terms in {index} must be sums of c {index}^j r^{index}"
-  let rec_ : Recurrence := { order, coefficients := coefficientArray, rhs := g }
-  let some part := particular rec_
+  let recurrence : Recurrence := { order, coefficients := coefficientArray, rhs := g }
+  let some part := particular recurrence
     | throwErrorAt equation "rsolve: no particular solution found by undetermined coefficients"
   let roots ← match ← RootSplit.rootsHere coefficientArray with
     | .ok roots => pure roots
     | .error message => throwErrorAt equation "rsolve: {message}"
+  return { recurrence, part, roots }
+
+/-- The initial values `seq k = v` of a recurrence of order `order`, sorted by index, with the
+first index `k₀`: as many values as the order, at consecutive indices, or none. -/
+def readInitial (ref : Syntax) (seq : Name) (order : Nat) (initialStx : Array Syntax) :
+    CommandElabM (Nat × Array ((Nat × ℚ) × TSyntax `term)) := do
   let initial ← initialStx.mapM (parseInitial seq)
   let valueTerms ← initialStx.mapM initialValue
   let sorted := (initial.zip valueTerms).qsort (fun x y ↦ x.1.1 < y.1.1)
@@ -994,10 +1005,22 @@ def logRSolve (ref : Syntax) (seqId indexId : TSyntax `ident) (initialStx : Arra
     if order = 1 then throwErrorAt ref "rsolve: give one initial value {seq} k = v"
     throwErrorAt ref "rsolve: give the {order} initial values {seq} k, …, {seq} (k + {order - 1}) \
       at consecutive indices"
+  return (k₀, sorted)
+
+/-- Run `#cas [rsolve a n, a k₀ = v₀, …] equation`: read the recurrence, split its characteristic
+polynomial with `RootSplit.rootsHere`, and prove the general solution or, with initial values at
+`d` consecutive indices, the solution with these values. -/
+def logRSolve (ref : Syntax) (seqId indexId : TSyntax `ident) (initialStx : Array Syntax)
+    (equation : Syntax) : CommandElabM Unit := do
+  let seq := seqId.getId
+  let index := indexId.getId
+  let equation := LinearAlgebra.unparen equation
+  let ⟨rec_, part, roots⟩ ← readRecurrence seq index equation
+  let (k₀, sorted) ← readInitial ref seq rec_.order initialStx
   let aI := mkIdent seq
   let nI := mkIdent index
   let (type, proof) ← liftTermElabM do
-    if initial.isEmpty then generalTheorem rec_ part roots aI nI ⟨equation⟩
+    if sorted.isEmpty then generalTheorem rec_ part roots aI nI ⟨equation⟩
     else ivpTheorem rec_ part roots aI nI ⟨equation⟩ k₀ (sorted.map (·.1.2)) (sorted.map (·.2))
   let answer ← liftTermElabM do
     lambdaLetTelescope type fun _ body ↦ do
@@ -1007,12 +1030,12 @@ def logRSolve (ref : Syntax) (seqId indexId : TSyntax `ident) (initialStx : Arra
     domain := s!"{seq} : ℕ → ℝ"
     input := surfaceText equation ++ String.join
       (sorted.toList.map fun ((j, v), _) ↦ s!", {seq} {j} = {v}")
-    inputType := if initial.isEmpty then "recurrence" else "recurrence with initial values"
+    inputType := if sorted.isEmpty then "recurrence" else "recurrence with initial values"
     output := answer
-    outputType := if initial.isEmpty then "general solution"
+    outputType := if sorted.isEmpty then "general solution"
       else "the sequence with these initial values"
   } #[← liftTermElabM <| checkedEvidence "rsolve"
-      (if initial.isEmpty then "Closed form of every solution"
+      (if sorted.isEmpty then "Closed form of every solution"
         else "A sequence has the recurrence and the initial values exactly when it is the \
           closed form")
       type proof]
@@ -1063,17 +1086,10 @@ Output (general solution): a n = c₁*2^n + c₂*3^n
 ```lean
 theorem rsolve_closed_form (a : ℕ → ℝ) (h : ∀ n, a (n + 1) = 2 * a n + 1) (h₀ : a 0 = 1) :
     ∀ n, a n = -1 + 2 * 2 ^ n := by
-  intro n
-  induction n with
-  | zero =>
-    rw [h₀]
-    norm_num
-  | succ n ih =>
-    rw [h, ih]
-    ring
+  cas
 ```
-The tactic `cas` does not prove the statements of `rsolve`, so the closed form is proved by
-induction from the recurrence.
+`cas` proves `a t = Y` and `∀ n, a n = Y n` from a recurrence and `d` initial values among the
+hypotheses by this theorem (`CAS.Command.RSolveGoals`), when no root needs an enclosure.
 
 ## See also
 Mathematica `RSolve`, SymPy `rsolve`. The modes `sum`, `dsolve` and `roots`.

@@ -25,7 +25,7 @@ The closed form comes from the roots of the characteristic polynomial. Rational 
 - The recurrence is linear in ‹a› with constant rational coefficients. The sequence enters as `a n` and as shifts `a (n + k)` with a numeral `k`, and the coefficient of `a n` is not zero. The right side may contain terms `c * n ^ j * r ^ n`.
 - An enclosed real root is named `r₁`, `r₂`, …, and a pair of complex roots `z₁`, `conj z₁` gives the real terms `re(z₁^n)` and `im(z₁^n)`. The theorem states their enclosures first.
 - A recurrence of order $d$ takes $d$ initial values at consecutive indices, such as `a 0 = 0, a 1 = 1` or `a 1 = 1, a 2 = 1`.
-- There are no options. The tactic [[cas]] does not prove the statements of `rsolve`, and the closed form follows from the recurrence by induction, as in the example under Applications.
+- There are no options. In a proof, [[cas]] proves `a t = Y` and `∀ n, a n = Y n` for a sequence `a : ℕ → ℝ` whose recurrence `∀ n, eq` and $d$ initial values at consecutive indices are hypotheses, by this theorem, when no root of the characteristic polynomial needs an enclosure. The right side may be any form of the closed form that `ring` or `cas` identifies with the printed one.
 
 ## Examples
 
@@ -119,21 +119,24 @@ The quartic $r^4 - 5r^2 + 6$ is not split, and its four real roots are enclosed:
 
 ### Applications
 
-The closed form in a proof, by induction from the recurrence. Only the three standard axioms are used:
+The closed form in a proof, from the recurrence and the initial value among the hypotheses. Only the three standard axioms are used:
 
 ```lean
 theorem rsolve_closed_form (a : ℕ → ℝ) (h : ∀ n, a (n + 1) = 2 * a n + 1) (h₀ : a 0 = 1) :
     ∀ n, a n = -1 + 2 * 2 ^ n := by
-  intro n
-  induction n with
-  | zero =>
-    rw [h₀]
-    norm_num
-  | succ n ih =>
-    rw [h, ih]
-    ring
+  cas
 
 #print axioms rsolve_closed_form
+```
+
+---
+
+Binet’s formula in a proof. The closed form may be written in any form that `cas` identifies with the printed one:
+
+```lean
+example (a : ℕ → ℝ) (h : ∀ n, a (n + 2) = a (n + 1) + a n) (h₀ : a 0 = 0) (h₁ : a 1 = 1)
+    (n : ℕ) : a n = (((1 + √5) / 2) ^ n - ((1 - √5) / 2) ^ n) / √5 := by
+  cas
 ```
 
 ### Properties and Relations

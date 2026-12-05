@@ -12,10 +12,11 @@ public import CAS
 # Special functions
 
 The compiled examples of the docstrings of the special functions that `#cas` evaluates as calls:
-the Chebyshev, Hermite, Legendre and Bernoulli polynomials in monomials and at rational points,
-the Bernoulli numbers, exact values of the zeta and Gamma functions, and decimal enclosures of the
-error function and of the Bessel functions. Each section pins the report lines that a docstring
-shows and proves its theorem, and checks the axioms of that proof.
+the Chebyshev, Hermite, Legendre, Laguerre, Jacobi, Gegenbauer and Bernoulli polynomials in
+monomials and at rational points, the Bernoulli numbers, exact values of the zeta and Gamma
+functions, and decimal enclosures of the error function and of the Bessel functions. Each section
+pins the report lines that a docstring shows and proves its theorem, and checks the axioms of that
+proof.
 -/
 
 @[expose] public section
@@ -213,6 +214,155 @@ LegendreP accepts degrees up to 30
 -/
 #guard_msgs (whitespace := lax, substring := true) in
 #cas (LegendreP 31 x)
+
+/-! ## LaguerreL n x -/
+
+/--
+Output (polynomial with exact rational coefficients): -1/6*x^3 + 3/2*x^2 - 3*x + 1
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (LaguerreL 3 x)
+
+/--
+Output (exact rational value): -7/48
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (LaguerreL 3 (1/2))
+
+/-- `L_3 (x) = -x³/6 + 3x²/2 - 3x + 1` at every real `x`, by `cas`. -/
+theorem laguerre_three (x : ℝ) :
+    (CAS.Analysis.SpecialFunctions.laguerre 3 (0 : ℝ)).eval x =
+      -1 / 6 * x ^ 3 + 3 / 2 * x ^ 2 - 3 * x + 1 := by
+  cas
+
+/--
+info: 'CAS.Examples.Reference.SpecialFunctions.laguerre_three' depends on axioms: [propext,
+Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms laguerre_three
+
+/--
+LaguerreL accepts degrees up to 30
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (LaguerreL 31 x)
+
+/-! ## LaguerreL n a x -/
+
+/--
+Output (polynomial with exact rational coefficients): 1/2*x^2 - 5/2*x + 15/8
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (LaguerreL 2 (1/2) x)
+
+/--
+Output (polynomial with exact rational coefficients): -t + 1/2
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas [expand] (LaguerreL 1 (-1/2) t)
+
+/--
+Output (exact rational value): -1/8
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (LaguerreL 2 (1/2) 1)
+
+/-- `L_2^(1/2) (x) = x² / 2 - 5x / 2 + 15 / 8` at every real `x`, by `cas`. -/
+theorem laguerre_two_half (x : ℝ) :
+    (CAS.Analysis.SpecialFunctions.laguerre 2 (1 / 2 : ℝ)).eval x =
+      x ^ 2 / 2 - 5 / 2 * x + 15 / 8 := by
+  cas
+
+/--
+info: 'CAS.Examples.Reference.SpecialFunctions.laguerre_two_half' depends on axioms: [propext,
+Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms laguerre_two_half
+
+/--
+LaguerreL needs a closed expression; free symbols: a
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (LaguerreL 2 a x)
+
+/-! ## JacobiP -/
+
+/--
+Output (polynomial with exact rational coefficients): 5/2*x^2 + x - 1/2
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (JacobiP 2 1 0 x)
+
+/--
+Output (polynomial with exact rational coefficients): 5/4*x^3 - 15/16*x
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas [expand] (JacobiP 3 (-1/2) (-1/2) x)
+
+/--
+Output (exact rational value): 1/9
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (JacobiP 2 1 0 (1/3))
+
+/-- `P_2^(1,0) (x) = 5x² / 2 + x - 1 / 2` at every real `x`, by `cas`. -/
+theorem jacobi_two_one_zero (x : ℝ) :
+    (CAS.Analysis.SpecialFunctions.jacobi 2 (1 : ℝ) 0).eval x = 5 / 2 * x ^ 2 + x - 1 / 2 := by
+  cas
+
+/--
+info: 'CAS.Examples.Reference.SpecialFunctions.jacobi_two_one_zero' depends on axioms: [propext,
+Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms jacobi_two_one_zero
+
+/--
+JacobiP accepts degrees up to 20
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (JacobiP 21 0 0 x)
+
+/-! ## GegenbauerC -/
+
+/--
+Output (polynomial with exact rational coefficients): 35/2*x^3 - 15/2*x
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (GegenbauerC 3 (3/2) x)
+
+/--
+Output (polynomial with integer coefficients): 16*x^4 - 12*x^2 + 1
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas [expand] (GegenbauerC 4 1 x)
+
+/--
+Output (exact rational value): -25/16
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (GegenbauerC 3 (3/2) (1/2))
+
+/-- `C_3^(3/2) (x) = 35x³ / 2 - 15x / 2` at every real `x`, by `cas`. -/
+theorem gegenbauer_three (x : ℝ) :
+    (CAS.Analysis.SpecialFunctions.gegenbauer 3 (3 / 2 : ℝ)).eval x =
+      35 / 2 * x ^ 3 - 15 / 2 * x := by
+  cas
+
+/--
+info: 'CAS.Examples.Reference.SpecialFunctions.gegenbauer_three' depends on axioms: [propext,
+Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms gegenbauer_three
+
+/--
+Output (polynomial with integer coefficients): 0
+-/
+#guard_msgs (whitespace := lax, substring := true) in
+#cas (GegenbauerC 3 0 x)
 
 /-! ## BernoulliB n x -/
 

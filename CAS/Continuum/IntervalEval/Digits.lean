@@ -90,7 +90,7 @@ FloatLib's `@[kernel_optimize]` set does not reach them.
   SIAM, Philadelphia, 2009, <https://doi.org/10.1137/1.9780898717716>. Chapter 3 for outwardly
   rounded interval arithmetic.
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, 2026, <https://github.com/lean-dojo/FloatLib>. We use its backend
+  Arithmetic in Lean*, v4.3.0, 2026, <https://github.com/lean-dojo/FloatLib>. We use its backend
   `Backend.ofRoundings` with its outward roundings, its elementary table `Backend.elementaryWith`,
   its registered calls `Backend.Standard.extensions`, and its evaluation `Expr.evalZero?` with the
   containment theorem `Expr.containsReal_evalZero?`.

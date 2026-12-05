@@ -6,7 +6,7 @@ Authors: SymLean Team
 
 module
 
-public import CAS.Continuum.Interval.Rational.Arithmetic -- shake: keep: re-exported for PDEAtlas
+public import CAS.Continuum.Interval.Rational.Arithmetic -- shake: keep: re-exported, see below
 public import FloatLib.Numerics.Enclosure.Interval.SharpTrigProof
 
 /-!
@@ -44,15 +44,16 @@ Each definition is one FloatLib call. Its order proof is FloatLib's containment 
 lower endpoint of `I` (`ordered_of_containsReal`), and each `_sound` theorem is FloatLib's
 containment theorem read as `MemReal`. FloatLib states the definitions in ordinary notation
 (`sharpSinBounds_def`, `sinMonotoneBase_def` and the others) and proves the monotonicity bounds
-with Mathlib's monotonicity of sine on `[-π/2, π/2]` and of cosine on `[0, π]`. The module still
-exports the interval arithmetic of `CAS.Continuum.Interval.Rational.Arithmetic`, which PDEAtlas
-combines with `sinPoint` and `cosPoint`.
+with Mathlib's monotonicity of sine on `[-π/2, π/2]` and of cosine on `[0, π]`. The module also
+exports the interval arithmetic of `CAS.Continuum.Interval.Rational.Arithmetic`, so that a file
+that combines `sinPoint` and `cosPoint` with sums and products of intervals can import this
+module alone.
 
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, 2026, <https://github.com/lean-dojo/FloatLib>. We use its sharp sine and
-  cosine enclosures and their containment theorems.
+  Arithmetic in Lean*, v4.3.0, 2026, <https://github.com/lean-dojo/FloatLib>. We use its sharp sine
+  and cosine enclosures and their containment theorems.
 * NIST Digital Library of Mathematical Functions, §4.19 Maclaurin Series and Laurent Series,
   Version 1.2.8 (2026-09-15), <https://dlmf.nist.gov/4.19>. Equations (4.19.1) and (4.19.2), the
   series of `sin z` and `cos z` that FloatLib sums.

@@ -375,3 +375,77 @@ Output (closed form): (2/3)^n
 -/
 #guard_msgs (info, substring := true) in
 #cas [product k 1 n] (2/3)
+
+/-! ## Closed forms in a proof
+
+Bare `cas` proves the closed form of a sequence from its recurrence and its initial values among
+the hypotheses, by the theorem of `#cas [rsolve a n, …]`, and identifies the printed closed form
+with the one stated by `ring` or `cas`. -/
+
+@[expose] public section
+
+namespace CAS.Examples.Recurrences
+
+/-- The sequence with `a (n + 1) = 2 a n + 1` and `a 0 = 1` is `2 ^ (n + 1) - 1`. -/
+theorem closed_form_affine (a : ℕ → ℝ) (h : ∀ n, a (n + 1) = 2 * a n + 1) (h₀ : a 0 = 1) :
+    ∀ n, a n = 2 ^ (n + 1) - 1 := by
+  cas
+
+/--
+info: 'CAS.Examples.Recurrences.closed_form_affine' depends on axioms: [propext, Classical.choice,
+Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms closed_form_affine
+
+/-- Binet's formula, from the recurrence and the values at `0` and `1`. -/
+theorem binet (a : ℕ → ℝ) (h : ∀ n, a (n + 2) = a (n + 1) + a n) (h₀ : a 0 = 0) (h₁ : a 1 = 1)
+    (n : ℕ) : a n = (((1 + √5) / 2) ^ n - ((1 - √5) / 2) ^ n) / √5 := by
+  cas
+
+/-- The values may sit at any two consecutive indices. -/
+example (a : ℕ → ℝ) (h : ∀ n, a (n + 2) = a (n + 1) + a n) (h₁ : a 1 = 1) (h₂ : a 2 = 1)
+    (n : ℕ) : a n = (((1 + √5) / 2) ^ n - ((1 - √5) / 2) ^ n) / √5 := by
+  cas
+
+/-- A value at a numeral, through the closed form. -/
+example (a : ℕ → ℝ) (h : ∀ n, a (n + 2) = a (n + 1) + a n) (h₀ : a 0 = 0) (h₁ : a 1 = 1) :
+    a 10 = 55 := by
+  cas
+
+/-- A right side in the index, solved by undetermined coefficients; the sequence and its index may
+have any names. -/
+example (u : ℕ → ℝ) (h : ∀ k, u (k + 1) = u k + k) (h₀ : u 0 = 1) (m : ℕ) :
+    u m = m ^ 2 / 2 - m / 2 + 1 := by
+  cas
+
+set_option linter.style.longLine false in
+/--
+cas rsolve route: h has order 2, and the hypotheses give no values a k, …, a (k + 1) at 2 consecutive indices
+-/
+#guard_msgs (error, whitespace := lax, substring := true) in
+example (a : ℕ → ℝ) (h : ∀ n, a (n + 2) = a (n + 1) + a n) (h₀ : a 0 = 0) (n : ℕ) :
+    a n = n := by
+  cas
+
+/--
+cas rsolve route: the closed form -1 + 2 * 2 ^ n of the recurrence h is not identified with
+2 ^ n
+-/
+#guard_msgs (error, whitespace := lax, substring := true) in
+example (a : ℕ → ℝ) (h : ∀ n, a (n + 1) = 2 * a n + 1) (h₀ : a 0 = 1) (n : ℕ) :
+    a n = 2 ^ n := by
+  cas
+
+set_option linter.style.longLine false in
+/--
+cas rsolve route: the characteristic polynomial of h has roots that `#cas [rsolve a n]` names only by enclosures
+-/
+#guard_msgs (error, whitespace := lax, substring := true) in
+example (a : ℕ → ℝ) (h : ∀ n, a (n + 3) = a (n + 1) + a n) (h₀ : a 0 = 1) (h₁ : a 1 = 1)
+    (h₂ : a 2 = 1) (n : ℕ) : a n = 1 := by
+  cas
+
+end CAS.Examples.Recurrences
+
+end

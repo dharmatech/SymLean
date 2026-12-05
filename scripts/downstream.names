@@ -1,7 +1,7 @@
 # Declarations of SymLean that downstream projects reference in their built modules or
 # cite in a blueprint (scripts/downstream_names.py). The duplicate gate counts them as
 # used and reports one that no longer exists.
-# Read from: PDEAtlas, PDEAtlas-Blueprint, BlowupZoo.
+# Read from: PDEAtlas, PDEAtlas/Blueprint, BlowupZoo.
 CAS.Analysis.IsEvenCosineSeries PDEAtlas BlowupZoo
 CAS.Analysis.IsEvenCosineSeries.congr PDEAtlas BlowupZoo
 CAS.Analysis.IsEvenCosineSeries.continuous PDEAtlas
@@ -97,37 +97,37 @@ CAS.Analysis.trapezoidFactor_pos BlowupZoo
 CAS.Analysis.trapezoidFactor_zero BlowupZoo
 CAS.CEGA.Elaboration.cega.nativeCertificates BlowupZoo
 CAS.CEGA.Elaboration.decideClosedCertificate PDEAtlas
-CAS.Certificate.ApproxAtlasCert.sound PDEAtlas-Blueprint
-CAS.Certificate.ApproxCert PDEAtlas-Blueprint
-CAS.Certificate.ApproxCert.add PDEAtlas-Blueprint
-CAS.Certificate.ApproxCert.eps_nonneg_or_eq_empty PDEAtlas-Blueprint
-CAS.Certificate.ApproxCert.eqOn_of_eps_eq_zero PDEAtlas-Blueprint
-CAS.Certificate.ApproxCert.mapLipschitz PDEAtlas-Blueprint
-CAS.Certificate.ApproxCert.mulRealOfBoundCerts PDEAtlas-Blueprint
-CAS.Certificate.ApproxCert.neg PDEAtlas-Blueprint
-CAS.Certificate.ApproxCert.sound_restrict PDEAtlas-Blueprint
-CAS.Certificate.ApproxCert.sub PDEAtlas-Blueprint
-CAS.Certificate.ApproxCert.trans PDEAtlas-Blueprint
+CAS.Certificate.ApproxAtlasCert.sound PDEAtlas/Blueprint
+CAS.Certificate.ApproxCert PDEAtlas/Blueprint
+CAS.Certificate.ApproxCert.add PDEAtlas/Blueprint
+CAS.Certificate.ApproxCert.eps_nonneg_or_eq_empty PDEAtlas/Blueprint
+CAS.Certificate.ApproxCert.eqOn_of_eps_eq_zero PDEAtlas/Blueprint
+CAS.Certificate.ApproxCert.mapLipschitz PDEAtlas/Blueprint
+CAS.Certificate.ApproxCert.mulRealOfBoundCerts PDEAtlas/Blueprint
+CAS.Certificate.ApproxCert.neg PDEAtlas/Blueprint
+CAS.Certificate.ApproxCert.sound_restrict PDEAtlas/Blueprint
+CAS.Certificate.ApproxCert.sub PDEAtlas/Blueprint
+CAS.Certificate.ApproxCert.trans PDEAtlas/Blueprint
 CAS.Certificate.ApproxOn PDEAtlas
-CAS.Certificate.BoundCert.sound_restrict PDEAtlas-Blueprint
+CAS.Certificate.BoundCert.sound_restrict PDEAtlas/Blueprint
 CAS.Certificate.BoundOn PDEAtlas
 CAS.Certificate.EnclosedOn PDEAtlas
-CAS.Certificate.EnclosureCert.sound_restrict PDEAtlas-Blueprint
-CAS.Certificate.ModelApproxCert PDEAtlas-Blueprint
-CAS.Certificate.ModelApproxCert.restrict PDEAtlas-Blueprint
-CAS.Certificate.ModelApproxCert.sound PDEAtlas-Blueprint
+CAS.Certificate.EnclosureCert.sound_restrict PDEAtlas/Blueprint
+CAS.Certificate.ModelApproxCert PDEAtlas/Blueprint
+CAS.Certificate.ModelApproxCert.restrict PDEAtlas/Blueprint
+CAS.Certificate.ModelApproxCert.sound PDEAtlas/Blueprint
 CAS.Certificate.ResidualAtlasCert PDEAtlas
-CAS.Certificate.ResidualAtlasCert.sound PDEAtlas-Blueprint
+CAS.Certificate.ResidualAtlasCert.sound PDEAtlas/Blueprint
 CAS.Certificate.ResidualAtlasCert.toResidualCert PDEAtlas
 CAS.Certificate.ResidualBound PDEAtlas
 CAS.Certificate.ResidualCert PDEAtlas
 CAS.Certificate.ResidualCert.eps PDEAtlas
 CAS.Certificate.ResidualCert.eps_nonneg PDEAtlas
-CAS.Certificate.ResidualCert.eps_nonneg_or_eq_empty PDEAtlas-Blueprint
+CAS.Certificate.ResidualCert.eps_nonneg_or_eq_empty PDEAtlas/Blueprint
 CAS.Certificate.ResidualCert.ofResidualBound PDEAtlas
 CAS.Certificate.ResidualCert.residual PDEAtlas
 CAS.Certificate.ResidualCert.sound PDEAtlas
-CAS.Certificate.ResidualCert.sound_restrict PDEAtlas-Blueprint
+CAS.Certificate.ResidualCert.sound_restrict PDEAtlas/Blueprint
 CAS.Certificate.approxOn_mono_error PDEAtlas
 CAS.Certificate.approxOn_of_eqOn PDEAtlas
 CAS.Certificate.eqOn_of_approxOn_zero PDEAtlas
@@ -188,33 +188,33 @@ CAS.Command.renderNames PDEAtlas
 CAS.Command.renderRealDomain PDEAtlas
 CAS.Command.requirementsComputation PDEAtlas
 CAS.Command.surfaceText PDEAtlas
-CAS.Continuum.AdaptiveQuadrature.search PDEAtlas-Blueprint
-CAS.Continuum.CEGAInclusion.cos_mem PDEAtlas-Blueprint
-CAS.Continuum.CEGAInclusion.div_mem PDEAtlas-Blueprint
-CAS.Continuum.CEGAInclusion.exp_mem PDEAtlas-Blueprint
-CAS.Continuum.CEGAInclusion.log_mem PDEAtlas-Blueprint
-CAS.Continuum.CEGAInclusion.mem_liftUnary PDEAtlas-Blueprint
-CAS.Continuum.CEGAInclusion.sin_mem PDEAtlas-Blueprint
-CAS.Continuum.CEGAInclusion.sqrt_mem PDEAtlas-Blueprint
-CAS.Continuum.CompiledDerivative.contDiffOn PDEAtlas-Blueprint
-CAS.Continuum.CompiledTaylorJet.derivative PDEAtlas-Blueprint
-CAS.Continuum.ExprAdaptiveTaylor.adaptiveToTolerance?_sound PDEAtlas-Blueprint
-CAS.Continuum.ExprAdaptiveTaylor.panelOfRange PDEAtlas-Blueprint
-CAS.Continuum.ExprRangeProviderOn.ofPanelEvaluator PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.abs_error_le PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.nodal_eq_integralOrthogonalPolynomial PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.nodal_orthogonal PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.nodes_eq_gaussLegendreTwo PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.remainder PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.remainder_orthogonal PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.sum_weights PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.tendsto_value PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.toNodalRule PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.value PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.value_eq_gaussLegendreTwoRule_valueOn PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.weight_le_mass PDEAtlas-Blueprint
-CAS.Continuum.GaussianRule.weights_eq_interpolatoryWeight PDEAtlas-Blueprint
+CAS.Continuum.AdaptiveQuadrature.search PDEAtlas/Blueprint
+CAS.Continuum.CEGAInclusion.cos_mem PDEAtlas/Blueprint
+CAS.Continuum.CEGAInclusion.div_mem PDEAtlas/Blueprint
+CAS.Continuum.CEGAInclusion.exp_mem PDEAtlas/Blueprint
+CAS.Continuum.CEGAInclusion.log_mem PDEAtlas/Blueprint
+CAS.Continuum.CEGAInclusion.mem_liftUnary PDEAtlas/Blueprint
+CAS.Continuum.CEGAInclusion.sin_mem PDEAtlas/Blueprint
+CAS.Continuum.CEGAInclusion.sqrt_mem PDEAtlas/Blueprint
+CAS.Continuum.CompiledDerivative.contDiffOn PDEAtlas/Blueprint
+CAS.Continuum.CompiledTaylorJet.derivative PDEAtlas/Blueprint
+CAS.Continuum.ExprAdaptiveTaylor.adaptiveToTolerance?_sound PDEAtlas/Blueprint
+CAS.Continuum.ExprAdaptiveTaylor.panelOfRange PDEAtlas/Blueprint
+CAS.Continuum.ExprRangeProviderOn.ofPanelEvaluator PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.abs_error_le PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.nodal_eq_integralOrthogonalPolynomial PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.nodal_orthogonal PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.nodes_eq_gaussLegendreTwo PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.remainder PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.remainder_orthogonal PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.sum_weights PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.tendsto_value PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.toNodalRule PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.value PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.value_eq_gaussLegendreTwoRule_valueOn PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.weight_le_mass PDEAtlas/Blueprint
+CAS.Continuum.GaussianRule.weights_eq_interpolatoryWeight PDEAtlas/Blueprint
 CAS.Continuum.HermiteRule BlowupZoo
 CAS.Continuum.HermiteRule.Valid BlowupZoo
 CAS.Continuum.HermiteRule.Valid.mem_Icc BlowupZoo
@@ -227,147 +227,147 @@ CAS.Continuum.HermiteRule.slope BlowupZoo
 CAS.Continuum.HermiteRule.slopeMass BlowupZoo
 CAS.Continuum.HermiteRule.weight BlowupZoo
 CAS.Continuum.Icc_uniformMeshPoint_subset BlowupZoo
-CAS.Continuum.IteratedDerivativeBounderOn PDEAtlas-Blueprint BlowupZoo
+CAS.Continuum.IteratedDerivativeBounderOn PDEAtlas/Blueprint BlowupZoo
 CAS.Continuum.IteratedDerivativeBounderOn.bound BlowupZoo
-CAS.Continuum.IteratedDerivativeBounderOn.ofExpr PDEAtlas-Blueprint
-CAS.Continuum.IteratedDerivativeBounderOn.ofExprWithRewrite PDEAtlas-Blueprint
-CAS.Continuum.IteratedDerivativeBounderOn.ofExprWithSideRoute PDEAtlas-Blueprint
-CAS.Continuum.IteratedDerivativeBounderOn.ofIndependentExpr PDEAtlas-Blueprint
-CAS.Continuum.IteratedDerivativeBounderOn.ofRationalExpr PDEAtlas-Blueprint
+CAS.Continuum.IteratedDerivativeBounderOn.ofExpr PDEAtlas/Blueprint
+CAS.Continuum.IteratedDerivativeBounderOn.ofExprWithRewrite PDEAtlas/Blueprint
+CAS.Continuum.IteratedDerivativeBounderOn.ofExprWithSideRoute PDEAtlas/Blueprint
+CAS.Continuum.IteratedDerivativeBounderOn.ofIndependentExpr PDEAtlas/Blueprint
+CAS.Continuum.IteratedDerivativeBounderOn.ofRationalExpr PDEAtlas/Blueprint
 CAS.Continuum.IteratedDerivativeBounderOn.sound BlowupZoo
-CAS.Continuum.Krawczyk.Certificate PDEAtlas-Blueprint
-CAS.Continuum.Krawczyk.Certificate.IsCertified PDEAtlas-Blueprint
-CAS.Continuum.Krawczyk.Certificate.existsUnique_zero PDEAtlas-Blueprint
+CAS.Continuum.Krawczyk.Certificate PDEAtlas/Blueprint
+CAS.Continuum.Krawczyk.Certificate.IsCertified PDEAtlas/Blueprint
+CAS.Continuum.Krawczyk.Certificate.existsUnique_zero PDEAtlas/Blueprint
 CAS.Continuum.Krawczyk.CertifiesOperatorNorm PDEAtlas
-CAS.Continuum.Krawczyk.certifyFrobenius PDEAtlas-Blueprint
-CAS.Continuum.Krawczyk.certifyFrobenius_sound PDEAtlas-Blueprint
-CAS.Continuum.Krawczyk.isCertified_of_intervals PDEAtlas-Blueprint
+CAS.Continuum.Krawczyk.certifyFrobenius PDEAtlas/Blueprint
+CAS.Continuum.Krawczyk.certifyFrobenius_sound PDEAtlas/Blueprint
+CAS.Continuum.Krawczyk.isCertified_of_intervals PDEAtlas/Blueprint
 CAS.Continuum.Krawczyk.matrixOperator PDEAtlas
-CAS.Continuum.Krawczyk.residualBounds PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.integral_quotient PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.interpolatoryWeight_eq_quotient PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.nodal_eq PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.nodes_mem PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.nodes_strictMono PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.orthogonal_of_shiftedMoments PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.rule PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.shiftedMoment PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.weightInterval PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.weightInterval_sound PDEAtlas-Blueprint
-CAS.Continuum.Legendre.RootCertificates.weight_mem PDEAtlas-Blueprint
-CAS.Continuum.Legendre.fourGaussian PDEAtlas-Blueprint
-CAS.Continuum.Legendre.four_exact PDEAtlas-Blueprint
-CAS.Continuum.Legendre.four_nodal_eq PDEAtlas-Blueprint
-CAS.Continuum.Legendre.monicPolynomial PDEAtlas-Blueprint
-CAS.Continuum.Legendre.one_nodal_eq PDEAtlas-Blueprint
-CAS.Continuum.Legendre.threeGaussian PDEAtlas-Blueprint
-CAS.Continuum.Legendre.three_exact PDEAtlas-Blueprint
-CAS.Continuum.Legendre.three_nodal_eq PDEAtlas-Blueprint
-CAS.Continuum.Legendre.two_nodal_eq PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.ApproximateInverseCandidate PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.ApproximateInverseCandidate.IsCertified PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.ApproximateInverseCandidate.inverse_sub_proposedInverse_norm_le PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.ApproximateInverseCandidate.matrix_isUnit PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.ApproximateInverseCandidate.toEuclideanCLM_bijective PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.Expression.ApproximateInverseData.certify? PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.Expression.ApproximateInverseData.matrix_isUnitAt PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.Expression.evalMatrix_leftResidual PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.ResidualEntryBounds.matrix_isUnit PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.ResidualEntryBounds.residual_norm_lt_one PDEAtlas-Blueprint
-CAS.Continuum.MatrixVerification.ResidualEntryBounds.row_norm_sum_le PDEAtlas-Blueprint
-CAS.Continuum.NodalRule PDEAtlas-Blueprint
-CAS.Continuum.NodalRule.ExactToDegree PDEAtlas-Blueprint
-CAS.Continuum.NodalRule.ExactToDegree.transport PDEAtlas-Blueprint
-CAS.Continuum.NodalRule.NodesIn PDEAtlas-Blueprint
-CAS.Continuum.NodalRule.Positive PDEAtlas-Blueprint
-CAS.Continuum.NodalRule.abs_eval_sub_integral_le_of_polynomial_approx PDEAtlas-Blueprint
-CAS.Continuum.NodalRule.eval PDEAtlas-Blueprint
-CAS.Continuum.NodalRule.exactToDegree_iff_monomial PDEAtlas-Blueprint
-CAS.Continuum.NodalRule.interpolatory PDEAtlas-Blueprint
-CAS.Continuum.NodalRule.interpolatory_exactToDegree PDEAtlas-Blueprint
-CAS.Continuum.NodalRule.tendsto_eval_of_positive PDEAtlas-Blueprint
+CAS.Continuum.Krawczyk.residualBounds PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.integral_quotient PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.interpolatoryWeight_eq_quotient PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.nodal_eq PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.nodes_mem PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.nodes_strictMono PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.orthogonal_of_shiftedMoments PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.rule PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.shiftedMoment PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.weightInterval PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.weightInterval_sound PDEAtlas/Blueprint
+CAS.Continuum.Legendre.RootCertificates.weight_mem PDEAtlas/Blueprint
+CAS.Continuum.Legendre.fourGaussian PDEAtlas/Blueprint
+CAS.Continuum.Legendre.four_exact PDEAtlas/Blueprint
+CAS.Continuum.Legendre.four_nodal_eq PDEAtlas/Blueprint
+CAS.Continuum.Legendre.monicPolynomial PDEAtlas/Blueprint
+CAS.Continuum.Legendre.one_nodal_eq PDEAtlas/Blueprint
+CAS.Continuum.Legendre.threeGaussian PDEAtlas/Blueprint
+CAS.Continuum.Legendre.three_exact PDEAtlas/Blueprint
+CAS.Continuum.Legendre.three_nodal_eq PDEAtlas/Blueprint
+CAS.Continuum.Legendre.two_nodal_eq PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.ApproximateInverseCandidate PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.ApproximateInverseCandidate.IsCertified PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.ApproximateInverseCandidate.inverse_sub_proposedInverse_norm_le PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.ApproximateInverseCandidate.matrix_isUnit PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.ApproximateInverseCandidate.toEuclideanCLM_bijective PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.Expression.ApproximateInverseData.certify? PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.Expression.ApproximateInverseData.matrix_isUnitAt PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.Expression.evalMatrix_leftResidual PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.ResidualEntryBounds.matrix_isUnit PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.ResidualEntryBounds.residual_norm_lt_one PDEAtlas/Blueprint
+CAS.Continuum.MatrixVerification.ResidualEntryBounds.row_norm_sum_le PDEAtlas/Blueprint
+CAS.Continuum.NodalRule PDEAtlas/Blueprint
+CAS.Continuum.NodalRule.ExactToDegree PDEAtlas/Blueprint
+CAS.Continuum.NodalRule.ExactToDegree.transport PDEAtlas/Blueprint
+CAS.Continuum.NodalRule.NodesIn PDEAtlas/Blueprint
+CAS.Continuum.NodalRule.Positive PDEAtlas/Blueprint
+CAS.Continuum.NodalRule.abs_eval_sub_integral_le_of_polynomial_approx PDEAtlas/Blueprint
+CAS.Continuum.NodalRule.eval PDEAtlas/Blueprint
+CAS.Continuum.NodalRule.exactToDegree_iff_monomial PDEAtlas/Blueprint
+CAS.Continuum.NodalRule.interpolatory PDEAtlas/Blueprint
+CAS.Continuum.NodalRule.interpolatory_exactToDegree PDEAtlas/Blueprint
+CAS.Continuum.NodalRule.tendsto_eval_of_positive PDEAtlas/Blueprint
 CAS.Continuum.NormalizedQuadratureRule.nodes_mem_unit BlowupZoo
 CAS.Continuum.NormalizedQuadratureRule.terms BlowupZoo
-CAS.Continuum.ODETrajectoryCert.comparison_sound PDEAtlas-Blueprint
-CAS.Continuum.ODETrajectoryCert.dist_le_gronwall PDEAtlas-Blueprint
-CAS.Continuum.ODETrajectoryCert.dist_velocity_vectorField_le PDEAtlas-Blueprint
-CAS.Continuum.PanelPlan.div_ratRequiredPanels_pow_le PDEAtlas-Blueprint
-CAS.Continuum.PanelPlan.errorConstant_div_requiredPanels_pow_le PDEAtlas-Blueprint
-CAS.Continuum.PanelPlan.requiredPanels PDEAtlas-Blueprint
-CAS.Continuum.PanelPlan.uniformCompositeError_le PDEAtlas-Blueprint
-CAS.Continuum.PanelRule PDEAtlas-Blueprint BlowupZoo
-CAS.Continuum.PanelRule.composite PDEAtlas-Blueprint BlowupZoo
-CAS.Continuum.PanelRule.compositeToTolerance PDEAtlas-Blueprint
-CAS.Continuum.PanelRule.compositeToTolerance_error_le PDEAtlas-Blueprint
-CAS.Continuum.PanelRule.compositeToTolerance_sound_le PDEAtlas-Blueprint
-CAS.Continuum.PanelRule.composite_error PDEAtlas-Blueprint
+CAS.Continuum.ODETrajectoryCert.comparison_sound PDEAtlas/Blueprint
+CAS.Continuum.ODETrajectoryCert.dist_le_gronwall PDEAtlas/Blueprint
+CAS.Continuum.ODETrajectoryCert.dist_velocity_vectorField_le PDEAtlas/Blueprint
+CAS.Continuum.PanelPlan.div_ratRequiredPanels_pow_le PDEAtlas/Blueprint
+CAS.Continuum.PanelPlan.errorConstant_div_requiredPanels_pow_le PDEAtlas/Blueprint
+CAS.Continuum.PanelPlan.requiredPanels PDEAtlas/Blueprint
+CAS.Continuum.PanelPlan.uniformCompositeError_le PDEAtlas/Blueprint
+CAS.Continuum.PanelRule PDEAtlas/Blueprint BlowupZoo
+CAS.Continuum.PanelRule.composite PDEAtlas/Blueprint BlowupZoo
+CAS.Continuum.PanelRule.compositeToTolerance PDEAtlas/Blueprint
+CAS.Continuum.PanelRule.compositeToTolerance_error_le PDEAtlas/Blueprint
+CAS.Continuum.PanelRule.compositeToTolerance_sound_le PDEAtlas/Blueprint
+CAS.Continuum.PanelRule.composite_error PDEAtlas/Blueprint
 CAS.Continuum.PanelRule.denominator BlowupZoo
 CAS.Continuum.PanelRule.denominator_pos BlowupZoo
 CAS.Continuum.PanelRule.norm_integral_sub_valueOn_le BlowupZoo
 CAS.Continuum.PanelRule.rule BlowupZoo
-CAS.Continuum.PanelRule.search PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCandidateFamily.AcceptedCandidate.sound PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.compositeGaussLegendreTwo PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.compositeGaussLegendreTwo_error PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.compositeSimpson PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.compositeSimpson_error PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.integral_mem_Icc PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.norm_intervalIntegral_sub_le PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.ofIntervalRange PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.replaceValue_sound PDEAtlas-Blueprint
+CAS.Continuum.PanelRule.search PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCandidateFamily.AcceptedCandidate.sound PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.compositeGaussLegendreTwo PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.compositeGaussLegendreTwo_error PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.compositeSimpson PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.compositeSimpson_error PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.integral_mem_Icc PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.norm_intervalIntegral_sub_le PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.ofIntervalRange PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.replaceValue_sound PDEAtlas/Blueprint
 CAS.Continuum.QuadratureCert.sound BlowupZoo
-CAS.Continuum.QuadratureCert.transportApprox PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.trapezoidal PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.trapezoidalToTolerance_sound_le PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.trapezoidalToTotalToleranceOfInterval_sound_le PDEAtlas-Blueprint
-CAS.Continuum.QuadratureCert.uniformCompositeFourthOrder PDEAtlas-Blueprint
-CAS.Continuum.QuadratureRule PDEAtlas-Blueprint BlowupZoo
+CAS.Continuum.QuadratureCert.transportApprox PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.trapezoidal PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.trapezoidalToTolerance_sound_le PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.trapezoidalToTotalToleranceOfInterval_sound_le PDEAtlas/Blueprint
+CAS.Continuum.QuadratureCert.uniformCompositeFourthOrder PDEAtlas/Blueprint
+CAS.Continuum.QuadratureRule PDEAtlas/Blueprint BlowupZoo
 CAS.Continuum.QuadratureRule.ExactUpTo BlowupZoo
-CAS.Continuum.QuadratureRule.abs_valueOn_sub_le PDEAtlas-Blueprint
-CAS.Continuum.QuadratureRule.certOfApproxEvaluated PDEAtlas-Blueprint
-CAS.Continuum.QuadratureRule.exactFor_polynomial PDEAtlas-Blueprint
+CAS.Continuum.QuadratureRule.abs_valueOn_sub_le PDEAtlas/Blueprint
+CAS.Continuum.QuadratureRule.certOfApproxEvaluated PDEAtlas/Blueprint
+CAS.Continuum.QuadratureRule.exactFor_polynomial PDEAtlas/Blueprint
 CAS.Continuum.QuadratureRule.moment BlowupZoo
 CAS.Continuum.QuadratureRule.normalizedValue BlowupZoo
 CAS.Continuum.QuadratureRule.normalizedValue_add BlowupZoo
 CAS.Continuum.QuadratureRule.normalizedValue_const_mul BlowupZoo
 CAS.Continuum.QuadratureRule.normalizedValue_finset_sum BlowupZoo
-CAS.Continuum.QuadratureRule.tendsto_valueOn_of_nonneg PDEAtlas-Blueprint
+CAS.Continuum.QuadratureRule.tendsto_valueOn_of_nonneg PDEAtlas/Blueprint
 CAS.Continuum.QuadratureRule.termsOn BlowupZoo
-CAS.Continuum.QuadratureRule.toNodalRule PDEAtlas-Blueprint
+CAS.Continuum.QuadratureRule.toNodalRule PDEAtlas/Blueprint
 CAS.Continuum.QuadratureRule.toNodalRule_eval BlowupZoo
-CAS.Continuum.QuadratureRule.toNodalRule_exactToDegree PDEAtlas-Blueprint
-CAS.Continuum.QuadratureRule.toNodalRule_positive PDEAtlas-Blueprint
+CAS.Continuum.QuadratureRule.toNodalRule_exactToDegree PDEAtlas/Blueprint
+CAS.Continuum.QuadratureRule.toNodalRule_positive PDEAtlas/Blueprint
 CAS.Continuum.QuadratureRule.valueOn BlowupZoo
 CAS.Continuum.QuadratureRule.valueOn_eq_smul_normalizedValue BlowupZoo
-CAS.Continuum.QuadratureTree.WithErrorAtMost.sound PDEAtlas-Blueprint
-CAS.Continuum.QuadratureTree.improveLeaves_error_le PDEAtlas-Blueprint
-CAS.Continuum.QuadratureTree.selectLowerError_sound PDEAtlas-Blueprint
-CAS.Continuum.QuadratureTree.sound PDEAtlas-Blueprint
-CAS.Continuum.RationalAdaptiveQuadrature.searchPartial PDEAtlas-Blueprint
-CAS.Continuum.RationalAdaptiveSystem.searchPartial PDEAtlas-Blueprint
-CAS.Continuum.RationalBudgetCandidate.error_le_of_accepted PDEAtlas-Blueprint
+CAS.Continuum.QuadratureTree.WithErrorAtMost.sound PDEAtlas/Blueprint
+CAS.Continuum.QuadratureTree.improveLeaves_error_le PDEAtlas/Blueprint
+CAS.Continuum.QuadratureTree.selectLowerError_sound PDEAtlas/Blueprint
+CAS.Continuum.QuadratureTree.sound PDEAtlas/Blueprint
+CAS.Continuum.RationalAdaptiveQuadrature.searchPartial PDEAtlas/Blueprint
+CAS.Continuum.RationalAdaptiveSystem.searchPartial PDEAtlas/Blueprint
+CAS.Continuum.RationalBudgetCandidate.error_le_of_accepted PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval PDEAtlas BlowupZoo
-CAS.Continuum.RationalInterval.CertifiedEvalContext.sideHolds_of_certifiesSideConditions PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.CertifiedEvalContext.sound PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.CertifiedEvalContext.sideHolds_of_certifiesSideConditions PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.CertifiedEvalContext.sound PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.CertifiedEvalRegistry PDEAtlas
-CAS.Continuum.RationalInterval.CertifiedEvalRegistry.centeredFormEnclosureAttempt? PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.CertifiedEvalRegistry.exists_eq_add_deriv_mul_sub PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.CertifiedEvalRegistry.centeredFormEnclosureAttempt? PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.CertifiedEvalRegistry.exists_eq_add_deriv_mul_sub PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.CertifiedEvalRegistry.ofEnvironment PDEAtlas
-CAS.Continuum.RationalInterval.CertifiedEvalRegistry.selectVariableSubdivisionChoice? PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.CertifiedEvalRegistry.selectVariableSubdivisionChoice? PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.CertifiedEvalRegistry.validOn? PDEAtlas
-CAS.Continuum.RationalInterval.CertifiedEvalRegistry.variableSensitivities PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.EnclosureAttempt.approxOn_center_of_interval_eq PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.EnclosureAttempt.boundOn_abs_of_interval_eq PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.EnclosureAttempt.boundOn_of_interval_eq PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.EnclosureAttempt.enclosedOn_of_interval_eq PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.EnclosureAttempt.memReal PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.CertifiedEvalRegistry.variableSensitivities PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.EnclosureAttempt.approxOn_center_of_interval_eq PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.EnclosureAttempt.boundOn_abs_of_interval_eq PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.EnclosureAttempt.boundOn_of_interval_eq PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.EnclosureAttempt.enclosedOn_of_interval_eq PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.EnclosureAttempt.memReal PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.MemReal PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.PowDomain PDEAtlas
 CAS.Continuum.RationalInterval.PowerPrecision PDEAtlas
-CAS.Continuum.RationalInterval.Precision PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.Precision.withDepth PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.Precision.withPrec PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.Precision PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.Precision.withDepth PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.Precision.withPrec PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.absMax BlowupZoo
 CAS.Continuum.RationalInterval.absMax_nonneg BlowupZoo
 CAS.Continuum.RationalInterval.abs_le_absMax BlowupZoo
@@ -375,23 +375,23 @@ CAS.Continuum.RationalInterval.add PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.add_hi BlowupZoo
 CAS.Continuum.RationalInterval.add_lo PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.add_sound PDEAtlas BlowupZoo
-CAS.Continuum.RationalInterval.affineRange? PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.affineRange? PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.atanRangeWith PDEAtlas
 CAS.Continuum.RationalInterval.atanRangeWith_sound PDEAtlas
-CAS.Continuum.RationalInterval.atanRange_sound PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.atanRange_sound PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.checkBounds PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.checkBounds_sound BlowupZoo
 CAS.Continuum.RationalInterval.coeffRange PDEAtlas
 CAS.Continuum.RationalInterval.coeffRange_sound PDEAtlas
-CAS.Continuum.RationalInterval.compileDerivative? PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.compileTaylorJet? PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.compileDerivative? PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.compileTaylorJet? PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.const PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.const_hi PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.const_lo PDEAtlas BlowupZoo
-CAS.Continuum.RationalInterval.cosBase_sound PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.cosBase_sound PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.cosPoint PDEAtlas
 CAS.Continuum.RationalInterval.cosPoint_sound PDEAtlas
-CAS.Continuum.RationalInterval.cos_sound PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.cos_sound PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.divPositive BlowupZoo
 CAS.Continuum.RationalInterval.divPositiveOrZero PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.divPositiveOrZero_sound PDEAtlas BlowupZoo
@@ -403,8 +403,8 @@ CAS.Continuum.RationalInterval.dyadicHull_sound PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.evalPolynomial PDEAtlas
 CAS.Continuum.RationalInterval.evalPolynomial_sound PDEAtlas
 CAS.Continuum.RationalInterval.expRangeWith PDEAtlas BlowupZoo
-CAS.Continuum.RationalInterval.expRangeWith_sound PDEAtlas PDEAtlas-Blueprint BlowupZoo
-CAS.Continuum.RationalInterval.expRange_sound PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.expRangeWith_sound PDEAtlas PDEAtlas/Blueprint BlowupZoo
+CAS.Continuum.RationalInterval.expRange_sound PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.ext BlowupZoo
 CAS.Continuum.RationalInterval.hle PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.hull PDEAtlas BlowupZoo
@@ -426,12 +426,12 @@ CAS.Continuum.RationalInterval.logAbsPointIntervalWith BlowupZoo
 CAS.Continuum.RationalInterval.logMonomialPrimitiveInterval BlowupZoo
 CAS.Continuum.RationalInterval.logPointInterval BlowupZoo
 CAS.Continuum.RationalInterval.logPointIntervalWith PDEAtlas BlowupZoo
-CAS.Continuum.RationalInterval.logPointIntervalWith_sound PDEAtlas PDEAtlas-Blueprint BlowupZoo
+CAS.Continuum.RationalInterval.logPointIntervalWith_sound PDEAtlas PDEAtlas/Blueprint BlowupZoo
 CAS.Continuum.RationalInterval.logPointInterval_sound BlowupZoo
 CAS.Continuum.RationalInterval.logRange BlowupZoo
 CAS.Continuum.RationalInterval.logRangeWith PDEAtlas BlowupZoo
-CAS.Continuum.RationalInterval.logRangeWith_sound PDEAtlas PDEAtlas-Blueprint BlowupZoo
-CAS.Continuum.RationalInterval.logRange_sound PDEAtlas-Blueprint BlowupZoo
+CAS.Continuum.RationalInterval.logRangeWith_sound PDEAtlas PDEAtlas/Blueprint BlowupZoo
+CAS.Continuum.RationalInterval.logRange_sound PDEAtlas/Blueprint BlowupZoo
 CAS.Continuum.RationalInterval.logSeriesTerms BlowupZoo
 CAS.Continuum.RationalInterval.matrixTraceFourth BlowupZoo
 CAS.Continuum.RationalInterval.matrixTraceFourth_sound BlowupZoo
@@ -441,16 +441,16 @@ CAS.Continuum.RationalInterval.memReal_hull_left PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.memReal_hull_right PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.memReal_meet PDEAtlas
 CAS.Continuum.RationalInterval.memReal_of_bounds BlowupZoo
-CAS.Continuum.RationalInterval.memReal_rationalHull PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.memReal_rationalHull PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.mem_Icc_of_bounds BlowupZoo
-CAS.Continuum.RationalInterval.mem_affineRange_of_memBox PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.mem_affineRange_of_memBox PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.mul PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.mulUnits BlowupZoo
 CAS.Continuum.RationalInterval.mulUnits_eq BlowupZoo
 CAS.Continuum.RationalInterval.mulUnits_ordered BlowupZoo
 CAS.Continuum.RationalInterval.mul_hi BlowupZoo
 CAS.Continuum.RationalInterval.mul_lo PDEAtlas BlowupZoo
-CAS.Continuum.RationalInterval.mul_sound PDEAtlas PDEAtlas-Blueprint BlowupZoo
+CAS.Continuum.RationalInterval.mul_sound PDEAtlas PDEAtlas/Blueprint BlowupZoo
 CAS.Continuum.RationalInterval.neg PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.neg_hi BlowupZoo
 CAS.Continuum.RationalInterval.neg_lo BlowupZoo
@@ -484,17 +484,17 @@ CAS.Continuum.RationalInterval.rpowRat_sound PDEAtlas
 CAS.Continuum.RationalInterval.scaleNonneg BlowupZoo
 CAS.Continuum.RationalInterval.scaleNonneg_hi BlowupZoo
 CAS.Continuum.RationalInterval.scaleNonneg_lo BlowupZoo
-CAS.Continuum.RationalInterval.sinBase_sound PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.sinBase_sound PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.sinPoint PDEAtlas
 CAS.Continuum.RationalInterval.sinPoint_sound PDEAtlas
-CAS.Continuum.RationalInterval.sin_sound PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.sqrtNonnegativePointInterval_sound PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.sqrtNonnegativePointInterval_width_le PDEAtlas-Blueprint
+CAS.Continuum.RationalInterval.sin_sound PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.sqrtNonnegativePointInterval_sound PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.sqrtNonnegativePointInterval_width_le PDEAtlas/Blueprint
 CAS.Continuum.RationalInterval.sqrtPointInterval PDEAtlas
 CAS.Continuum.RationalInterval.sqrtPointInterval_sound PDEAtlas
 CAS.Continuum.RationalInterval.sqrtRange BlowupZoo
-CAS.Continuum.RationalInterval.sqrtRangeInterval_sound PDEAtlas-Blueprint
-CAS.Continuum.RationalInterval.sqrtRange_sound PDEAtlas-Blueprint BlowupZoo
+CAS.Continuum.RationalInterval.sqrtRangeInterval_sound PDEAtlas/Blueprint
+CAS.Continuum.RationalInterval.sqrtRange_sound PDEAtlas/Blueprint BlowupZoo
 CAS.Continuum.RationalInterval.sub PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.sub_hi PDEAtlas BlowupZoo
 CAS.Continuum.RationalInterval.sub_lo PDEAtlas BlowupZoo
@@ -507,89 +507,89 @@ CAS.Continuum.RationalInterval.translatedLogPanelInterval BlowupZoo
 CAS.Continuum.RationalInterval.translatedLogPanelInterval_sound BlowupZoo
 CAS.Continuum.RationalInterval.unitsRange BlowupZoo
 CAS.Continuum.RationalInterval.unitsRange_mul BlowupZoo
-CAS.Continuum.RationalModelTree.Validated.selectLeaf_relation PDEAtlas-Blueprint
-CAS.Continuum.RationalModelTree.Validated.sound_of_adaptive PDEAtlas-Blueprint
-CAS.Continuum.RationalModelTree.WithPayload.model_eq_selectedLeaf PDEAtlas-Blueprint
-CAS.Continuum.RationalModelTree.WithPayload.sound PDEAtlas-Blueprint
-CAS.Continuum.RationalModelTree.sound PDEAtlas-Blueprint
-CAS.Continuum.RationalModelTree.sound_of_adaptive PDEAtlas-Blueprint
-CAS.Continuum.RationalQuadratureRule.cast_valueOn PDEAtlas-Blueprint
-CAS.Continuum.RationalQuadratureRule.symbolicTermsOn?_sound PDEAtlas-Blueprint
-CAS.Continuum.RationalQuadratureRule.uniformComposite_toQuadratureRule_termsOn PDEAtlas-Blueprint
-CAS.Continuum.RationalQuadratureRule.uniformComposite_toQuadratureRule_valueOn PDEAtlas-Blueprint
-CAS.Continuum.RealIntervalBackend PDEAtlas-Blueprint
-CAS.Continuum.RealIntervalBackend.enclosedOn_of_memReal PDEAtlas-Blueprint
-CAS.Continuum.RealIntervalBackend.residualBound_of_memReal_le PDEAtlas-Blueprint
-CAS.Continuum.TaylorJetCert.coefficients_approx PDEAtlas-Blueprint
-CAS.Continuum.TaylorJetCert.ofDerivativeEnclosures PDEAtlas-Blueprint
-CAS.Continuum.TaylorJetCert.remainder_approx PDEAtlas-Blueprint
-CAS.Continuum.TaylorJetCert.sound PDEAtlas-Blueprint
-CAS.Continuum.TaylorJetCert.toModelApproxCert PDEAtlas-Blueprint
+CAS.Continuum.RationalModelTree.Validated.selectLeaf_relation PDEAtlas/Blueprint
+CAS.Continuum.RationalModelTree.Validated.sound_of_adaptive PDEAtlas/Blueprint
+CAS.Continuum.RationalModelTree.WithPayload.model_eq_selectedLeaf PDEAtlas/Blueprint
+CAS.Continuum.RationalModelTree.WithPayload.sound PDEAtlas/Blueprint
+CAS.Continuum.RationalModelTree.sound PDEAtlas/Blueprint
+CAS.Continuum.RationalModelTree.sound_of_adaptive PDEAtlas/Blueprint
+CAS.Continuum.RationalQuadratureRule.cast_valueOn PDEAtlas/Blueprint
+CAS.Continuum.RationalQuadratureRule.symbolicTermsOn?_sound PDEAtlas/Blueprint
+CAS.Continuum.RationalQuadratureRule.uniformComposite_toQuadratureRule_termsOn PDEAtlas/Blueprint
+CAS.Continuum.RationalQuadratureRule.uniformComposite_toQuadratureRule_valueOn PDEAtlas/Blueprint
+CAS.Continuum.RealIntervalBackend PDEAtlas/Blueprint
+CAS.Continuum.RealIntervalBackend.enclosedOn_of_memReal PDEAtlas/Blueprint
+CAS.Continuum.RealIntervalBackend.residualBound_of_memReal_le PDEAtlas/Blueprint
+CAS.Continuum.TaylorJetCert.coefficients_approx PDEAtlas/Blueprint
+CAS.Continuum.TaylorJetCert.ofDerivativeEnclosures PDEAtlas/Blueprint
+CAS.Continuum.TaylorJetCert.remainder_approx PDEAtlas/Blueprint
+CAS.Continuum.TaylorJetCert.sound PDEAtlas/Blueprint
+CAS.Continuum.TaylorJetCert.toModelApproxCert PDEAtlas/Blueprint
 CAS.Continuum.abs_sub_midpoint_le_of_approximation BlowupZoo
-CAS.Continuum.approxOn_taylorJetEval_of_coefficient_bounds PDEAtlas-Blueprint
+CAS.Continuum.approxOn_taylorJetEval_of_coefficient_bounds PDEAtlas/Blueprint
 CAS.Continuum.exists_between_derivative_zero PDEAtlas
-CAS.Continuum.exists_derivative_chain_zero_of_double_zeros PDEAtlas-Blueprint
-CAS.Continuum.exists_gaussian_quadrature PDEAtlas-Blueprint
-CAS.Continuum.exists_monic_orthogonal PDEAtlas-Blueprint
-CAS.Continuum.exists_nodalRule_gaussian PDEAtlas-Blueprint
-CAS.Continuum.exists_nodes_of_monic_splits_squarefree PDEAtlas-Blueprint
+CAS.Continuum.exists_derivative_chain_zero_of_double_zeros PDEAtlas/Blueprint
+CAS.Continuum.exists_gaussian_quadrature PDEAtlas/Blueprint
+CAS.Continuum.exists_monic_orthogonal PDEAtlas/Blueprint
+CAS.Continuum.exists_nodalRule_gaussian PDEAtlas/Blueprint
+CAS.Continuum.exists_nodes_of_monic_splits_squarefree PDEAtlas/Blueprint
 CAS.Continuum.finiteHornerEval BlowupZoo
 CAS.Continuum.finiteHornerEval_eq_sum BlowupZoo
-CAS.Continuum.gaussLegendreTwoRule.exactUpTo_three PDEAtlas-Blueprint
-CAS.Continuum.gaussLegendreTwoRule.fourthOrder PDEAtlas-Blueprint
-CAS.Continuum.gaussLegendreTwoRule.fourthOrderCert PDEAtlas-Blueprint
-CAS.Continuum.gaussianRule PDEAtlas-Blueprint
-CAS.Continuum.gaussian_exact PDEAtlas-Blueprint
-CAS.Continuum.gaussian_rules_converge PDEAtlas-Blueprint
-CAS.Continuum.gaussian_weight_pos PDEAtlas-Blueprint
-CAS.Continuum.hermiteInterpolant PDEAtlas-Blueprint
-CAS.Continuum.hermite_remainder PDEAtlas-Blueprint
-CAS.Continuum.integralOrthogonalPolynomial PDEAtlas-Blueprint
-CAS.Continuum.integral_eq_value_mul_of_pointwise_image PDEAtlas-Blueprint
+CAS.Continuum.gaussLegendreTwoRule.exactUpTo_three PDEAtlas/Blueprint
+CAS.Continuum.gaussLegendreTwoRule.fourthOrder PDEAtlas/Blueprint
+CAS.Continuum.gaussLegendreTwoRule.fourthOrderCert PDEAtlas/Blueprint
+CAS.Continuum.gaussianRule PDEAtlas/Blueprint
+CAS.Continuum.gaussian_exact PDEAtlas/Blueprint
+CAS.Continuum.gaussian_rules_converge PDEAtlas/Blueprint
+CAS.Continuum.gaussian_weight_pos PDEAtlas/Blueprint
+CAS.Continuum.hermiteInterpolant PDEAtlas/Blueprint
+CAS.Continuum.hermite_remainder PDEAtlas/Blueprint
+CAS.Continuum.integralOrthogonalPolynomial PDEAtlas/Blueprint
+CAS.Continuum.integral_eq_value_mul_of_pointwise_image PDEAtlas/Blueprint
 CAS.Continuum.integral_le_midpoint_of_second_deriv_bound BlowupZoo
 CAS.Continuum.integral_sq_le_of_midpoint_abs_bound BlowupZoo
 CAS.Continuum.integral_sq_le_of_midpoint_bound BlowupZoo
 CAS.Continuum.integral_sq_le_of_uniform_midpoint_deviation BlowupZoo
-CAS.Continuum.interpolatory_exact PDEAtlas-Blueprint
-CAS.Continuum.midpointRule.exactUpTo_one PDEAtlas-Blueprint
-CAS.Continuum.midpointRule.secondOrder PDEAtlas-Blueprint
-CAS.Continuum.momentInnerCore PDEAtlas-Blueprint
-CAS.Continuum.newtonCotes PDEAtlas-Blueprint
-CAS.Continuum.newtonCotes_exactToDegree PDEAtlas-Blueprint
-CAS.Continuum.newtonCotes_nodesIn PDEAtlas-Blueprint
-CAS.Continuum.newtonCotes_two_eval PDEAtlas-Blueprint
+CAS.Continuum.interpolatory_exact PDEAtlas/Blueprint
+CAS.Continuum.midpointRule.exactUpTo_one PDEAtlas/Blueprint
+CAS.Continuum.midpointRule.secondOrder PDEAtlas/Blueprint
+CAS.Continuum.momentInnerCore PDEAtlas/Blueprint
+CAS.Continuum.newtonCotes PDEAtlas/Blueprint
+CAS.Continuum.newtonCotes_exactToDegree PDEAtlas/Blueprint
+CAS.Continuum.newtonCotes_nodesIn PDEAtlas/Blueprint
+CAS.Continuum.newtonCotes_two_eval PDEAtlas/Blueprint
 CAS.Continuum.norm_integral_mul_le_of_nonneg BlowupZoo
 CAS.Continuum.norm_integral_mul_le_of_nonpos BlowupZoo
-CAS.Continuum.norm_integral_sub_gaussLegendreTwoRule_valueOn_le PDEAtlas-Blueprint
-CAS.Continuum.norm_integral_sub_midpointRule_valueOn_le PDEAtlas-Blueprint
-CAS.Continuum.norm_integral_sub_simpsonRule_valueOn_le PDEAtlas PDEAtlas-Blueprint
-CAS.Continuum.norm_integral_sub_trapezoidRule_valueOn_le PDEAtlas-Blueprint
-CAS.Continuum.orthogonalPolynomial PDEAtlas-Blueprint
-CAS.Continuum.orthogonalPolynomial_one PDEAtlas-Blueprint
-CAS.Continuum.orthogonalPolynomial_orthogonal PDEAtlas-Blueprint
-CAS.Continuum.orthogonalPolynomial_recurrence PDEAtlas-Blueprint
-CAS.Continuum.orthogonalPolynomial_unique PDEAtlas-Blueprint
-CAS.Continuum.orthogonalPolynomial_zero PDEAtlas-Blueprint
-CAS.Continuum.orthogonal_factor_has_root PDEAtlas-Blueprint
-CAS.Continuum.orthogonal_root_mem_Ioo PDEAtlas-Blueprint
-CAS.Continuum.orthogonal_splits PDEAtlas-Blueprint
-CAS.Continuum.orthogonal_squarefree PDEAtlas-Blueprint
-CAS.Continuum.polynomialIntegral_square_pos PDEAtlas-Blueprint
-CAS.Continuum.recurrenceAlpha PDEAtlas-Blueprint
-CAS.Continuum.recurrenceBeta PDEAtlas-Blueprint
-CAS.Continuum.recurrenceBeta_eq_norm_ratio PDEAtlas-Blueprint
-CAS.Continuum.recurrenceBeta_pos PDEAtlas-Blueprint
-CAS.Continuum.scalarTaylorPolynomialWithin_eval PDEAtlas-Blueprint
-CAS.Continuum.scalarTaylorPolynomialWithin_natDegree_le PDEAtlas-Blueprint
-CAS.Continuum.simpsonRule.exactUpTo_three PDEAtlas-Blueprint
-CAS.Continuum.simpsonRule.fourthOrder PDEAtlas-Blueprint
-CAS.Continuum.simpsonRule.fourthOrderCert PDEAtlas-Blueprint
+CAS.Continuum.norm_integral_sub_gaussLegendreTwoRule_valueOn_le PDEAtlas/Blueprint
+CAS.Continuum.norm_integral_sub_midpointRule_valueOn_le PDEAtlas/Blueprint
+CAS.Continuum.norm_integral_sub_simpsonRule_valueOn_le PDEAtlas PDEAtlas/Blueprint
+CAS.Continuum.norm_integral_sub_trapezoidRule_valueOn_le PDEAtlas/Blueprint
+CAS.Continuum.orthogonalPolynomial PDEAtlas/Blueprint
+CAS.Continuum.orthogonalPolynomial_one PDEAtlas/Blueprint
+CAS.Continuum.orthogonalPolynomial_orthogonal PDEAtlas/Blueprint
+CAS.Continuum.orthogonalPolynomial_recurrence PDEAtlas/Blueprint
+CAS.Continuum.orthogonalPolynomial_unique PDEAtlas/Blueprint
+CAS.Continuum.orthogonalPolynomial_zero PDEAtlas/Blueprint
+CAS.Continuum.orthogonal_factor_has_root PDEAtlas/Blueprint
+CAS.Continuum.orthogonal_root_mem_Ioo PDEAtlas/Blueprint
+CAS.Continuum.orthogonal_splits PDEAtlas/Blueprint
+CAS.Continuum.orthogonal_squarefree PDEAtlas/Blueprint
+CAS.Continuum.polynomialIntegral_square_pos PDEAtlas/Blueprint
+CAS.Continuum.recurrenceAlpha PDEAtlas/Blueprint
+CAS.Continuum.recurrenceBeta PDEAtlas/Blueprint
+CAS.Continuum.recurrenceBeta_eq_norm_ratio PDEAtlas/Blueprint
+CAS.Continuum.recurrenceBeta_pos PDEAtlas/Blueprint
+CAS.Continuum.scalarTaylorPolynomialWithin_eval PDEAtlas/Blueprint
+CAS.Continuum.scalarTaylorPolynomialWithin_natDegree_le PDEAtlas/Blueprint
+CAS.Continuum.simpsonRule.exactUpTo_three PDEAtlas/Blueprint
+CAS.Continuum.simpsonRule.fourthOrder PDEAtlas/Blueprint
+CAS.Continuum.simpsonRule.fourthOrderCert PDEAtlas/Blueprint
 CAS.Continuum.simpsonRule_valueOn_eq_formula PDEAtlas
-CAS.Continuum.taylorApproxCert PDEAtlas-Blueprint
-CAS.Continuum.taylorJetEval_exact PDEAtlas-Blueprint
-CAS.Continuum.taylorLeafCandidate PDEAtlas-Blueprint
-CAS.Continuum.trapezoidRule.exactUpTo_one PDEAtlas-Blueprint
-CAS.Continuum.trapezoidRule.secondOrder PDEAtlas-Blueprint
+CAS.Continuum.taylorApproxCert PDEAtlas/Blueprint
+CAS.Continuum.taylorJetEval_exact PDEAtlas/Blueprint
+CAS.Continuum.taylorLeafCandidate PDEAtlas/Blueprint
+CAS.Continuum.trapezoidRule.exactUpTo_one PDEAtlas/Blueprint
+CAS.Continuum.trapezoidRule.secondOrder PDEAtlas/Blueprint
 CAS.Continuum.uniformCompositeValue BlowupZoo
 CAS.Continuum.uniformMeshPoint BlowupZoo
 CAS.Continuum.uniformMeshPoint_end BlowupZoo
@@ -597,9 +597,9 @@ CAS.Continuum.uniformMeshPoint_strictMono BlowupZoo
 CAS.Continuum.uniformMeshPoint_succ_sub BlowupZoo
 CAS.Continuum.uniformMeshPoint_zero BlowupZoo
 CAS.Continuum.weightedSum BlowupZoo
-CAS.Continuum.weightedSum_compositeSimpsonTerms PDEAtlas-Blueprint
+CAS.Continuum.weightedSum_compositeSimpsonTerms PDEAtlas/Blueprint
 CAS.Continuum.weightedSum_cons BlowupZoo
-CAS.Continuum.weightedSum_uniformCompositeTerms PDEAtlas-Blueprint
+CAS.Continuum.weightedSum_uniformCompositeTerms PDEAtlas/Blueprint
 CAS.DiffExpr PDEAtlas
 CAS.DiffExpr.AnalyticSideCondition PDEAtlas
 CAS.DiffExpr.D PDEAtlas
@@ -631,7 +631,7 @@ CAS.DiffExpr.sin PDEAtlas
 CAS.DiffExpr.sqrt PDEAtlas
 CAS.DiffExpr.sub PDEAtlas
 CAS.DiffExpr.unknown PDEAtlas
-CAS.Domain.PatchCover.lift PDEAtlas-Blueprint
+CAS.Domain.PatchCover.lift PDEAtlas/Blueprint
 CAS.Elaboration.RealExpression.Config.coordinates BlowupZoo
 CAS.Elaboration.RealExpression.Config.operation BlowupZoo
 CAS.Elaboration.RealExpression.Config.rationalLiterals BlowupZoo
@@ -653,10 +653,10 @@ CAS.Exact.VectorResidual.vectorFn PDEAtlas
 CAS.Exact.exprFn PDEAtlas
 CAS.Exact.zeroFn PDEAtlas
 CAS.ExactTactic.tacticCas PDEAtlas
-CAS.IntegrationCheck.AntiderivativeCert.eval_diff_eq PDEAtlas-Blueprint
-CAS.IntegrationCheck.AntiderivativeCert.intervalIntegral_eq_sub_eval_add_smul_single PDEAtlas-Blueprint
-CAS.IntegrationCheck.certifyCandidate? PDEAtlas-Blueprint
-CAS.IntegrationPlanner.candidate? PDEAtlas-Blueprint
+CAS.IntegrationCheck.AntiderivativeCert.eval_diff_eq PDEAtlas/Blueprint
+CAS.IntegrationCheck.AntiderivativeCert.intervalIntegral_eq_sub_eval_add_smul_single PDEAtlas/Blueprint
+CAS.IntegrationCheck.certifyCandidate? PDEAtlas/Blueprint
+CAS.IntegrationPlanner.candidate? PDEAtlas/Blueprint
 CAS.Numerics.Binary64Word.add BlowupZoo
 CAS.Numerics.Binary64Word.add_pack_fast BlowupZoo
 CAS.Numerics.Binary64Word.beq_eq_decide BlowupZoo
@@ -960,7 +960,7 @@ CAS.Numerics.centerBlockCheck BlowupZoo
 CAS.Numerics.centerEntryOk_of_blockCheck BlowupZoo
 CAS.Numerics.centerEntryOk_spec BlowupZoo
 CAS.Numerics.centerRowSlots BlowupZoo
-CAS.Numerics.claim_of_batch_checks PDEAtlas-Blueprint
+CAS.Numerics.claim_of_batch_checks PDEAtlas/Blueprint
 CAS.Numerics.coefNegSum BlowupZoo
 CAS.Numerics.coefPosSum BlowupZoo
 CAS.Numerics.combValueN BlowupZoo
@@ -990,7 +990,7 @@ CAS.Numerics.fitsSlot_sum_mul PDEAtlas BlowupZoo
 CAS.Numerics.fitsSlot_sum_mul_le BlowupZoo
 CAS.Numerics.forall_lt_add_of_forall_fin BlowupZoo
 CAS.Numerics.forall_lt_of_forall_fin BlowupZoo
-CAS.Numerics.forall_of_batchAll PDEAtlas-Blueprint BlowupZoo
+CAS.Numerics.forall_of_batchAll PDEAtlas/Blueprint BlowupZoo
 CAS.Numerics.forall_of_rangeAll BlowupZoo
 CAS.Numerics.form_le_of_ldltCheck_captureMapMatrix BlowupZoo
 CAS.Numerics.form_le_of_ldltCheck_massMapMatrix BlowupZoo
@@ -1359,35 +1359,35 @@ CAS.Numerics.zUp_eq BlowupZoo
 CAS.Numerics.zUp_zPack BlowupZoo
 CAS.Numerics.zigzagMagnitudes BlowupZoo
 CAS.Numerics.zigzagProductCheck BlowupZoo
-CAS.Polynomial.RealRoot.CauchyBoundCertificate.abs_lt_bound PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.GlobalPolynomialIsolationCertificate.toGlobalRootAtlas PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.GlobalRootAtlas.root_mem_region PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.IntervalNewtonCertificate.existsUnique_root PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.IntervalNewtonCertificate.nonzeroOn_of_excludesRoots_eq_true PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.IntervalNewtonCertificate.root_mem_image PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.PolynomialIsolationCertificate.toRootAtlas PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.RadicalCertificate.derivative_ne_zero_at_root PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.RadicalCertificate.evalReal_eq_zero_iff PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.RadicalCertificate.generate? PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.RootAtlas.root_mem_region PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.RootAtlas.transportAlongRadical PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.RootBracket.existsUnique_root PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.SturmCertificate.first_polynomial PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.SturmCertificate.recurrence_head_identity PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.SturmCertificate.recurrence_terminal_nonzero PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.SturmCertificate.second_polynomial PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.SturmCertificate.valid PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.SturmCertificate.variationDifference_eq_rootSet_ncard PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.SturmIntervalCertificate.existsUnique_root PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.SturmSubdivisionCertificate.nodeCount_eq_rootSet_ncard PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.SturmSubdivisionCertificate.toRootAtlas PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.centredInterval_sound PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.enclosure_sound PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.evalInterval_sound PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.nonzeroOn_of_rootFreeOn_eq_true PDEAtlas-Blueprint
-CAS.Polynomial.RealRoot.nonzeroOn_of_rootFree_eq_true PDEAtlas-Blueprint
+CAS.Polynomial.RealRoot.CauchyBoundCertificate.abs_lt_bound PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.GlobalPolynomialIsolationCertificate.toGlobalRootAtlas PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.GlobalRootAtlas.root_mem_region PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.IntervalNewtonCertificate.existsUnique_root PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.IntervalNewtonCertificate.nonzeroOn_of_excludesRoots_eq_true PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.IntervalNewtonCertificate.root_mem_image PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.PolynomialIsolationCertificate.toRootAtlas PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.RadicalCertificate.derivative_ne_zero_at_root PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.RadicalCertificate.evalReal_eq_zero_iff PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.RadicalCertificate.generate? PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.RootAtlas.root_mem_region PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.RootAtlas.transportAlongRadical PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.RootBracket.existsUnique_root PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.SturmCertificate.first_polynomial PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.SturmCertificate.recurrence_head_identity PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.SturmCertificate.recurrence_terminal_nonzero PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.SturmCertificate.second_polynomial PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.SturmCertificate.valid PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.SturmCertificate.variationDifference_eq_rootSet_ncard PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.SturmIntervalCertificate.existsUnique_root PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.SturmSubdivisionCertificate.nodeCount_eq_rootSet_ncard PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.SturmSubdivisionCertificate.toRootAtlas PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.centredInterval_sound PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.enclosure_sound PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.evalInterval_sound PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.nonzeroOn_of_rootFreeOn_eq_true PDEAtlas/Blueprint
+CAS.Polynomial.RealRoot.nonzeroOn_of_rootFree_eq_true PDEAtlas/Blueprint
 CAS.Polynomial.Sparse.Univariate PDEAtlas
-CAS.Polynomial.Sparse.Univariate.DivisionResult.polynomial_identity PDEAtlas-Blueprint
+CAS.Polynomial.Sparse.Univariate.DivisionResult.polynomial_identity PDEAtlas/Blueprint
 CAS.Polynomial.Sparse.derivative PDEAtlas
 CAS.Polynomial.Sparse.evalRat PDEAtlas
 CAS.Polynomial.Sparse.evalReal PDEAtlas
@@ -1512,7 +1512,7 @@ CAS.Splines.polynomialJet_succ PDEAtlas BlowupZoo
 CAS.Splines.polynomialJet_zero PDEAtlas BlowupZoo
 CAS.Splines.polynomial_derivative_eval_translated BlowupZoo
 CAS.Splines.translatedHermiteCoefficients BlowupZoo
-CAS.Tactic.Certificate.closeFromLocalCertificates PDEAtlas-Blueprint
+CAS.Tactic.Certificate.closeFromLocalCertificates PDEAtlas/Blueprint
 CAS.Tactic.ConditionalRewrites.addSquareRootFacts PDEAtlas
 CAS.Tactic.DerivativeBridge.Derivative PDEAtlas
 CAS.Tactic.DerivativeBridge.Derivative.function PDEAtlas
@@ -1557,20 +1557,20 @@ CAS.Tactic.RealExpression.EmbeddedReflection.expression PDEAtlas
 CAS.Tactic.RealExpression.EmbeddedReflection.parameterCount PDEAtlas
 CAS.Tactic.RealExpression.EmbeddedReflection.parameters PDEAtlas
 CAS.Tactic.RealExpression.reflectEmbedded PDEAtlas
-CAS.Verified.Expr PDEAtlas PDEAtlas-Blueprint BlowupZoo
+CAS.Verified.Expr PDEAtlas PDEAtlas/Blueprint BlowupZoo
 CAS.Verified.Expr.Alg.NormResult.expr PDEAtlas
 CAS.Verified.Expr.Alg.NormResult.nonzero PDEAtlas
 CAS.Verified.Expr.Alg.SideHolds PDEAtlas
 CAS.Verified.Expr.Alg.ZeroCheck.sideHolds_of_nonzero_eq_nil PDEAtlas
-CAS.Verified.Expr.Alg.eval_eq_zero_of_normalizeWithSide_eq_zero PDEAtlas-Blueprint
-CAS.Verified.Expr.Alg.eval_eq_zero_of_normalize_eq_zero PDEAtlas-Blueprint
+CAS.Verified.Expr.Alg.eval_eq_zero_of_normalizeWithSide_eq_zero PDEAtlas/Blueprint
+CAS.Verified.Expr.Alg.eval_eq_zero_of_normalize_eq_zero PDEAtlas/Blueprint
 CAS.Verified.Expr.Alg.eval_mvNormalizeExpr?_eq PDEAtlas
 CAS.Verified.Expr.Alg.eval_normalize PDEAtlas
 CAS.Verified.Expr.Alg.mvNormalizeExpr? PDEAtlas
 CAS.Verified.Expr.Alg.mvPolyOf? PDEAtlas
 CAS.Verified.Expr.Alg.mvPolyVal_eq_eval_of_mvPolyOf? PDEAtlas
 CAS.Verified.Expr.Alg.normalize PDEAtlas
-CAS.Verified.Expr.Alg.proportionality?_sound PDEAtlas-Blueprint
+CAS.Verified.Expr.Alg.proportionality?_sound PDEAtlas/Blueprint
 CAS.Verified.Expr.DiffDerivation PDEAtlas
 CAS.Verified.Expr.DiffDerivation.build PDEAtlas
 CAS.Verified.Expr.DiffDerivation.fderiv_apply_single_eq_eval_rawDerivative PDEAtlas
@@ -1582,12 +1582,12 @@ CAS.Verified.Expr.IsPolynomial.diff PDEAtlas
 CAS.Verified.Expr.IsPolynomial.mapVars PDEAtlas
 CAS.Verified.Expr.IsPolynomial.simplify PDEAtlas
 CAS.Verified.Expr.IsPolynomial.validAt PDEAtlas
-CAS.Verified.Expr.RationalCanonical.route_sound PDEAtlas-Blueprint
-CAS.Verified.Expr.SideClaimRoute PDEAtlas-Blueprint
-CAS.Verified.Expr.SideClaimRoute.exact PDEAtlas-Blueprint
+CAS.Verified.Expr.RationalCanonical.route_sound PDEAtlas/Blueprint
+CAS.Verified.Expr.SideClaimRoute PDEAtlas/Blueprint
+CAS.Verified.Expr.SideClaimRoute.exact PDEAtlas/Blueprint
 CAS.Verified.Expr.SideClaimRoute.nonzero PDEAtlas
 CAS.Verified.Expr.SideClaimRoute.rhs PDEAtlas
-CAS.Verified.Expr.SideClaimRoute.sound_of_nonzero_eq_nil PDEAtlas-Blueprint
+CAS.Verified.Expr.SideClaimRoute.sound_of_nonzero_eq_nil PDEAtlas/Blueprint
 CAS.Verified.Expr.SymVar PDEAtlas
 CAS.Verified.Expr.SymVar.expr PDEAtlas
 CAS.Verified.Expr.SymVar.idx PDEAtlas
@@ -1605,27 +1605,27 @@ CAS.Verified.Expr.closedCurl2 PDEAtlas
 CAS.Verified.Expr.closedCurl3 PDEAtlas
 CAS.Verified.Expr.closedDivergence PDEAtlas
 CAS.Verified.Expr.closedGradient PDEAtlas
-CAS.Verified.Expr.closedGradient_eval_eq_gradient PDEAtlas-Blueprint
+CAS.Verified.Expr.closedGradient_eval_eq_gradient PDEAtlas/Blueprint
 CAS.Verified.Expr.closedLaplacian PDEAtlas
 CAS.Verified.Expr.closedPartial PDEAtlas
 CAS.Verified.Expr.conditionFree PDEAtlas
-CAS.Verified.Expr.contDiffAt_eval PDEAtlas PDEAtlas-Blueprint
-CAS.Verified.Expr.contDiffOn_eval_paramEmbed PDEAtlas-Blueprint
-CAS.Verified.Expr.contDiffOn_univariateEval PDEAtlas-Blueprint
-CAS.Verified.Expr.contDiff_eval_lineEmbed PDEAtlas-Blueprint
-CAS.Verified.Expr.contDiff_eval_paramEmbed PDEAtlas-Blueprint
-CAS.Verified.Expr.containsReal_evalZero? PDEAtlas-Blueprint
-CAS.Verified.Expr.containsReal_loweredIntervals PDEAtlas-Blueprint
+CAS.Verified.Expr.contDiffAt_eval PDEAtlas PDEAtlas/Blueprint
+CAS.Verified.Expr.contDiffOn_eval_paramEmbed PDEAtlas/Blueprint
+CAS.Verified.Expr.contDiffOn_univariateEval PDEAtlas/Blueprint
+CAS.Verified.Expr.contDiff_eval_lineEmbed PDEAtlas/Blueprint
+CAS.Verified.Expr.contDiff_eval_paramEmbed PDEAtlas/Blueprint
+CAS.Verified.Expr.containsReal_evalZero? PDEAtlas/Blueprint
+CAS.Verified.Expr.containsReal_loweredIntervals PDEAtlas/Blueprint
 CAS.Verified.Expr.containsVar PDEAtlas BlowupZoo
 CAS.Verified.Expr.cos PDEAtlas BlowupZoo
 CAS.Verified.Expr.diff PDEAtlas
-CAS.Verified.Expr.differentiableAt_eval PDEAtlas-Blueprint
-CAS.Verified.Expr.differentiable_eval_lineEmbed PDEAtlas-Blueprint
+CAS.Verified.Expr.differentiableAt_eval PDEAtlas/Blueprint
+CAS.Verified.Expr.differentiable_eval_lineEmbed PDEAtlas/Blueprint
 CAS.Verified.Expr.div PDEAtlas BlowupZoo
 CAS.Verified.Expr.e PDEAtlas BlowupZoo
 CAS.Verified.Expr.eval PDEAtlas
 CAS.Verified.Expr.evalRat? BlowupZoo
-CAS.Verified.Expr.evalRat?_sound PDEAtlas-Blueprint
+CAS.Verified.Expr.evalRat?_sound PDEAtlas/Blueprint
 CAS.Verified.Expr.eval_addList PDEAtlas
 CAS.Verified.Expr.eval_addList_ofFn PDEAtlas
 CAS.Verified.Expr.eval_div_operator PDEAtlas
@@ -1633,12 +1633,12 @@ CAS.Verified.Expr.eval_mapVars PDEAtlas
 CAS.Verified.Expr.eval_mkRatConst PDEAtlas
 CAS.Verified.Expr.eval_mul_operator PDEAtlas
 CAS.Verified.Expr.eval_pow_operator PDEAtlas
-CAS.Verified.Expr.eval_realPowerDeepCleanup PDEAtlas-Blueprint
+CAS.Verified.Expr.eval_realPowerDeepCleanup PDEAtlas/Blueprint
 CAS.Verified.Expr.eval_simplify PDEAtlas
 CAS.Verified.Expr.eval_sub_operator PDEAtlas
 CAS.Verified.Expr.eval_sum PDEAtlas
 CAS.Verified.Expr.eval_sumFin PDEAtlas
-CAS.Verified.Expr.eval_toFloatLib PDEAtlas PDEAtlas-Blueprint
+CAS.Verified.Expr.eval_toFloatLib PDEAtlas PDEAtlas/Blueprint
 CAS.Verified.Expr.eval_trigSimplify PDEAtlas
 CAS.Verified.Expr.eventually_validAt PDEAtlas
 CAS.Verified.Expr.eventually_validAt_paramEmbed PDEAtlas
@@ -1650,8 +1650,8 @@ CAS.Verified.Expr.hasFDerivAt_eval_paramEmbed PDEAtlas
 CAS.Verified.Expr.hasFDerivAt_paramEmbed PDEAtlas
 CAS.Verified.Expr.int PDEAtlas BlowupZoo
 CAS.Verified.Expr.isPolynomial_addList PDEAtlas
-CAS.Verified.Expr.isWellFormed PDEAtlas-Blueprint
-CAS.Verified.Expr.iteratedDerivWithin_univariateEval_eq_symbolicDerivative PDEAtlas-Blueprint
+CAS.Verified.Expr.isWellFormed PDEAtlas/Blueprint
+CAS.Verified.Expr.iteratedDerivWithin_univariateEval_eq_symbolicDerivative PDEAtlas/Blueprint
 CAS.Verified.Expr.iteratedDiff PDEAtlas
 CAS.Verified.Expr.log PDEAtlas BlowupZoo
 CAS.Verified.Expr.mapVars PDEAtlas BlowupZoo
@@ -1668,7 +1668,7 @@ CAS.Verified.Expr.pow PDEAtlas BlowupZoo
 CAS.Verified.Expr.rat PDEAtlas BlowupZoo
 CAS.Verified.Expr.renderWith BlowupZoo
 CAS.Verified.Expr.rpow PDEAtlas BlowupZoo
-CAS.Verified.Expr.sideHolds_of_compactNonzero PDEAtlas-Blueprint
+CAS.Verified.Expr.sideHolds_of_compactNonzero PDEAtlas/Blueprint
 CAS.Verified.Expr.simplify PDEAtlas
 CAS.Verified.Expr.sin PDEAtlas BlowupZoo
 CAS.Verified.Expr.sqrt PDEAtlas BlowupZoo
@@ -1686,7 +1686,7 @@ CAS.dotProduct_eval_eq_sum PDEAtlas
 CAS.frobeniusInnerProduct PDEAtlas
 CAS.frobeniusInnerProduct_eval_eq_sum PDEAtlas
 CAS.hessian PDEAtlas
-CAS.integrate? PDEAtlas-Blueprint
+CAS.integrate? PDEAtlas/Blueprint
 CAS.jacobian PDEAtlas
 CAS.radius3 PDEAtlas
 CAS.radiusSq3 PDEAtlas

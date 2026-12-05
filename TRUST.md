@@ -17,7 +17,10 @@ ever sets that option to `false` (`CAS/Tactic/ProofCarrier.lean`).
   integrals, `IntegrableOn`, `HasSum`, `tsum`), so they mean what those definitions mean.
 - The SymLean definitions that appear in printed statements, which you have to read to know what an
   answer states: `CAS.erf` (the definition of Mathlib pull request #34053),
-  `CAS.Analysis.SpecialFunctions.legendre`, `CAS.AlgRoot.real` and `CAS.AlgRoot.complex`
+  `CAS.Analysis.SpecialFunctions.legendre`, the Laguerre, Jacobi and Gegenbauer polynomials
+  `laguerre`, `jacobi` and `gegenbauer` of the same namespace (Mathlib has none of them; they follow
+  DLMF Chapter 18 and are proved to agree with `legendre` and Mathlib's Chebyshev polynomials at the
+  classical parameters), `CAS.AlgRoot.real` and `CAS.AlgRoot.complex`
   (`Classical.epsilon` choices, meaningful under `real_spec` and `complex_spec`), `coeffEval`
   (Horner evaluation at a real point), `polyC` (Mathlib's `Polynomial.ofCoeffList` mapped to `ℂ`),
   the relations `EnclosedOn`, `BoundOn`, `ApproxOn` and `ResidualBound` of
@@ -34,6 +37,32 @@ ever sets that option to `false` (`CAS/Tactic/ProofCarrier.lean`).
 - Lake's rebuild rule. A module-system importer isn't rebuilt when only the compiled code of an
   imported tactic changes, so a `#guard_msgs` that pins tactic output can replay a stale message
   until that module is rebuilt.
+
+## Checking with other kernels
+
+A SymLean proof is an ordinary Lean proof, so the independent checkers that `lake check --paranoid`
+runs can check it like any other. We checked nanoda and con-ron on the `cega` examples of this
+repository (each accepts about 45,000 declarations in under a minute) and on a large certificate of
+BlowupZoo (one row of a node test that Lean's kernel checks in 9 s: nanoda took 4 minutes,
+con-ron 9).
+
+Two things make large certificates slow there, neither of them in SymLean:
+
+- `leanexport`, which writes a proof out for those checkers, prints every number in decimal with
+  `Nat.repr`. In Lean v4.36.0 that takes time quadratic in the length of the number
+  ([lean4#5771](https://github.com/leanprover/lean4/issues/5771)): a literal of 400,000 digits takes
+  45 s, so a certificate with thousands of them takes hours to export. Lean's own kernel doesn't use
+  the export.
+- The independent checkers are kept small and simple, which is what makes them a good second
+  opinion, and they are slower than Lean's kernel on long computations over large numbers. For
+  instance, nanoda uses the pure-Rust `num-bigint`, where Lean's kernel uses GMP.
+
+The versions that come with Lean v4.37.0-rc2 are much better at the second. On a `cega` product
+certificate of BlowupZoo with numbers of about two million bits, which Lean's kernel checks in
+0.43 s, the con-ron of Lean v4.36.0 ran out of memory past 48 GB, and the con-ron of v4.37.0-rc2
+took 3 s and 233 MB. Its nanoda also no longer overflows its stack on some equalities of rational
+numbers that the older one evaluated one step at a time. So for large certificates, use the
+checkers of v4.37.0-rc2 or later. Once Lean's `Nat.repr` is fast, the export won't be slow either.
 
 ## Only in the fast profile
 
@@ -162,7 +191,7 @@ ever sets that option to `false` (`CAS/Tactic/ProofCarrier.lean`).
   in `doc/local/` there if that directory exists, unless `XCAS_ROOT` names another place. SageMath
   and Maxima also keep caches, in the directories that `DOT_SAGE` and `MAXIMA_USERDIR` name, by
   default under the home directory.
-- FloatLib v4.2.0: its executable arithmetic can run in compiled searches and `#eval`, and the
+- FloatLib v4.3.0: its executable arithmetic can run in compiled searches and `#eval`, and the
   enclosure theorems are kernel-checked.
 
 ## Documentation

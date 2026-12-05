@@ -2,7 +2,7 @@
 id = "special-functions"
 kind = "guide"
 title = "Special functions"
-summary = "Gamma and zeta values, Bernoulli numbers, the error function, Bessel functions and the classical orthogonal polynomials, each with its theorem."
+summary = "Gamma and zeta values, Bernoulli numbers, the error function, Bessel functions and the classical orthogonal polynomials, Laguerre, Jacobi and Gegenbauer included, each with its theorem."
 related_guides = ["number-theory", "numerics", "polynomials", "series-limits"]
 tutorials = ["first-hour"]
 +++
@@ -23,6 +23,9 @@ With special functions the conventions matter as much as the values. Mathlib’s
 - ChebyshevU
 - HermiteH
 - HermiteHe
+- LaguerreL
+- JacobiP
+- GegenbauerC
 :::
 
 The Gamma function at a half-integer is a rational multiple of $\sqrt{\pi}$, and the theorem is about Mathlib’s `Real.Gamma`, so a proof can use it as it is:
@@ -37,10 +40,16 @@ A Chebyshev polynomial comes in monomials, and the theorem holds in every commut
 #cas (ChebyshevT 5 x)
 ```
 
+The Laguerre, Jacobi and Gegenbauer polynomials take rational parameters as well. Mathlib has none of the three, so they are SymLean’s own `laguerre`, `jacobi` and `gegenbauer`, defined as in Chapter 18 of the [DLMF](https://dlmf.nist.gov/18): the Laguerre and Gegenbauer polynomials by their three-term recurrences ([§18.9](https://dlmf.nist.gov/18.9)), the Jacobi polynomials by the explicit sum [(18.5.7)](https://dlmf.nist.gov/18.5.E7), since their recurrence has a leading factor that vanishes for some parameters. We also prove the other standard facts and the connections to the families that exist already: $P_n^{(0,0)}$ and $C_n^{(1/2)}$ are `LegendreP`, $P_n^{(-1/2,-1/2)}$ is a multiple of `ChebyshevT` and $C_n^{(1)}$ is `ChebyshevU`. The theorem holds in every field of characteristic zero, and `cas` proves the same expansions in a proof:
+
+```lean
+#cas (JacobiP 3 (1/2) (-1/2) x)
+```
+
 Here are thirty proved digits of $\operatorname{erf} 1$. The Mathlib that SymLean builds on has no error function, so `erf` is SymLean’s own `CAS.erf`, defined by the Gaussian integral $\operatorname{erf} x = \frac{2}{\sqrt{\pi}} \int_0^x e^{-t^2}\,dt$. When it appears in a statement of yours, that definition is part of what a reader has to check:
 
 ```lean
 #cas [N 30] (erf 1)
 ```
 
-The exact values cover a fixed set of points. `gamma` takes integers and half-integers with $|q| \le \tfrac{1001}{2}$, and `zeta` takes even positive integers and nonpositive integers with $-59 \le s \le 60$. At the odd integers $s \ge 3$ there is no formula, and `zeta` refuses. At a pole of $\Gamma$ the theorem is Mathlib’s value there, `Real.Gamma q = 0`, and the report says so. `erf` and `BesselJ` stop at 30 digits. The orthogonal polynomials have caps on the degree, from 30 for `LegendreP` to 80 for the Chebyshev polynomials and `HermiteHe`, and `BernoulliB` stops at $n = 60$. `gamma` and `zeta` are evaluated only when the call is the whole input of `#cas`, not inside a larger expression.
+The exact values cover a fixed set of points. `gamma` takes integers and half-integers with $|q| \le \tfrac{1001}{2}$, and `zeta` takes even positive integers and nonpositive integers with $-59 \le s \le 60$. At the odd integers $s \ge 3$ there is no formula, and `zeta` refuses. At a pole of $\Gamma$ the theorem is Mathlib’s value there, `Real.Gamma q = 0`, and the report says so. `erf` and `BesselJ` stop at 30 digits. The orthogonal polynomials have caps on the degree, from 20 for `JacobiP` and 30 for `LegendreP`, `LaguerreL` and `GegenbauerC` to 80 for the Chebyshev polynomials and `HermiteHe`, and `BernoulliB` stops at $n = 60$. `gamma` and `zeta` are evaluated only when the call is the whole input of `#cas`, not inside a larger expression.

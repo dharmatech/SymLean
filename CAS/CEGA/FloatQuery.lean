@@ -77,8 +77,8 @@ affine, hyperbolic and `exp (log _)` routes have no float form, nor has the quad
   SIAM, Philadelphia, 2009, <https://doi.org/10.1137/1.9780898717716>. Chapter 3 for outward
   rounding, Chapter 6 for the refinement of an interval extension by subdivision.
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, <https://github.com/lean-dojo/FloatLib>. The binary formats, their outward
-  rounding and the interval backends.
+  Arithmetic in Lean*, v4.3.0, <https://github.com/lean-dojo/FloatLib>. The binary formats, their
+  outward rounding and the interval backends.
 -/
 
 @[expose] public section

@@ -26,9 +26,11 @@ Inside a proof, `cas` is the main entry point. I wanted one tactic to try on a c
 - Calculus: `deriv f x = e`, `HasDerivAt f e x`, `HasDerivWithinAt`, `DifferentiableAt`, `iteratedDeriv n f x = e` for a literal `n`, nested derivatives, and `Continuous`, `ContinuousOn`, `Differentiable`, `ContDiff`, `AnalyticAt` and their relatives over `ℝ`.
 - Integrals: `(∫ x in a..b, f x) = v` and improper integrals such as `(∫ t in Set.Ioi 0, f t) = v`, also with their integrability, `IntegrableOn f (Set.Ioi 0) ∧ ∫ t in Set.Ioi 0, f t = v`, by an analytic theorem, one integration by parts or a checked primitive.
 - The theorems that the `#cas` modes print: algebra, matrices and number theory, limits at a rational point and at `atTop` and `atBot`, the sign of a polynomial and counts of real roots.
+- Recurrences: `a t = Y` and `∀ n, a n = Y n` for a sequence `a : ℕ → ℝ` whose linear recurrence and initial values are hypotheses, by the theorem of [[rsolve]].
 - Ideals and determinants: `f ∈ Ideal.span {g₁, …, gₘ}` and equalities of spans, with cofactors from a Gröbner basis, and goals with determinants of matrix literals.
+- Laguerre, Jacobi and Gegenbauer polynomials: `Polynomial.eval x P = e` for one of `CAS.Analysis.SpecialFunctions.laguerre`, `jacobi` and `gegenbauer` at a numeral degree and rational parameters, in a field of characteristic zero, by the expansion that [[LaguerreL]], [[JacobiP]] and [[GegenbauerC]] print.
 - Inequalities on real variables that hypotheses bound by rational numbers, such as `0 ≤ x` and `x ≤ 1`, by the box route of [[cega]].
-- The routes run in a fixed order: determinants, ideals, the `#cas` theorems, derivatives, integrals, the checked evaluator, arithmetic, equation hypotheses, the checked identity route, the box route, elementary rewrites, `norm_num`, and `grind` last.
+- The routes run in a fixed order: determinants, the classical polynomials, ideals, the `#cas` theorems, derivatives, integrals, the checked evaluator, recurrences, arithmetic, equation hypotheses, the checked identity route, the box route, elementary rewrites, `norm_num`, and `grind` last.
 - A derivative or an integral whose function needs a condition, such as $x \ne 0$ for $\log x$, takes it from a hypothesis in the local context or from `cas using h`.
 - `set_option cas.grindHeartbeats n` sets the budget of the `grind` and `norm_num` fallbacks in thousands of heartbeats, by default `20000`, and `0` turns them off.
 - `set_option cas.maxDerivativeSteps n` caps the goals of a proof by the derivative rules, by default `512`.

@@ -57,16 +57,19 @@ inequalities on bounded real variables.
 - the printed theorems of the `#cas` commands: algebra, matrix and number theory results, limits
   at a rational point and at `atTop` and `atBot`, polynomial sign conditions and counts of real
   roots;
+- `a t = Y` and `∀ n, a n = Y n` for a sequence `a : ℕ → ℝ` whose linear recurrence and initial
+  values are hypotheses, by the theorem of `#cas [rsolve a n, …]` (`CAS.Command.RSolveGoals`);
 - an inequality on real variables bounded by rational literal hypotheses, by the box route of
   `cega`.
 
 ## Conditions and limits
 The routes run in the order that `CAS.ExactTactic.routeOrder` lists: determinants, ideals, the
-theorems of the `#cas` commands, derivatives, integrals, the checked evaluator, the arithmetic
-script, equation hints and polynomial consequences of equation hypotheses, the checked identity
-route, the box route, the elementary rewrites (multiple-angle formulas, the exponential of a
-multiple of a logarithm and sums of real exponents, under the hypotheses they need), `norm_num` on
-a proposition without variables, and `grind` last, under the budget `cas.grindHeartbeats`. Other
+theorems of the `#cas` commands, derivatives, integrals, the checked evaluator, closed forms of
+recurrences, the arithmetic script, equation hints and polynomial consequences of equation
+hypotheses, the checked identity route, the box route, the elementary rewrites (multiple-angle
+formulas, the exponential of a multiple of a logarithm and sums of real exponents, under the
+hypotheses they need), `norm_num` on a proposition without variables, and `grind` last, under the
+budget `cas.grindHeartbeats`. Other
 modules add routes with `@[cas_route]`, and derivative backends for the Euclidean operators with
 `@[cas_derivative_backend]`. Every route checks its proof against the original goal.
 A derivative or an integral whose function needs a domain condition, such as `x ≠ 0` for

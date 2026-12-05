@@ -1,5 +1,5 @@
 # Rows of tests/cert/measure.py on invented data, 22 November 2026, Lean v4.36.0, at most 8 processes at a time on
-# 8 cores of a shared 96-core machine. Columns: regime, cells, bytes of data, phase, processes, processes at a time,
+# an x86-64 Linux server. Columns: regime, cells, bytes of data, phase, processes, processes at a time,
 # wall seconds, CPU seconds, largest resident set of a process in MiB, bytes of build products.
 one	4096	417809	parts	2	8	4.8	6.7	2039	761520
 one	4096	417809	tables	1	1	2.0	2.0	2035	30016

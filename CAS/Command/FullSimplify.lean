@@ -905,7 +905,8 @@ polynomials, such as `ChebyshevT 5 x`, it proves the expansion of Mathlib's poly
 
 ## Conditions and limits
 The input is a polynomial with rational coefficients in real variables, or a call
-`ChebyshevT n x`, `ChebyshevU n x`, `HermiteH n x`, `HermiteHe n x`, `LegendreP n x` or
+`ChebyshevT n x`, `ChebyshevU n x`, `HermiteH n x`, `HermiteHe n x`, `LegendreP n x`,
+`LaguerreL n x`, `LaguerreL n a x`, `JacobiP n a b x`, `GegenbauerC n a x` or
 `BernoulliB n x`. An expression that is not a polynomial, such as `sin (x + y)` or
 `1 / (x + 1) ^ 2`, is printed unchanged.
 

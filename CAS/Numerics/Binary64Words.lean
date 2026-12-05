@@ -41,8 +41,8 @@ without unfolding type classes or bit vectors.
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, <https://github.com/lean-dojo/FloatLib>.
-  The kernels `FiniteScaleAdd.roundSum` and `FiniteProductRound.round` and their proofs.
+  Arithmetic in Lean*, v4.3.0, <https://github.com/lean-dojo/FloatLib>. The kernels
+  `FiniteScaleAdd.roundSum` and `FiniteProductRound.round` and their proofs.
 * IEEE Computer Society, *IEEE Standard for Floating-Point Arithmetic*, IEEE Std 754-2019, IEEE,
   Piscataway, NJ, 2019, <https://doi.org/10.1109/IEEESTD.2019.8766229>. The binary64 format and
   rounding to nearest, ties to even.

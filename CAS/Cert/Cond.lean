@@ -59,11 +59,10 @@ tests both halves with `depth - 1` (`bisect`).
 `EnclosesReal.le_of_leCertain`, `lt_of_ltCertain` and `eq_of_sameCertain`
 ([GridBallReal](../Numerics/GridBallReal.lean)), `natAll_spec` for `all`, and `bisect_sound`
 with `enclosesReal_hull` for `onIcc`. `Check.all`, `Check.and` and `Check.or`
-([Check](Check.lean)) are the same combinators outside the language. The NSCert checker of
-BlowupZoo (`NSCert.Ex`, `NSCert.Poly.subdiv`) is the case of closed expressions and of one
-polynomial on a rectangle. `coverWalk_sound` ([IntervalCover](../Numerics/IntervalCover.lean))
-covers a rational interval by cells that a walk chooses; `exists_cell`, and `Check.onCover`
-with it, is the cover by the cells of a given sequence of points.
+([Check](Check.lean)) are the same combinators outside the language.
+`coverWalk_sound` ([IntervalCover](../Numerics/IntervalCover.lean)) covers a rational interval by
+cells that a walk chooses; `exists_cell`, and `Check.onCover` with it, is the cover by the cells
+of a given sequence of points.
 
 ## Scope
 

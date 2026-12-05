@@ -1,5 +1,5 @@
 # Rows of tests/floats/measure.py, 26 and 27 November 2026, Lean v4.36.0, three runs of each case, one process at a
-# time on a shared 96-core machine while a parallel build ran. Columns: kind, goal, arithmetic, call, outcome, kernel
+# time on an x86-64 Linux server that was running other jobs. Columns: kind, goal, arithmetic, call, outcome, kernel
 # time in milliseconds (median, smallest, largest), wall time of the process in seconds, largest resident set in
 # MiB. The binary64 and binary128 rows of the polynomial of degree 20 are missing: one binary64 run had not finished
 # after ten minutes.

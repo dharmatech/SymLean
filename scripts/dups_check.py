@@ -1,3 +1,5 @@
+# Copyright (c) 2026 SymLean Team. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Compare the duplicate gate's output with its baseline.
 
 Usage: python3 -I dups_check.py OUT BASELINE [--update]

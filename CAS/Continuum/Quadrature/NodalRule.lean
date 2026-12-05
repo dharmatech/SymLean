@@ -60,14 +60,18 @@ exactness is stated through moments (`QuadratureRule.ExactUpTo`), and `NodalRule
   `δ` between `f` and a polynomial of degree `d` within `δ` of `f`.  With the Weierstrass
   theorem this gives the Pólya-Steklov convergence theorem
   `NodalRule.tendsto_eval_of_positive` (`PositiveRule`).
-* Gaussian rules.  For a continuous positive weight on `[a,b]` the monic orthogonal
+* Gaussian rules.  For a weight `w` on an interval `S`, finite or infinite, with every moment
+  integrable, `w ≥ 0` on `S` and `w > 0` inside (`Weight`), the monic orthogonal
   polynomials are built by projection (`Gaussian.Orthogonal`), satisfy the three-term
-  recurrence (`Gaussian.Recurrence`) and have simple roots in `(a,b)` (`Gaussian.Roots`).
-  For `n > 0`, their roots are the nodes of a positive rule exact to degree `2n - 1`
-  (`exists_gaussian_quadrature`, `exists_nodalRule_gaussian`).  Exactness determines its
-  nodes and weights (`Gaussian.Characterization`), and it has the classical remainder
-  `f^(2n)(ξ) / (2n)! ∫ pₙ² w` (`Gaussian.Remainder`).  For the unit weight and two nodes it
-  is `gaussLegendreTwoRule` (`Gaussian.GaussLegendreTwo`).
+  recurrence (`Gaussian.Recurrence`) and have simple roots in the interior of `S`
+  (`Gaussian.Roots`). For `n > 0`, their roots are the nodes of a positive rule exact to degree
+  `2n - 1` (`Weight.exists_gaussian_quadrature`, and on `[a,b]` `exists_gaussian_quadrature`,
+  `exists_nodalRule_gaussian`).  Exactness determines its nodes and weights
+  (`Gaussian.Characterization`), it has the classical remainder `f^(2n)(ξ) / (2n)! ∫ pₙ² w`
+  (`Gaussian.Remainder`), and on a bounded `S` the rules converge for continuous integrands
+  (`Gaussian.Nodal`). Gauss-Jacobi, Gauss-Laguerre and Gauss-Hermite are instances
+  (`Gaussian.Classical`).  For the unit weight and two nodes it is `gaussLegendreTwoRule`
+  (`Gaussian.GaussLegendreTwo`).
 * Interpolatory rules. Integrating the Lagrange interpolant on `m ≥ 1` distinct nodes gives a
   rule exact to degree `m - 1`; on equispaced nodes including the endpoints this is the
   closed Newton-Cotes rule (`NewtonCotes`).

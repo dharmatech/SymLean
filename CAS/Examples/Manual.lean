@@ -12,7 +12,7 @@ public import CAS
 # Examples and commands quoted in the documentation
 
 Theorem examples and `#cas` commands, many of them quoted in the documentation (`CAS.lean`, the
-README and the manual of the website), so that `lake build` checks what the documentation shows.
+README and the website), so that `lake build` checks what the documentation shows.
 Some of the commands also run in other example files. Each command runs inside `#guard_msgs`,
 which checks the summary of its report: the header, the input, the output and the conditions.
 For `#cas [integrate x] (1 / sin (2 * x) ^ 2)` it checks the whole report, and for the refused

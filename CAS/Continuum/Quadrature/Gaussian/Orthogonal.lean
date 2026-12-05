@@ -17,8 +17,10 @@ Let `L` be a linear functional on `ℝ[X]` with `L (p ^ 2) > 0` for every `p ≠
 the polynomials of degree below `n` is monic of degree `n` and orthogonal to every
 polynomial of degree below `n`. This is the monic orthogonal polynomial `p_n` of `L`
 (`orthogonalPolynomial`), and it is the only monic polynomial of degree `n` with this property
-(`orthogonalPolynomial_unique`). `integralOrthogonalPolynomial` is the case of a weighted
-integral, and for the constant weight on `[-1, 1]` it is the monic Legendre polynomial.
+(`orthogonalPolynomial_unique`). `Weight.orthogonalPolynomial` is the case of the integral
+`p ↦ ∫_S p w` of a weight on an interval `S`, finite or infinite, and `integralOrthogonalPolynomial`
+the case of a weight continuous and positive on `[a, b]`; for the constant weight on `[-1, 1]` it
+is the monic Legendre polynomial.
 
 ## Implementation notes
 
@@ -139,6 +141,11 @@ def integralOrthogonalPolynomial (a b : ℝ) (hab : a < b) (w : ℝ → ℝ)
     (hpositive : ∀ x ∈ Set.Icc a b, 0 < w x) (n : ℕ) : ℝ[X] :=
   orthogonalPolynomial (polynomialIntegral a b w hw)
     (polynomialIntegral_square_pos hab w hw hpositive) n
+
+/-- The monic orthogonal polynomial of degree `n` for a weight `w` on `S`: the one of the
+functional `p ↦ ∫_S p w`, which is positive on nonzero squares by `Weight.integral_square_pos`. -/
+def Weight.orthogonalPolynomial {S : Set ℝ} {w : ℝ → ℝ} (hw : Weight S w) (n : ℕ) : ℝ[X] :=
+  CAS.Continuum.orthogonalPolynomial hw.integral hw.integral_square_pos n
 
 end
 end CAS.Continuum

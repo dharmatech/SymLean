@@ -7,6 +7,7 @@ Authors: SymLean Team
 module
 
 public import CAS.Command.BesselJ
+public import CAS.Command.ClassicalPolynomials
 public import CAS.Command.Erf
 public import CAS.Command.FullSimplify
 public import CAS.Command.Gamma
@@ -157,6 +158,19 @@ def logPolynomialCall (f : CallableFunction) (degree argument c : Term) : Comman
       | some family => OrthogonalPolynomials.logFamilyValue c none family n argument c
       | none => SpecialFunctions.logLegendreValue c none n argument c
 
+/-- Run the call of the entry `f` of a Laguerre, Jacobi or Gegenbauer polynomial, at `ref`, with
+the degree `degree`, the parameters `parameters` and the last argument `argument`, by
+`ClassicalPolynomials.logCall`, with its digits for `digits = some d`; `input` is the call as
+written. A last argument that is neither a variable nor a rational number is refused. -/
+def logClassicalCall (f : CallableFunction) (ref : Syntax) (digits : Option Nat)
+    (family : ClassicalPolynomials.Family) (degree : Term) (parameters : Array Term)
+    (argument input : Term) : CommandElabM Unit := do
+  if (Arguments.variableName? argument).isNone then
+    unless ← isRational argument do
+      throwErrorAt argument "the last argument of `{f.usage}` is a variable, for the polynomial, \
+        or a rational number, for its value"
+  ClassicalPolynomials.logCall ref digits family f.usage degree parameters argument input
+
 /-- Run the call `c` of the entry `f` on its arguments `args`, by the handler of `f`. -/
 def logCall (f : CallableFunction) (args : Array Term) (c : Term) : CommandElabM Unit := do
   let nat (what : String) (stx : Term) : CommandElabM Nat := Arguments.natArgument f.name what stx
@@ -164,6 +178,10 @@ def logCall (f : CallableFunction) (args : Array Term) (c : Term) : CommandElabM
   | "ChebyshevT", #[n, x] | "ChebyshevU", #[n, x] | "HermiteH", #[n, x]
   | "HermiteHe", #[n, x] | "LegendreP", #[n, x] | "BernoulliB", #[n, x] =>
       logPolynomialCall f n x c
+  | "LaguerreL", #[n, x] => logClassicalCall f c none .laguerre n #[← `(0)] x c
+  | "LaguerreL", #[n, a, x] => logClassicalCall f c none .laguerre n #[a] x c
+  | "JacobiP", #[n, a, b, x] => logClassicalCall f c none .jacobi n #[a, b] x c
+  | "GegenbauerC", #[n, a, x] => logClassicalCall f c none .gegenbauer n #[a] x c
   | "BernoulliB", #[n] => Zeta.logBernoulli c n
   | "zeta", #[s] => Zeta.logZeta c s
   | "gamma", #[q] => Gamma.logGamma c q
@@ -204,6 +222,10 @@ def logNumericCall (f : CallableFunction) (args : Array Term) (ref : Syntax) (d 
       match family? f.name with
       | some family => OrthogonalPolynomials.logFamilyValue ref (some d) family n q input
       | none => SpecialFunctions.logLegendreValue ref (some d) n q input
+  | "LaguerreL", #[n, q] => logClassicalCall f ref (some d) .laguerre n #[← `(0)] q input
+  | "LaguerreL", #[n, a, q] => logClassicalCall f ref (some d) .laguerre n #[a] q input
+  | "JacobiP", #[n, a, b, q] => logClassicalCall f ref (some d) .jacobi n #[a, b] q input
+  | "GegenbauerC", #[n, a, q] => logClassicalCall f ref (some d) .gegenbauer n #[a] q input
   | _, _ => throwErrorAt c "{f.name}: internal error"
 
 end CAS.Command.Calls
@@ -226,8 +248,9 @@ of `#cas [simplify] e`, `∀ x₁ … xₙ : ℝ, c₁ → … → cₖ → e = 
 ## Conditions and limits
 The call is the whole input, up to parentheses: in `#cas (2 * gamma (5/2))` the call is not
 evaluated. The functions are `ChebyshevT`, `ChebyshevU`, `HermiteH`, `HermiteHe`, `LegendreP`,
-`BernoulliB`, `zeta`, `gamma`, `eulerPhi`, `divisorSigma`, `binomial`, `factorial`, `fibonacci`,
-`powerMod`, `modularInverse` and `jacobiSymbol`. `erf` and `BesselJ` have digits only, by
+`LaguerreL`, `JacobiP`, `GegenbauerC`, `BernoulliB`, `zeta`, `gamma`, `eulerPhi`,
+`divisorSigma`, `binomial`, `factorial`, `fibonacci`, `powerMod`, `modularInverse` and
+`jacobiSymbol`. `erf` and `BesselJ` have digits only, by
 `#cas [N d]`. Integer and rational arguments must be closed expressions, such as `2 ^ 10 - 1`
 and `5/2` respectively. A call is refused when evaluating an argument needs a number
 with more than `10000` digits, when its value has more digits than that and, for a polynomial at

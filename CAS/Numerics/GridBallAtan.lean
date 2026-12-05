@@ -58,9 +58,9 @@ about `2 ^ -(2d + 3)` whatever the precision `P`.
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, <https://github.com/lean-dojo/FloatLib>.
-  The enclosed intervals are those of `FloatLib.Numerics.Enclosure.atan`, with its reductions,
-  its geometric remainder and Machin's identity for `π / 4`.
+  Arithmetic in Lean*, v4.3.0, <https://github.com/lean-dojo/FloatLib>. The enclosed intervals are
+  those of `FloatLib.Numerics.Enclosure.atan`, with its reductions, its geometric remainder and
+  Machin's identity for `π / 4`.
 * Joris van der Hoeven, "Ball arithmetic", *Logical approaches to Barriers in Computing and
   Complexity*, Preprint-Reihe Mathematik 6, Ernst-Moritz-Arndt-Universität Greifswald, 2010,
   pp. 179-208, <https://www.texmacs.org/joris/ball/ball-abs.html>. Section 3.6, (15), for the

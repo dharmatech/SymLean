@@ -12,13 +12,18 @@ public import CAS.Continuum.Quadrature.Gaussian.Orthogonal
 /-!
 # Roots of orthogonal polynomials
 
-Let `p ≠ 0` be orthogonal to every polynomial of lower degree for a continuous positive
-weight `w` on `[a, b]`, `a < b`. Every nonconstant factor `q` of `p` has a root in `[a, b]`
-(`orthogonal_factor_has_root`): if not, `q` has constant sign there, and writing `p = q * r`
-the integral of `p * r = q * r ^ 2` against `w` is nonzero, contradicting orthogonality.
-Positivity of squares rules out repeated factors in the same way (`orthogonal_squarefree`).
-Hence `p` splits over `ℝ` (`orthogonal_splits`) and has `deg p` distinct roots, and a separate
-argument places them all in the open interval `(a, b)` (`orthogonal_root_mem_Ioo`).
+Let `w` be a weight on an interval `S`, finite or infinite (`Weight`), and let `p ≠ 0` be
+orthogonal to every polynomial of lower degree for `p ↦ ∫_S p w`. Every nonconstant factor `q` of
+`p` has a root in the interior of `S` (`Weight.orthogonal_factor_has_root`): if not, `q` has
+constant sign there, and writing `p = q * r` the integral of `p * r = q * r ^ 2` against `w` is
+nonzero (`Weight.integral_mul_square_ne_zero`), contradicting orthogonality. Positivity of squares
+rules out repeated factors in the same way (`orthogonal_squarefree`). Hence `p` splits over `ℝ`
+(`Weight.orthogonal_splits`) and has `deg p` distinct roots, all in the interior of `S`
+(`Weight.orthogonal_root_mem_interior`), since each root `x` is the root of the factor `X - x`.
+
+For a weight continuous and strictly positive on `[a, b]`, `a < b`, these are
+`polynomialIntegral_mul_square_ne_zero`, `orthogonal_factor_has_root`, `orthogonal_splits` and
+`orthogonal_root_mem_Ioo`, stated for `polynomialIntegral a b w hw`.
 
 ## References
 
@@ -34,69 +39,22 @@ open Polynomial MeasureTheory Set
 
 noncomputable section
 
+/-- A function continuous on a preconnected set `s` with no zero on `s` is either positive
+throughout `s` or negative throughout, by the intermediate value theorem. -/
+theorem constant_sign_of_no_zero_on {s : Set ℝ} {f : ℝ → ℝ} (hs : IsPreconnected s)
+    (hf : ContinuousOn f s) (hn : ∀ x ∈ s, f x ≠ 0) :
+    (∀ x ∈ s, 0 < f x) ∨ (∀ x ∈ s, f x < 0) := by
+  by_contra! h
+  obtain ⟨⟨x, hx, hfx⟩, ⟨y, hy, hfy⟩⟩ := h
+  obtain ⟨z, hz, hfz⟩ := hs.intermediate_value hx hy hf ⟨hfx, hfy⟩
+  exact hn z hz hfz
+
 /-- A continuous function with no zero on `[a, b]` is either positive throughout or negative
 throughout, by the intermediate value theorem. -/
 theorem constant_sign_of_no_zero {a b : ℝ} {f : ℝ → ℝ}
     (hf : Continuous f) (hn : ∀ x ∈ Icc a b, f x ≠ 0) :
-    (∀ x ∈ Icc a b, 0 < f x) ∨ (∀ x ∈ Icc a b, f x < 0) := by
-  by_cases hab : a ≤ b
-  swap
-  · exact Or.inl fun x hx ↦ absurd (hx.1.trans hx.2) hab
-  rcases lt_or_gt_of_ne (hn a ⟨le_rfl, hab⟩) with ha | ha
-  · refine Or.inr fun x hx ↦ (hn x hx).lt_of_le ?_
-    by_contra h
-    obtain ⟨y, hy, hy0⟩ := intermediate_value_Icc hx.1 hf.continuousOn ⟨ha.le, (not_le.1 h).le⟩
-    exact hn y ⟨hy.1, hy.2.trans hx.2⟩ hy0
-  · refine Or.inl fun x hx ↦ (hn x hx).symm.lt_of_le ?_
-    by_contra h
-    obtain ⟨y, hy, hy0⟩ := intermediate_value_Icc' hx.1 hf.continuousOn ⟨(not_le.1 h).le, ha.le⟩
-    exact hn y ⟨hy.1, hy.2.trans hx.2⟩ hy0
-
-/-- If `q` has no zero on `[a, b]` and `r ≠ 0`, the integral of `q * r ^ 2` against a
-continuous positive weight is nonzero. `q` has constant sign, so `q * w` or `-q * w` is a
-positive weight and `polynomialIntegral_square_pos` applies to `r`. -/
-theorem polynomialIntegral_mul_square_ne_zero {a b : ℝ} (hab : a < b)
-    (w : ℝ → ℝ) (hw : ContinuousOn w (uIcc a b))
-    (hwpos : ∀ x ∈ Icc a b, 0 < w x)
-    (q r : ℝ[X]) (hq : ∀ x ∈ Icc a b, q.eval x ≠ 0) (hr : r ≠ 0) :
-    polynomialIntegral a b w hw (q * r ^ 2) ≠ 0 := by
-  have hpos (s : ℝ[X]) (hs : ∀ x ∈ Icc a b, 0 < s.eval x) :
-      0 < polynomialIntegral a b w hw (s * r ^ 2) := by
-    have h := polynomialIntegral_square_pos hab (fun x ↦ s.eval x * w x)
-      (s.continuous.continuousOn.mul hw) (fun x hx ↦ mul_pos (hs x hx) (hwpos x hx))
-      r hr
-    convert h using 1
-    simp only [polynomialIntegral, LinearMap.coe_mk, AddHom.coe_mk, eval_mul, eval_pow]
-    congr 1
-    ext x
-    ring
-  rcases constant_sign_of_no_zero q.continuous hq with hqpos | hqneg
-  · exact ne_of_gt (hpos q hqpos)
-  · simpa only [neg_mul, map_neg, neg_ne_zero] using
-      (hpos (-q) fun x hx ↦ by simpa using hqneg x hx).ne'
-
-/-- Every nonconstant divisor `q` of an orthogonal polynomial `p` has a root in `[a, b]`.
-Write `p = q * r`, so `deg r < deg p` and orthogonality gives `∫ p r w = ∫ q r² w = 0`,
-which `polynomialIntegral_mul_square_ne_zero` forbids if `q` has no zero. -/
-theorem orthogonal_factor_has_root {a b : ℝ} (hab : a < b)
-    (w : ℝ → ℝ) (hw : ContinuousOn w (uIcc a b))
-    (hwpos : ∀ x ∈ Icc a b, 0 < w x)
-    (p : ℝ[X]) (hp : p ≠ 0)
-    (horth : ∀ r : ℝ[X], r.degree < p.degree →
-      polynomialIntegral a b w hw (p * r) = 0)
-    (q : ℝ[X]) (hq : 0 < q.natDegree) (hqp : q ∣ p) :
-    ∃ x ∈ Icc a b, q.eval x = 0 := by
-  obtain ⟨r, hpr⟩ := hqp
-  have hq0 : q ≠ 0 := by rintro rfl; simp at hq
-  have hr : r ≠ 0 := by intro h; simp [hpr, h] at hp
-  have hdegree : r.degree < p.degree := by
-    rw [hpr, degree_mul, degree_eq_natDegree hr, degree_eq_natDegree hq0]
-    exact_mod_cast (show r.natDegree < q.natDegree + r.natDegree by omega)
-  by_contra! hn
-  apply polynomialIntegral_mul_square_ne_zero hab w hw hwpos q r hn hr
-  rw [← horth r hdegree, hpr]
-  congr 1
-  ring
+    (∀ x ∈ Icc a b, 0 < f x) ∨ (∀ x ∈ Icc a b, f x < 0) :=
+  constant_sign_of_no_zero_on isPreconnected_Icc hf.continuousOn hn
 
 /-- A polynomial `p ≠ 0` orthogonal to all polynomials of lower degree, for a functional
 positive on nonzero squares, is squarefree. If `p = q ^ 2 * r` with `q` nonconstant then
@@ -120,15 +78,54 @@ theorem orthogonal_squarefree (L : ℝ[X] →ₗ[ℝ] ℝ)
   rw [show (q * r) ^ 2 = p * r by linear_combination -r * hpr, horth r hdegree] at h
   exact lt_irrefl 0 h
 
-/-- An orthogonal polynomial for a continuous positive weight on `[a, b]` splits over `ℝ`.
-Every irreducible factor has a root in `[a, b]` by `orthogonal_factor_has_root`, hence has
-degree one. -/
-theorem orthogonal_splits {a b : ℝ} (hab : a < b)
-    (w : ℝ → ℝ) (hw : ContinuousOn w (uIcc a b))
-    (hwpos : ∀ x ∈ Icc a b, 0 < w x)
-    (p : ℝ[X]) (hp : p ≠ 0)
-    (horth : ∀ r : ℝ[X], r.degree < p.degree →
-      polynomialIntegral a b w hw (p * r) = 0) :
+namespace Weight
+
+variable {S : Set ℝ} {w : ℝ → ℝ}
+
+/-- If `q` has no root in the interior of `S` and `r ≠ 0`, then `∫_S q r ^ 2 w ≠ 0`. The interior
+is an interval, so `q` has constant sign there, and `q r ^ 2` or `-q r ^ 2` is a nonzero
+polynomial nonnegative there, with positive integral by `Weight.integral_pos`. -/
+theorem integral_mul_square_ne_zero (hw : Weight S w) {q r : ℝ[X]}
+    (hq : ∀ x ∈ interior S, q.eval x ≠ 0) (hr : r ≠ 0) :
+    hw.integral (q * r ^ 2) ≠ 0 := by
+  have hpos (s : ℝ[X]) (hs : ∀ x ∈ interior S, 0 < s.eval x) : 0 < hw.integral (s * r ^ 2) := by
+    obtain ⟨x, hx⟩ := hw.interior_nonempty
+    have hs0 : s ≠ 0 := by
+      rintro rfl
+      simpa using hs x hx
+    refine hw.integral_pos (mul_ne_zero hs0 (pow_ne_zero 2 hr)) fun y hy ↦ ?_
+    rw [eval_mul, eval_pow]
+    exact mul_nonneg (hs y hy).le (sq_nonneg _)
+  rcases constant_sign_of_no_zero_on hw.convex.interior.isPreconnected q.continuous.continuousOn hq
+    with hqpos | hqneg
+  · exact (hpos q hqpos).ne'
+  · have h := hpos (-q) fun x hx ↦ by simpa using hqneg x hx
+    rw [neg_mul, map_neg] at h
+    exact (neg_pos.mp h).ne
+
+/-- Every nonconstant divisor `q` of an orthogonal polynomial `p` has a root in the interior of
+`S`. Write `p = q * r`, so `deg r < deg p` and orthogonality gives `∫ p r w = ∫ q r ^ 2 w = 0`,
+which `integral_mul_square_ne_zero` forbids if `q` has no root there. -/
+theorem orthogonal_factor_has_root (hw : Weight S w) (p : ℝ[X]) (hp : p ≠ 0)
+    (horth : ∀ r : ℝ[X], r.degree < p.degree → hw.integral (p * r) = 0)
+    (q : ℝ[X]) (hq : 0 < q.natDegree) (hqp : q ∣ p) :
+    ∃ x ∈ interior S, q.eval x = 0 := by
+  obtain ⟨r, hpr⟩ := hqp
+  have hq0 : q ≠ 0 := by rintro rfl; simp at hq
+  have hr : r ≠ 0 := by intro h; simp [hpr, h] at hp
+  have hdegree : r.degree < p.degree := by
+    rw [hpr, degree_mul, degree_eq_natDegree hr, degree_eq_natDegree hq0]
+    exact_mod_cast (show r.natDegree < q.natDegree + r.natDegree by omega)
+  by_contra! hn
+  apply hw.integral_mul_square_ne_zero hn hr
+  rw [← horth r hdegree, hpr]
+  congr 1
+  ring
+
+/-- An orthogonal polynomial for a weight splits over `ℝ`. Every irreducible factor has a root by
+`orthogonal_factor_has_root`, hence has degree one. -/
+theorem orthogonal_splits (hw : Weight S w) (p : ℝ[X]) (hp : p ≠ 0)
+    (horth : ∀ r : ℝ[X], r.degree < p.degree → hw.integral (p * r) = 0) :
     p.Splits := by
   have hfactor : ∀ q : ℝ[X], q ∣ p → q.Splits := by
     intro q
@@ -139,17 +136,68 @@ theorem orthogonal_splits {a b : ℝ} (hab : a < b)
     | mul q i _hi0 hi ih =>
       intro hd
       have hip : i ∣ p := (dvd_mul_right i q).trans hd
-      obtain ⟨x, _, hx⟩ := orthogonal_factor_has_root hab w hw hwpos p hp horth
-        i hi.natDegree_pos hip
+      obtain ⟨x, _, hx⟩ := hw.orthogonal_factor_has_root p hp horth i hi.natDegree_pos hip
       exact (Splits.of_degree_eq_one
         (degree_eq_one_of_irreducible_of_root hi hx)).mul
         (ih ((dvd_mul_left q i).trans hd))
   exact hfactor p dvd_rfl
 
+/-- Every root of an orthogonal polynomial for a weight on `S` lies in the interior of `S`: a root
+`x` is the only root of the factor `X - x`, which has a root there by
+`orthogonal_factor_has_root`. -/
+theorem orthogonal_root_mem_interior (hw : Weight S w) (p : ℝ[X]) (hp : p ≠ 0)
+    (horth : ∀ r : ℝ[X], r.degree < p.degree → hw.integral (p * r) = 0)
+    {x : ℝ} (hx : p.IsRoot x) :
+    x ∈ interior S := by
+  obtain ⟨y, hy, hyx⟩ := hw.orthogonal_factor_has_root p hp horth (X - C x) (by simp)
+    (dvd_iff_isRoot.mpr hx)
+  obtain rfl : x = y := (sub_eq_zero.mp (by simpa using hyx)).symm
+  exact hy
+
+end Weight
+
+/-- If `q` has no zero on `[a, b]` and `r ≠ 0`, the integral of `q * r ^ 2` against a
+continuous positive weight is nonzero. This is `Weight.integral_mul_square_ne_zero` for the weight
+`Weight.of_pos` on `[a, b]`. -/
+theorem polynomialIntegral_mul_square_ne_zero {a b : ℝ} (hab : a < b)
+    (w : ℝ → ℝ) (hw : ContinuousOn w (uIcc a b))
+    (hwpos : ∀ x ∈ Icc a b, 0 < w x)
+    (q r : ℝ[X]) (hq : ∀ x ∈ Icc a b, q.eval x ≠ 0) (hr : r ≠ 0) :
+    polynomialIntegral a b w hw (q * r ^ 2) ≠ 0 := by
+  have hw' := Weight.of_pos hab hw hwpos
+  rw [polynomialIntegral_eq_integral hab.le hw']
+  exact hw'.integral_mul_square_ne_zero (fun x hx ↦ hq x (interior_subset hx)) hr
+
+/-- Every nonconstant divisor `q` of an orthogonal polynomial `p` for a continuous positive weight
+on `[a, b]` has a root in `[a, b]`, by `Weight.orthogonal_factor_has_root`. -/
+theorem orthogonal_factor_has_root {a b : ℝ} (hab : a < b)
+    (w : ℝ → ℝ) (hw : ContinuousOn w (uIcc a b))
+    (hwpos : ∀ x ∈ Icc a b, 0 < w x)
+    (p : ℝ[X]) (hp : p ≠ 0)
+    (horth : ∀ r : ℝ[X], r.degree < p.degree →
+      polynomialIntegral a b w hw (p * r) = 0)
+    (q : ℝ[X]) (hq : 0 < q.natDegree) (hqp : q ∣ p) :
+    ∃ x ∈ Icc a b, q.eval x = 0 := by
+  have hw' := Weight.of_pos hab hw hwpos
+  rw [polynomialIntegral_eq_integral hab.le hw'] at horth
+  obtain ⟨x, hx, hqx⟩ := hw'.orthogonal_factor_has_root p hp horth q hq hqp
+  exact ⟨x, interior_subset hx, hqx⟩
+
+/-- An orthogonal polynomial for a continuous positive weight on `[a, b]` splits over `ℝ`, by
+`Weight.orthogonal_splits`. -/
+theorem orthogonal_splits {a b : ℝ} (hab : a < b)
+    (w : ℝ → ℝ) (hw : ContinuousOn w (uIcc a b))
+    (hwpos : ∀ x ∈ Icc a b, 0 < w x)
+    (p : ℝ[X]) (hp : p ≠ 0)
+    (horth : ∀ r : ℝ[X], r.degree < p.degree →
+      polynomialIntegral a b w hw (p * r) = 0) :
+    p.Splits := by
+  have hw' := Weight.of_pos hab hw hwpos
+  rw [polynomialIntegral_eq_integral hab.le hw'] at horth
+  exact hw'.orthogonal_splits p hp horth
+
 /-- Every root of an orthogonal polynomial for a continuous positive weight lies in the open
-interval `(a, b)`. A root at `a` would give `p = (X - a) * r` with `∫ (x - a) r² w = 0`, but
-`(x - a) w x` is a weight positive on the interior, so this integral is positive. The
-endpoint `b` is symmetric. -/
+interval `(a, b)`, the interior of `[a, b]`, by `Weight.orthogonal_root_mem_interior`. -/
 theorem orthogonal_root_mem_Ioo {a b : ℝ} (hab : a < b)
     (w : ℝ → ℝ) (hw : ContinuousOn w (uIcc a b))
     (hwpos : ∀ x ∈ Icc a b, 0 < w x)
@@ -158,43 +206,9 @@ theorem orthogonal_root_mem_Ioo {a b : ℝ} (hab : a < b)
       polynomialIntegral a b w hw (p * r) = 0)
     {x : ℝ} (hx : p.IsRoot x) :
     x ∈ Ioo a b := by
-  have hdiv : X - C x ∣ p := dvd_iff_isRoot.mpr hx
-  obtain ⟨y, hy, hyx⟩ := orthogonal_factor_has_root hab w hw hwpos p hp horth
-    (X - C x) (by simp) hdiv
-  obtain rfl : x = y := (sub_eq_zero.mp (by simpa using hyx)).symm
-  obtain ⟨r, hpr⟩ := hdiv
-  have hr : r ≠ 0 := by intro h; simp [hpr, h] at hp
-  have hdegree : r.degree < p.degree := by
-    rw [hpr, degree_mul, degree_X_sub_C, degree_eq_natDegree hr]
-    exact_mod_cast (show r.natDegree < 1 + r.natDegree by omega)
-  have hz := horth r hdegree
-  have hleft : a ≠ x := by
-    rintro rfl
-    refine (polynomialIntegral_square_pos_on_interior hab (fun y ↦ (y - a) * w y)
-      ((continuous_id.sub continuous_const).continuousOn.mul hw)
-      (fun y hy ↦ mul_nonneg (sub_nonneg.mpr hy.1) (hwpos y hy).le)
-      (fun y hy ↦ mul_pos (sub_pos.mpr hy.1) (hwpos y ⟨hy.1.le, hy.2.le⟩)) r hr).ne' ?_
-    rw [← hz]
-    simp only [polynomialIntegral, LinearMap.coe_mk, AddHom.coe_mk,
-      hpr, eval_mul, eval_pow, eval_sub, eval_X, eval_C]
-    congr 1
-    ext y
-    ring
-  have hright : x ≠ b := by
-    intro heq
-    subst x
-    refine (polynomialIntegral_square_pos_on_interior hab (fun y ↦ (b - y) * w y)
-      ((continuous_const.sub continuous_id).continuousOn.mul hw)
-      (fun y hy ↦ mul_nonneg (sub_nonneg.mpr hy.2) (hwpos y hy).le)
-      (fun y hy ↦ mul_pos (sub_pos.mpr hy.2) (hwpos y ⟨hy.1.le, hy.2.le⟩)) r hr).ne' ?_
-    rw [← neg_zero, ← hz]
-    simp only [polynomialIntegral, LinearMap.coe_mk, AddHom.coe_mk,
-      hpr, eval_mul, eval_pow, eval_sub, eval_X, eval_C]
-    rw [← intervalIntegral.integral_neg]
-    congr 1
-    ext y
-    ring
-  exact ⟨lt_of_le_of_ne hy.1 hleft, lt_of_le_of_ne hy.2 hright⟩
+  have hw' := Weight.of_pos hab hw hwpos
+  rw [polynomialIntegral_eq_integral hab.le hw'] at horth
+  simpa only [interior_Icc] using hw'.orthogonal_root_mem_interior p hp horth hx
 
 end
 end CAS.Continuum

@@ -34,7 +34,7 @@ SymLean imports this one; it serves certificates built on the library.
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, <https://github.com/lean-dojo/FloatLib>.
+  Arithmetic in Lean*, v4.3.0, <https://github.com/lean-dojo/FloatLib>.
 -/
 
 @[expose] public section

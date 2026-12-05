@@ -248,6 +248,7 @@ example : ∀ i : Fin 10, i.val * i.val < 100 := by
 
 /--
 info: [(determinant, 2000),
+ (classicalPolynomial, 1950),
  (ideal, 1950),
  (algebraStatement, 1900),
  (algebraicEquality, 1800),
@@ -256,6 +257,7 @@ info: [(determinant, 2000),
  (integral, 1500),
  (semantic, 1400),
  (reflectedEquality, 1300),
+ (rsolve, 1250),
  (arithmetic, 1200),
  (equationHint, 1150),
  (polynomialEquations, 1100),

@@ -20,8 +20,8 @@ resident set of a process in MiB, and bytes of build products where that applies
 are compiled by tests/cert/build.sh outside Lake, each `lean` under /usr/bin/time -v. Only the
 standard library is used. This is a measurement and not a test: tests/cert/run.sh is the test.
 
-tests/cert/measure.tsv keeps the rows of one run of all regimes, of 22 November 2026 on 8 cores
-of a shared 96-core machine.
+tests/cert/measure.tsv keeps the rows of one run of all regimes, of 22 November 2026 on an x86-64
+Linux server.
 """
 import glob
 import json

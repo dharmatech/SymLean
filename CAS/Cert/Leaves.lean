@@ -54,11 +54,13 @@ class, and one line per leaf. It proves nothing and adds nothing to the environm
 ## Relations
 
 `cert_reduce` ([Reduce](Reduce.lean)) splits one structure and decides fields by computation.
-This module only lists, through all levels. It is the general form of `#nscert_leaves` of
-BlowupZoo's NSCert, which listed the 3,007 leaves of `CellLayerSystem.CellSystemCondition`;
-here the package is a parameter with a default, and conditions declared in the current module
-are entered too. [Structure](../Examples/Cert/Structure.lean) runs it on a structure with
-fields of five classes.
+This module only lists, through all levels. The package whose structures and definitions are
+entered is a parameter, by default the root of the module that declares `S`, and conditions
+declared in the current module are entered too. A structure of conditions on data such as
+`Breakdown.CellLayerSystem.CellSystemCondition` of BlowupZoo
+(`ComparatorChallenges/NavierStokesUnforced/CellLayerChallenge.lean`,
+<https://github.com/lean-dojo/BlowupZoo>) is the kind of statement it is for.
+[Structure](../Examples/Cert/Structure.lean) runs it on a structure with fields of five classes.
 
 ## Scope
 

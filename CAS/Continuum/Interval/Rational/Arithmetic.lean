@@ -44,7 +44,7 @@ of `J`, the same interval as `Exact.div`, and `scaleNonneg q I` is the product w
 ## References
 
 * Robert Joseph George, Will Adkisson and Anima Anandkumar, *FloatLib: Verified Floating-Point
-  Arithmetic in Lean*, <https://github.com/lean-dojo/FloatLib>.
+  Arithmetic in Lean*, v4.3.0, <https://github.com/lean-dojo/FloatLib>.
 * Ramon E. Moore, R. Baker Kearfott and Michael J. Cloud, *Introduction to Interval Analysis*,
   SIAM, Philadelphia, 2009, <https://doi.org/10.1137/1.9780898717716>. Chapter 2, The Interval
   Number System.

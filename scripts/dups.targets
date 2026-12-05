@@ -3,9 +3,9 @@
 # tables that Lean and SymLean keep, and scripts/downstream.names (the built downstream projects).
 # Declarations that the optional libraries call, which the gate does not import: `CASOracle`
 # applies the first by its quoted name for `#cas [eigenvalues, oracle := o]`
-# (`CASOracle/Numeric.lean`), the Hex route of `eulerPhi` called the second (the library `CASHex`,
-# which needs a Hex release for Lean 4.36 to return), `CASOracle/Ideal.lean` calls the third for an ideal equality from
-# an oracle's basis, and `CASOracle/Numeric.lean` calls the fourth for the estimate of an integral.
+# (`CASOracle/Numeric.lean`), the Hex route of `eulerPhi`, removed for Lean 4.36, called the second,
+# `CASOracle/Ideal.lean` calls the third for an ideal equality from an oracle's basis, and
+# `CASOracle/Numeric.lean` calls the fourth for the estimate of an integral.
 CAS.Analysis.Matrix.exists_mem_spectrum_of_signChange
 CAS.NumberTheory.totient_eq_of_primeFactorsList
 CAS.Command.Ideal.spanEqualityOfRows
@@ -25,24 +25,45 @@ CAS.integral_exp_neg_sq
 # The radius of a `RationalInterval` is nonnegative. The type carries its endpoint order for this
 # fact and for `center_memReal`, and the radius is the error of `midpointApproxCert`.
 CAS.Continuum.RationalInterval.radius_nonneg
-# The queries of CEGA on a box and on a general domain: PDEAtlas's Blueprint names both in its
-# text, and `cega` itself calls the variants that take a precision.
+# The queries of CEGA on a box and on a general domain: the blueprint in the `Blueprint/` folder of
+# PDEAtlas (https://github.com/lean-dojo/PDEAtlas) names both in its text, and `cega` itself calls
+# the variants that take a precision.
 CAS.CEGA.encloseBox?
 CAS.CEGA.encloseOn?
 # Quadrature: the budget of a certificate or of a derivative bound is nonnegative, a bounder as a
 # `BoundCert`, and two small operations on quadrature trees. The quadrature theory has a user that
-# is not on the machine where this list is made (the finite-element quadrature project), so its
-# public statements stay.
+# scripts/downstream.names does not read, simple_cfem-lean
+# (https://github.com/Robertboy18/simple_cfem-lean), so its public statements stay.
 CAS.Continuum.QuadratureCert.error_nonneg
 CAS.Continuum.IteratedDerivativeBounderOn.bound_nonneg
 CAS.Continuum.IteratedDerivativeBounderOn.certify
 CAS.Continuum.QuadratureTree.join
 CAS.Continuum.QuadratureTree.WithErrorAtMost.weaken
+# Gaussian quadrature on `[a, b]`: the old statements, kept for the projects built on them, each
+# now a short corollary of the general theorem for a weight on an interval, and the sum of the
+# weights of a rule exact to some degree, which the general Pólya-Steklov theorem no longer calls.
+CAS.Continuum.constant_sign_of_no_zero
+CAS.Continuum.polynomialIntegral_mul_square_ne_zero
+CAS.Continuum.NodalRule.ExactToDegree.sum_weight
+# The classical Gaussian quadratures (`Gaussian/Classical.lean`): the existence of the
+# Gauss-Jacobi, Gauss-Laguerre and Gauss-Hermite rules, the convergence of Gauss-Jacobi and the
+# remainder with the orthogonal polynomial of any weight are the results a user looks for there,
+# and the continuity of each weight inside its interval and the Legendre weight as the Jacobi weight
+# `jacobiWeight 0 0` are basic facts about the weights.
+CAS.Continuum.exists_gaussJacobi
+CAS.Continuum.exists_gaussLaguerre
+CAS.Continuum.exists_gaussHermite
+CAS.Continuum.jacobi_rules_converge
+CAS.Continuum.Weight.Rule.remainder_orthogonal
+CAS.Continuum.laguerreWeight_continuousOn
+CAS.Continuum.hermiteWeight_continuous
+CAS.Continuum.jacobiWeight_continuousOn
+CAS.Continuum.jacobiWeight_zero_zero
 # Declarations of modules that no module of SymLean imports. The modules were kept for the
 # downstream projects that import them. PDEAtlas and BlowupZoo, as read for
-# scripts/downstream.names, use none of these 24 declarations; a third project, the
-# finite-element quadrature project, is not on the machine where this list is made, so they stay
-# until it is read.
+# scripts/downstream.names, use none of these 24 declarations; a third project that requires
+# SymLean, simple_cfem-lean (https://github.com/Robertboy18/simple_cfem-lean), is not read for that
+# list, so they stay until it is.
 CAS.Analysis.IsEvenCosineSeries.const_mul
 CAS.Analysis.IsEvenCosineSeries.cos_two_mul
 CAS.Continuum.ExprAdaptiveTaylor.adaptiveToTolerance?

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 SymLean Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: SymLean Team
+-/
 import Lake
 
 /-!
@@ -51,10 +56,11 @@ package SymLean where
 require floatlib from git "https://github.com/lean-dojo/FloatLib.git" @ "main"
 
 -- The oracle library of `CASOracle/` is built on DSLean (taterowney/DSLean, CC-BY-4.0), which
--- translates between Lean and the oracles' languages and runs them. Lake needs the manifest
--- entry for the Lean 4.36 port: update with
--- `lake -R -Koracle=on update DSLean`, since an update without `-Koracle=on` drops the entry.
--- Without `-Koracle=on` Lake neither fetches nor builds it.
+-- translates between Lean and the oracles' languages and runs them. We require its port to
+-- Lean 4.36, the fork Robertboy18/DSLean at tag `v4.36.0`, whose changes `NOTICE` lists. Lake
+-- needs the manifest entry for the port: update with `lake -R -Koracle=on update DSLean`, since
+-- an update without `-Koracle=on` drops the entry. Without `-Koracle=on` Lake neither fetches nor
+-- builds it.
 meta if get_config? oracle = some "on" then
 require DSLean from git "https://github.com/Robertboy18/DSLean.git" @ "v4.36.0"
 

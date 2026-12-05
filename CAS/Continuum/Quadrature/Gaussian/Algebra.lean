@@ -17,7 +17,9 @@ interpolation at `n` distinct nodes gives a rule exact below degree `n`
 (`interpolatory_exact`). If `L` vanishes on the nodal polynomial times every polynomial of
 degree below `n`, division by the nodal polynomial extends exactness to degrees below `2n`
 (`gaussian_exact`), and squares of the cardinal polynomials show the weights are positive
-whenever `L` is positive on nonzero squares (`gaussian_weight_pos`).
+whenever `L` is positive on nonzero squares (`gaussian_weight_pos`). Conversely, any rule exact
+below degree `2n` has its nodal polynomial orthogonal to every polynomial of degree below `n`
+(`nodal_orthogonal_of_exact`).
 
 ## Implementation notes
 
@@ -116,6 +118,24 @@ theorem gaussian_weight_pos {n : ℕ} (hn : 0 < n) (L : ℝ[X] →ₗ[ℝ] ℝ)
     · simp
   rw [← hvalue, gaussian_exact L nodes hnodes horth (basis ^ 2) hdeg]
   exact hpositive basis hne
+
+/-- If a rule with `n` nodes reproduces `L p` for every `p` with `p.natDegree < 2n`, its nodal
+polynomial is orthogonal for `L` to every polynomial `q` of degree below `n`. The product has
+degree below `2n` and vanishes at every node, so its rule value, and hence its `L`-value, is
+zero. -/
+theorem nodal_orthogonal_of_exact {n : ℕ} (L : ℝ[X] →ₗ[ℝ] ℝ) (nodes weights : Fin n → ℝ)
+    (hexact : ∀ p : ℝ[X], p.natDegree < 2 * n → ∑ i, weights i * p.eval (nodes i) = L p)
+    (q : ℝ[X]) (hq : q.degree < n) :
+    L (Lagrange.nodal Finset.univ nodes * q) = 0 := by
+  by_cases hq0 : q = 0
+  · simp [hq0]
+  have hqd : q.natDegree < n := (natDegree_lt_iff_degree_lt hq0).mpr hq
+  have hdegree : (Lagrange.nodal Finset.univ nodes * q).natDegree < 2 * n := by
+    have hd : (Lagrange.nodal Finset.univ nodes).natDegree = n := by
+      simp [Lagrange.natDegree_nodal]
+    exact (natDegree_mul_le).trans_lt (by rw [hd]; omega)
+  rw [← hexact _ hdegree]
+  exact Finset.sum_eq_zero fun i _ ↦ by simp [Lagrange.eval_nodal_at_node (Finset.mem_univ i)]
 
 end
 end CAS.Continuum
