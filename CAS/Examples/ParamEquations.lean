@@ -7,7 +7,7 @@ Authors: SymLean Team
 module
 
 public import CAS.ClosedForm.Isolate
-meta import CAS.ClosedForm.Isolate
+public import CAS.Command.ParamEquations
 
 /-!
 # One equation with parameters
@@ -30,11 +30,16 @@ and a nonnegative discriminant; `i = f*o/(-f + o)` for the lens equation under `
 Two answers keep a condition on the unknown, from a divisor that holds it. For `t + 1/t = b` the
 condition `t ≠ 0` is not needed, and a theorem below shows it; for `1/t + 1/(t + 1) = b` the
 conditions `t ≠ 0` and `t + 1 ≠ 0` are needed, since at `b = 1` the value `t = 0` solves the
-equation but is not a root. Two refusals end the file, the unknown inside a function and
-degree 3; their messages are checked by `#guard` at the end, in compiled code, since the
-kernel does not build a message that prints a number. `#print axioms` checks that
-`isolate_sound` and `isolate_roots` depend only on `propext`, `Classical.choice` and
-`Quot.sound`.
+equation but is not a root. Two refusals end the theorems, the unknown inside a function and
+degree 3, each pinned with its reason (`Isolate.Refusal`).
+
+The executed checks at the end run `#cas [solve t]`, the command on top of `isolate`, which
+reports its answer with a theorem about the terms as typed (`CAS.Command.iff_of_isolate`):
+`∀ (a b : ℝ), a ≠ 0 → ∀ (t : ℝ), a * t = b ↔ t = b / a` for `a * t = b`, and likewise for
+`1 / t = b`, with no condition, for the kinematics equation, and for `t + 1/t = b`, whose condition
+`t ≠ 0` is stated after `∀ t`. Three refusals follow, which name `t` and the reason: degree 3, `t`
+inside `sin`, and `t` cancelling out. `#print axioms` checks that `isolate_sound`, `isolate_roots`
+and `iff_of_isolate` depend only on `propext`, `Classical.choice` and `Quot.sound`.
 -/
 
 public section
@@ -56,10 +61,10 @@ abbrev Answer := List E × List E × List E
 def answer (lhs rhs : E) (x : String) : Option Answer :=
   (isolate lhs rhs x).toOption.map fun r ↦ (r.roots, r.nonzero, r.nonneg)
 
-/-- The message of a refusal of `isolate lhs rhs x`, or `none` for an answer. -/
-def refusal (lhs rhs : E) (x : String) : Option String :=
+/-- Why `isolate lhs rhs x` refuses, or `none` for an answer. -/
+def refusal (lhs rhs : E) (x : String) : Option (Isolate.Refusal String) :=
   match isolate lhs rhs x with
-  | .error message => some message
+  | .error reason => some reason
   | .ok _ => none
 
 /-- Values for the names: `value` for each `(name, value)` listed, and `0` for the others. -/
@@ -322,12 +327,13 @@ theorem two_divisors_needs_b : Needs (1 / v "t" + 1 / (v "t" + 1)) (v "b") "t"
 
 /-! ### Refusals -/
 
-/-- The unknown inside a function is refused; its message is checked at the end of the file. -/
-theorem sin_refused : answer (.sin (1 / v "t")) (v "b") "t" = none := by
+/-- The unknown inside a function is refused, with the atom that holds it. -/
+theorem sin_refused :
+    refusal (.sin (1 / v "t")) (v "b") "t" = some (.insideFunction (.sin (1 / v "t"))) := by
   decide +kernel
 
-/-- Degree 3 is refused; its message is checked at the end of the file. -/
-theorem cube_refused : answer (v "t" ^ 3) (v "b") "t" = none := by
+/-- Degree 3 is refused, with the degree. -/
+theorem cube_refused : refusal (v "t" ^ 3) (v "b") "t" = some (.degree 3) := by
   decide +kernel
 
 end CAS.Examples.ParamEquations
@@ -339,10 +345,115 @@ end
 set_option linter.hashCommand false
 set_option linter.privateModule false
 
-#guard CAS.Examples.ParamEquations.refusal (.sin (1 / .var "t")) (.var "b") "t" =
-  some "the unknown occurs inside a function, which isolate does not invert"
-#guard CAS.Examples.ParamEquations.refusal (.var "t" ^ 3) (.var "b") "t" =
-  some "the equation has degree 3 in the unknown; isolate takes degree 1 or 2"
+/-! ### The command -/
+
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, (a, b) ∈ ℝ^2
+Input (equation with the parameters a, b): (a * t = b)
+Output (equivalent real solution predicate under the conditions): t = b/a
+Conditions: a ≠ 0
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  where the conditions hold
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (a b : ℝ), a ≠ 0 → ∀ (t : ℝ), a * t = b ↔ t = b / a
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (a * t = b)
+
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, b ∈ ℝ
+Input (equation with the parameter b): (1 / t = b)
+Output (equivalent real solution predicate): t = 1/b
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (b t : ℝ), 1 / t = b ↔ t = 1 / b
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (1 / t = b)
+
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, (x1, x0, v0, a) ∈ ℝ^4
+Input (equation with the parameters x1, x0, v0, a): (x1 = x0 + v0*t + a*t^2/2)
+Output (equivalent real solution predicate under the conditions):
+t = (-v0 + 1/2*sqrt(8*x1*a - 8*x0*a + 4*v0^2))/a ∨ t = (-v0 - 1/2*sqrt(8*x1*a - 8*x0*a + 4*v0^2))/a
+Conditions: a ≠ 0; 2*x1*a - 2*x0*a + v0^2 ≥ 0
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  where the conditions hold
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (x1 x0 v0 a : ℝ),
+          a ≠ 0 →
+            0 ≤ 8 * (x1 * a) - 8 * (x0 * a) + 4 * v0 ^ 2 →
+              ∀ (t : ℝ),
+                x1 = x0 + v0 * t + a * t ^ 2 / 2 ↔
+                  t = (-v0 + 1 / 2 * √(8 * (x1 * a) - 8 * (x0 * a) + 4 * v0 ^ 2)) / a ∨
+                    t = (-v0 - 1 / 2 * √(8 * (x1 * a) - 8 * (x0 * a) + 4 * v0 ^ 2)) / a
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (x1 = x0 + v0*t + a*t^2/2)
+
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, b ∈ ℝ
+Input (equation with the parameter b): (t + 1 / t = b)
+Output (equivalent real solution predicate under the conditions):
+t = 1/2*b + 1/2*sqrt(b^2 - 4) ∨ t = 1/2*b - 1/2*sqrt(b^2 - 4)
+Conditions: t ≠ 0; b^2 - 4 ≥ 0
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  where the conditions hold
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (b : ℝ),
+          0 ≤ b ^ 2 - 4 →
+            ∀ (t : ℝ),
+              t ≠ 0 →
+                (t + 1 / t = b ↔ t = 1 / 2 * b + 1 / 2 * √(b ^ 2 - 4) ∨
+                  t = 1 / 2 * b - 1 / 2 * √(b ^ 2 - 4))
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (t + 1 / t = b)
+
+/-- error: solve: the equation has degree 3 in t; with parameters, solve takes degree 1 or 2 -/
+#guard_msgs (error, whitespace := lax) in
+#cas [solve t] (t ^ 3 = b)
+
+/--
+error: solve: t occurs inside sin, which solve does not invert; with numbers for the parameters,
+#cas [findRoot t in [lo, hi]] (f = g) finds a certified root in an interval
+-/
+#guard_msgs (error, whitespace := lax) in
+#cas [solve t] (sin (a * t) = b)
+
+/--
+error: solve: t cancels out of the equation, so whether it holds depends only on the parameters
+-/
+#guard_msgs (error, whitespace := lax) in
+#cas [solve t] (a * (t + 1) = a * t + b)
 
 /--
 info: 'CAS.Verified.Expr.Alg.isolate_sound' depends on axioms: [propext, Classical.choice,
@@ -357,3 +468,9 @@ Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms CAS.Verified.Expr.Alg.isolate_roots
+
+/--
+info: 'CAS.Command.iff_of_isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CAS.Command.iff_of_isolate

@@ -58,11 +58,14 @@ parameters can also be needed only because of how a root is written: `1 / f = 1 
 gives `i = f * o / (o - f)` under `f ≠ 0` and `o ≠ 0`, which this root needs, while the root
 `1 / (1 / f - 1 / o)` would need none.
 
-An `x` inside a function, as in `sin x`, is refused: inverting a function is not attempted.
+An `x` inside a function, as in `sin x`, is refused: inverting a function is not attempted. A
+refusal says why, as an `Isolate.Refusal`: `x` absent, inside a function, of degree 3 or more, or
+cancelling out.
 
 ## Main definitions
 
 * `Isolated`: roots with their nonzero and nonnegative conditions.
+* `Isolate.Refusal`: why `isolate` gives no answer.
 * `Isolate.solveFor`: solving for one atom of the rational skeleton.
 * `Isolate.inverseRoute`: solving for the inverse of the divisor that holds the unknown.
 * `isolate`: the search, as a function that a program can call.
@@ -111,8 +114,31 @@ structure Isolated (ι : Type*) where
   nonzero : List (Verified.Expr ι)
   /-- Expressions that must be nonnegative. -/
   nonneg : List (Verified.Expr ι)
+  deriving DecidableEq
 
 namespace Isolate
+
+/-- Why `isolate` gives no answer. -/
+inductive Refusal (ι : Type*) where
+  /-- The unknown does not occur in the equation. -/
+  | absent
+  /-- The unknown occurs inside this atom of the rational skeleton, a function or a real power. -/
+  | insideFunction (atom : Verified.Expr ι)
+  /-- The equation has this degree in the unknown, 3 or more. -/
+  | degree (d : Nat)
+  /-- The unknown cancels out of the equation. -/
+  | cancels
+  /-- One of the checks that never fail on the search's outputs failed. -/
+  | internal
+  deriving DecidableEq
+
+/-- The refusal as a sentence about "the unknown", for a program that wants a message. -/
+def Refusal.message {ι : Type*} : Refusal ι → String
+  | .absent => "the unknown does not occur in the equation"
+  | .insideFunction _ => "the unknown occurs inside a function, which isolate does not invert"
+  | .degree d => s!"the equation has degree {d} in the unknown; isolate takes degree 1 or 2"
+  | .cancels => "the unknown cancels out of the equation"
+  | .internal => "a check of isolate that never fails on its own results failed"
 
 /-- The coefficient of `x_i ^ d` in `num`, in canonical form. -/
 def coefficient {k : Nat} (i : Fin k) (num : MvPoly k) (d : Nat) : MvPoly k :=
@@ -234,17 +260,17 @@ theorem quadratic_sound {ι : Type*} [DecidableEq ι] [Ord ι] (table : List (Ve
 
 /-- Solve the polynomial equation `num = 0` for `x_i`, for degree 1 or 2. -/
 def solveIn {ι : Type*} [DecidableEq ι] [Ord ι] (table : List (Verified.Expr ι))
-    (i : Fin table.length) (num : MvPoly table.length) : Except String (Isolated ι) :=
+    (i : Fin table.length) (num : MvPoly table.length) : Except (Refusal ι) (Isolated ι) :=
   if atMostQuadratic i num then
     if (coefficient i num 2).isEmpty then
       if (coefficient i num 1).isEmpty then
-        .error "the unknown cancels out of the equation"
+        .error .cancels
       else
         .ok (linear table (coefficient i num 0) (coefficient i num 1))
     else
       .ok (quadratic table (coefficient i num 0) (coefficient i num 1) (coefficient i num 2))
   else
-    .error s!"the equation has degree {degree i num} in the unknown; isolate takes degree 1 or 2"
+    .error (.degree (degree i num))
 
 /-- Where the conditions of `solveIn` hold, `num = 0` exactly when `x_i` is one of the roots. -/
 theorem solveIn_sound {ι : Type*} [DecidableEq ι] [Ord ι] (table : List (Verified.Expr ι))
@@ -268,27 +294,27 @@ theorem solveIn_sound {ι : Type*} [DecidableEq ι] [Ord ι] (table : List (Veri
 
 /-- Solve `expr = 0` for the atom `target` of its rational skeleton, when `x` occurs in no other
 atom: the roots of the compiled numerator in `target`, with the conditions of the compilation and
-of the roots. The messages speak of `target` as the unknown, as for `x` itself. -/
+of the roots. A refusal speaks of `target` as the unknown, as for `x` itself. -/
 def solveFor {ι : Type*} [DecidableEq ι] [Ord ι] (expr target : Verified.Expr ι) (x : ι) :
-    Except String (Isolated ι) :=
+    Except (Refusal ι) (Isolated ι) :=
   let table := atoms expr
-  if table.any fun atom ↦ atom.containsVar x && decide (atom ≠ target) then
-    .error "the unknown occurs inside a function, which isolate does not invert"
+  if let some atom := table.find? fun entry ↦ entry.containsVar x && decide (entry ≠ target) then
+    .error (.insideFunction atom)
   else
     match table.finIdxOf? target with
-    | none => .error "the unknown does not occur in the equation"
+    | none => .error .absent
     | some i =>
         if table.get i = target then
           let fraction := compile table expr
           let num :=
             if leadingNegative i fraction.num then mvSub [] fraction.num else fraction.num
           match solveIn table i num with
-          | .error message => .error message
+          | .error reason => .error reason
           | .ok solved =>
               .ok { solved with
                 nonzero := cleanSide (fraction.nonzero ++ fraction.divisors ++ solved.nonzero) }
         else
-          .error "the atom table does not have the unknown where it was found"
+          .error .internal
 
 /-- Where the conditions of `solveFor` hold, `expr = 0` exactly when `target` is one of the
 roots. -/
@@ -546,7 +572,7 @@ theorem nonneg_of_dropAutomatic {ι : Type*} [DecidableEq ι] {r : Isolated ι} 
 /-- Solve `expr = 0` for `x`: the inverse route where it applies, and the polynomial route, for
 the atom `x`, otherwise. -/
 def search {ι : Type*} [DecidableEq ι] [Ord ι] (expr : Verified.Expr ι) (x : ι) :
-    Except String (Isolated ι) :=
+    Except (Refusal ι) (Isolated ι) :=
   match inverseRoute expr x with
   | some r => .ok r
   | none => solveFor expr (.var x) x
@@ -566,15 +592,16 @@ end Isolate
 
 /-- Solve `lhs = rhs` for `x`, the other symbols as parameters, when the equation has degree 1
 or 2 in `x`, or in the inverse of the one divisor that holds `x`: the roots, and the conditions
-under which they are exactly the solutions (`isolate_sound`). An error says why there are none. -/
+under which they are exactly the solutions (`isolate_sound`). A refusal says why there are none
+(`Isolate.Refusal`). -/
 def isolate {ι : Type*} [DecidableEq ι] [Ord ι] (lhs rhs : Verified.Expr ι) (x : ι) :
-    Except String (Isolated ι) :=
+    Except (Isolate.Refusal ι) (Isolated ι) :=
   match Isolate.search (.sub lhs rhs) x with
-  | .error message => .error message
+  | .error reason => .error reason
   | .ok found =>
       let result := Isolate.dropAutomatic found
       if result.roots.all fun root ↦ !root.containsVar x then .ok result
-      else .error "a root mentions the unknown"
+      else .error .internal
 
 /-- Where the nonzero and nonnegative conditions of `isolate` hold, `lhs = rhs` holds exactly when
 `x` is one of the roots. -/
