@@ -298,7 +298,8 @@ def headline (reified : ReifiedExpr) (x : Fin reified.names.length)
 
 /-- Run `#cas [solve t] (lhs = rhs)` for an equation that names a symbol besides `t`: the roots
 of `isolate` with their conditions, and the theorem of `headline`, or a refusal that says why
-there are none. Any other input is passed on to the other elaborators of `#cas [solve t]`. -/
+there are none. Under `cas.suggest` the theorem is also offered as an `example`, where `cas`
+proves it. Any other input is passed on to the other elaborators of `#cas [solve t]`. -/
 def logParamEquation (ref : Syntax) (t : TSyntax `ident) (input : Syntax) :
     CommandElabM Unit := do
   let some (lhs, rhs) := equationSides? input | throwUnsupportedSyntax
@@ -316,7 +317,7 @@ def logParamEquation (ref : Syntax) (t : TSyntax `ident) (input : Syntax) :
     | .ok answer => pure answer
     | .error reason => throwErrorAt input (refusalMessage reified t.getId x reason)
   let n := reified.names.length
-  let (report, _) ← liftTermElabM do
+  let (report, statement?) ← liftTermElabM do
     let isolated ← mkAppM ``Isolated.mk #[← quoteVerifiedList n answer.roots,
       ← quoteVerifiedList n answer.nonzero, ← quoteVerifiedList n answer.nonneg]
     let decision ← mkEq (← mkAppM ``Except.toOption
@@ -344,6 +345,7 @@ def logParamEquation (ref : Syntax) (t : TSyntax `ident) (input : Syntax) :
     conditions? := conditions
   } #[m!"Guarantee: the input and output are equivalent for every real value of \
       {renderName t.getId} and of the parameters{whereConditions}", report]
+  offerExample statement?
 
 end CAS.Command.ParamEquations
 

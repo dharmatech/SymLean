@@ -257,7 +257,11 @@ certified real roots of its eliminant; the theorem `∀ x y … : ℝ, e₁ ∧ 
 real solutions `S`.
 
 ## Options
-None.
+With parameters, under `set_option cas.suggest true` the report also offers the theorem above as
+an `example` to paste in place of the command, when that example elaborates where the command is
+to a declaration of the theorem with no `sorry`, proved by `cas` (`cas.suggest`). `cas` proves
+some of these theorems, such as that of `a * t = b`, and not others, such as that of a quadratic,
+for which nothing is offered. Without parameters, none.
 
 ## Examples
 ```lean
