@@ -30,16 +30,31 @@ and a nonnegative discriminant; `i = f*o/(-f + o)` for the lens equation under `
 Two answers keep a condition on the unknown, from a divisor that holds it. For `t + 1/t = b` the
 condition `t ≠ 0` is not needed, and a theorem below shows it; for `1/t + 1/(t + 1) = b` the
 conditions `t ≠ 0` and `t + 1 ≠ 0` are needed, since at `b = 1` the value `t = 0` solves the
-equation but is not a root. Two refusals end the theorems, the unknown inside a function and
-degree 3, each pinned with its reason (`Isolate.Refusal`).
+equation but is not a root.
+
+Three limits follow, each with a theorem that states it. `t^2 - 2*a*t + a^2 = 0` gives its double
+root `a` twice, as `a + 1/2*sqrt(0)` and `a - 1/2*sqrt(0)`. `t^2 + a^2 + 1 = 0` gives two roots
+under `-4*a^2 - 4 ≥ 0`, which holds for no `a`, so the answer is true and says nothing; the
+condition is needed all the same. `(1/t^2)^2 = b` gives four roots under three conditions that hold
+together exactly when `b = 0`; the first and the third are needed, and the second holds for every
+`b`, which the check of `dropAutomatic` does not see. The equation `t^2 + a^2 + 1 = 0` has no real
+solution, and an answer that says so, or one with a condition for each root, would need a case
+split on the parameters, which `isolate` does not make. Two refusals end the theorems, the unknown
+inside a function and degree 3, each pinned with its reason (`Isolate.Refusal`).
 
 The executed checks at the end run `#cas [solve t]`, the command on top of `isolate`, which
 reports its answer with a theorem about the terms as typed (`CAS.Command.iff_of_isolate`):
-`∀ (a b : ℝ), a ≠ 0 → ∀ (t : ℝ), a * t = b ↔ t = b / a` for `a * t = b`, and likewise for
-`1 / t = b`, with no condition, for the kinematics equation, and for `t + 1/t = b`, whose condition
-`t ≠ 0` is stated after `∀ t`. Three refusals follow, which name `t` and the reason: degree 3, `t`
-inside `sin`, and `t` cancelling out. `#print axioms` checks that `isolate_sound`, `isolate_roots`
-and `iff_of_isolate` depend only on `propext`, `Classical.choice` and `Quot.sound`.
+`∀ (a b : ℝ), a ≠ 0 → ∀ (t : ℝ), a * t = b ↔ t = b / a` for `a * t = b`. Each report is pinned
+with its first checked step, that theorem, from the simplest up to the refusals: `a * t = b`;
+`1 / t = b` and `1 / (t - 1) = b`, with no condition; `m / (M + m) = f`, solved for `M` under
+`m ≠ 0` alone; `t ^ 2 = a ^ 2 + 1`, whose condition never fails and is dropped; the kinematics
+equation; `t + 1 / t = b` and `1 / t + 1 / (t + 1) = b`, whose conditions on `t` are stated after
+`∀ t`; and the lens equation, solved for `i`. The three limits come next, then six refusals: five
+name the unknown and the reason, degree 3, `t` inside `sin`, `t` cancelling out, `t` absent, and
+`t` inside `tan`, named as typed; and `1 / x = 2`, without parameters, keeps the message of the
+polynomial path. The reference page of `solve` (`Site/Pages/ref/solve.md`) shows only reports
+pinned here. `#print axioms` checks that `isolate_sound`, `isolate_roots` and `iff_of_isolate`
+depend only on `propext`, `Classical.choice` and `Quot.sound`.
 -/
 
 public section
@@ -325,6 +340,109 @@ theorem two_divisors_needs_b : Needs (1 / v "t" + 1 / (v "t" + 1)) (v "b") "t"
   refine ⟨by norm_num [v, assign, twoDivisorsAnswer], by simp [twoDivisorsAnswer], ?_⟩
   norm_num [v, assign, twoDivisorsAnswer]
 
+/-! ### Limits -/
+
+/-- The answer to `t^2 - 2*a*t + a^2 = 0` for `t`: the double root `a`, written twice. -/
+def doubleRootAnswer : Answer :=
+  ([v "a" + (.rat 1 2 : E) * (.sqrt 0 : E), v "a" - (.rat 1 2 : E) * (.sqrt 0 : E)], [], [])
+
+/-- `t^2 - 2*a*t + a^2 = 0` gives `t = a + 1/2*sqrt(0)` and `t = a - 1/2*sqrt(0)`, with no
+condition. -/
+theorem double_root_answer :
+    answer (v "t" ^ 2 - 2 * v "a" * v "t" + v "a" ^ 2) 0 "t" = some doubleRootAnswer := by
+  decide +kernel
+
+/-- The double root is listed twice: both roots of `t^2 - 2*a*t + a^2 = 0` are `a`, for every
+value of `a`, since `√0 = 0`. -/
+theorem double_root_twice (ρ : String → ℝ) :
+    doubleRootAnswer.1.map (·.eval ρ) = [ρ "a", ρ "a"] := by
+  simp [doubleRootAnswer, v]
+
+/-- The condition of `t^2 + a^2 + 1 = 0`, `-4*a^2 - 4 ≥ 0`. -/
+def neverCondition : E := (.int (-4) : E) * v "a" ^ 2 - 4
+
+/-- The answer to `t^2 + a^2 + 1 = 0` for `t`. -/
+def neverAnswer : Answer :=
+  ([(.rat 1 2 : E) * (.sqrt neverCondition : E), (.rat (-1) 2 : E) * (.sqrt neverCondition : E)],
+    [], [neverCondition])
+
+/-- `t^2 + a^2 + 1 = 0` gives `t = ±1/2*sqrt(-4*a^2 - 4)` under `-4*a^2 - 4 ≥ 0`. -/
+theorem never_answer : answer (v "t" ^ 2 + v "a" ^ 2 + 1) 0 "t" = some neverAnswer := by
+  decide +kernel
+
+/-- `-4*a^2 - 4 ≥ 0` holds for no value of `a`, so the answer to `t^2 + a^2 + 1 = 0` is true and
+says nothing. The equation has no real solution, which the answer does not say. -/
+theorem never_holds (ρ : String → ℝ) : ¬ 0 ≤ neverCondition.eval ρ := by
+  simp [neverCondition, v]
+  nlinarith [sq_nonneg (ρ "a")]
+
+/-- `-4*a^2 - 4 ≥ 0` is needed all the same: at `a = 0` both roots are `±1/2*√(-4) = 0`, since
+`√` of a negative number is `0`, and `t = 0` is a root but not a solution. -/
+theorem never_needs : Needs (v "t" ^ 2 + v "a" ^ 2 + 1) 0 "t" neverAnswer neverCondition
+    (assign []) := by
+  refine ⟨by simp [neverAnswer], by simp [neverAnswer, neverCondition, v, assign], ?_⟩
+  norm_num [v, assign, neverAnswer, neverCondition, Real.sqrt_eq_zero_of_nonpos]
+
+/-- `√(4*b)`, inside the roots of `(1/t^2)^2 = b`. -/
+def quarticSqrt : E := .sqrt (4 * v "b")
+
+/-- `4*(1/(sign*√(4*b)))`: four times the inverse of one value of `1/t^2`, `±1/2*√(4*b)`. -/
+def quarticInner (sign : E) : E := 4 * (1 / (sign * quarticSqrt))
+
+/-- The answer to `(1/t^2)^2 = b` for `t`: step 1 of the inverse route gives `1/t^2` its two
+values, and step 2 gives `t` two values for each. -/
+def quarticAnswer : Answer :=
+  ([(.rat 1 2 : E) * (.sqrt (quarticInner (.rat 1 2)) : E),
+    (.rat (-1) 2 : E) * (.sqrt (quarticInner (.rat 1 2)) : E),
+    (.rat 1 2 : E) * (.sqrt (quarticInner (.rat (-1) 2)) : E),
+    (.rat (-1) 2 : E) * (.sqrt (quarticInner (.rat (-1) 2)) : E)],
+    [], [4 * v "b", quarticInner (.rat 1 2), quarticInner (.rat (-1) 2)])
+
+/-- `(1/t^2)^2 = b` gives four roots under three nonnegative conditions. -/
+theorem quartic_answer : answer ((1 / v "t" ^ 2) ^ 2) (v "b") "t" = some quarticAnswer := by
+  decide +kernel
+
+/-- The three conditions of `(1/t^2)^2 = b` hold together exactly when `b = 0`, so the answer
+says only that `t = 0` is the solution at `b = 0`. -/
+theorem quartic_conditions (ρ : String → ℝ) :
+    (∀ d ∈ quarticAnswer.2.2, 0 ≤ d.eval ρ) ↔ ρ "b" = 0 := by
+  simp only [quarticAnswer, quarticInner, quarticSqrt, v, Int.reduceNeg, List.mem_cons,
+    List.not_mem_nil, or_false, forall_eq_or_imp, Verified.Expr.eval, Nat.cast_ofNat,
+    Nat.ofNat_pos, mul_nonneg_iff_of_pos_left, Verified.Expr.eval_div_operator, Nat.cast_one,
+    Int.cast_one, one_div, Nat.ofNat_nonneg, Real.sqrt_mul, mul_inv_rev, inv_inv,
+    mul_nonneg_iff_of_pos_right, inv_pos, Real.sqrt_pos, inv_nonneg, Real.sqrt_nonneg, forall_eq,
+    Int.cast_neg, inv_div, true_and]
+  constructor
+  · rintro ⟨hb, h⟩
+    by_contra hne
+    have hs : 0 < (√(ρ "b"))⁻¹ * (√4)⁻¹ :=
+      mul_pos (inv_pos.mpr (Real.sqrt_pos.mpr (lt_of_le_of_ne hb (Ne.symm hne))))
+        (inv_pos.mpr (by norm_num))
+    rw [show (2 : ℝ) / -1 = -2 by norm_num] at h
+    linarith
+  · intro h
+    simp [h]
+
+/-- `4*b ≥ 0` is needed for `(1/t^2)^2 = b`: at `b = -1` the other two conditions hold, as
+`4*(1/0) = 0`, every root is `0`, and `t = 0` is a root but not a solution. -/
+theorem quartic_needs_b : Needs ((1 / v "t" ^ 2) ^ 2) (v "b") "t" quarticAnswer (4 * v "b")
+    (assign [("b", -1)]) := by
+  refine ⟨by simp [quarticAnswer], ?_, ?_⟩
+  · simp +decide [quarticAnswer, quarticInner, quarticSqrt, v, assign,
+      Real.sqrt_eq_zero_of_nonpos]
+  · norm_num [v, assign, quarticAnswer, quarticInner, quarticSqrt, Real.sqrt_eq_zero_of_nonpos]
+
+/-- The third condition is needed for `(1/t^2)^2 = b`: at `b = 1` it is `-4`, the last two roots
+are `0`, and `t = 0` is a root but not a solution. -/
+theorem quartic_needs_sign : Needs ((1 / v "t" ^ 2) ^ 2) (v "b") "t" quarticAnswer
+    (quarticInner (.rat (-1) 2)) (assign [("b", 1)]) := by
+  have h4 : √(4 : ℝ) = 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  refine ⟨by simp [quarticAnswer], ?_, ?_⟩
+  · norm_num +decide [quarticAnswer, quarticInner, quarticSqrt, v, assign, h4]
+  · norm_num [v, assign, quarticAnswer, quarticInner, quarticSqrt, h4,
+      Real.sqrt_eq_zero_of_nonpos]
+
 /-! ### Refusals -/
 
 /-- The unknown inside a function is refused, with the atom that holds it. -/
@@ -387,6 +505,63 @@ Output (equivalent real solution predicate): t = 1/b
 
 /--
 info: #cas [solve t]
+Domain: t ∈ ℝ, b ∈ ℝ
+Input (equation with the parameter b): (1 / (t - 1) = b)
+Output (equivalent real solution predicate): t = 1/b + 1
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (b t : ℝ), 1 / (t - 1) = b ↔ t = 1 / b + 1
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (1 / (t - 1) = b)
+
+/--
+info: #cas [solve M]
+Domain: M ∈ ℝ, (m, f) ∈ ℝ^2
+Input (equation with the parameters m, f): (m / (M + m) = f)
+Output (equivalent real solution predicate under the conditions): M = -m + m/f
+Conditions: m ≠ 0
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of M and of the parameters
+  where the conditions hold
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (m f : ℝ), m ≠ 0 → ∀ (M : ℝ), m / (M + m) = f ↔ M = -m + m / f
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve M] (m / (M + m) = f)
+
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, a ∈ ℝ
+Input (equation with the parameter a): (t ^ 2 = a ^ 2 + 1)
+Output (equivalent real solution predicate): t = 1/2*sqrt(4*a^2 + 4) ∨ t = -1/2*sqrt(4*a^2 + 4)
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (a t : ℝ), t ^ 2 = a ^ 2 + 1 ↔ t = 1 / 2 * √(4 * a ^ 2 + 4)
+          ∨ t = -(1 / 2) * √(4 * a ^ 2 + 4)
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (t ^ 2 = a ^ 2 + 1)
+
+/--
+info: #cas [solve t]
 Domain: t ∈ ℝ, (x1, x0, v0, a) ∈ ℝ^4
 Input (equation with the parameters x1, x0, v0, a): (x1 = x0 + v0*t + a*t^2/2)
 Output (equivalent real solution predicate under the conditions):
@@ -438,6 +613,133 @@ Conditions: t ≠ 0; b^2 - 4 ≥ 0
 #guard_msgs (info, whitespace := lax, substring := true) in
 #cas [solve t] (t + 1 / t = b)
 
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, b ∈ ℝ
+Input (equation with the parameter b): (1 / t + 1 / (t + 1) = b)
+Output (equivalent real solution predicate under the conditions):
+t = (-1/2*b + 1/2*sqrt(b^2 + 4) + 1)/b ∨ t = (-1/2*b - 1/2*sqrt(b^2 + 4) + 1)/b
+Conditions: t ≠ 0; t + 1 ≠ 0; b ≠ 0
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  where the conditions hold
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (b : ℝ),
+          b ≠ 0 →
+            ∀ (t : ℝ),
+              t ≠ 0 →
+                t + 1 ≠ 0 →
+                  (1 / t + 1 / (t + 1) = b ↔
+                    t = (-(1 / 2) * b + 1 / 2 * √(b ^ 2 + 4) + 1) / b ∨
+                      t = (-(1 / 2) * b - 1 / 2 * √(b ^ 2 + 4) + 1) / b)
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (1 / t + 1 / (t + 1) = b)
+
+/--
+info: #cas [solve i]
+Domain: i ∈ ℝ, (f, o) ∈ ℝ^2
+Input (equation with the parameters f, o): (1 / f = 1 / o + 1 / i)
+Output (equivalent real solution predicate under the conditions): i = f*o/(-f + o)
+Conditions: f ≠ 0; o ≠ 0
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of i and of the parameters
+  where the conditions hold
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (f o : ℝ), f ≠ 0 → o ≠ 0 → ∀ (i : ℝ), 1 / f = 1 / o + 1 / i
+          ↔ i = f * o / (-f + o)
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve i] (1 / f = 1 / o + 1 / i)
+
+/-! ### The command: known limits -/
+
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, a ∈ ℝ
+Input (equation with the parameter a): (t^2 - 2*a*t + a^2 = 0)
+Output (equivalent real solution predicate): t = a + 1/2*sqrt(0) ∨ t = a - 1/2*sqrt(0)
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (a t : ℝ), t ^ 2 - 2 * a * t + a ^ 2 = 0 ↔ t = a + 1 / 2 * √0
+          ∨ t = a - 1 / 2 * √0
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (t^2 - 2*a*t + a^2 = 0)
+
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, a ∈ ℝ
+Input (equation with the parameter a): (t^2 + a^2 + 1 = 0)
+Output (equivalent real solution predicate under the conditions):
+t = 1/2*sqrt(-4*a^2 - 4) ∨ t = -1/2*sqrt(-4*a^2 - 4)
+Conditions: -4 ≥ 0
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  where the conditions hold
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (a : ℝ),
+          0 ≤ -4 * a ^ 2 - 4 →
+            ∀ (t : ℝ), t ^ 2 + a ^ 2 + 1 = 0 ↔ t = 1 / 2 * √(-4 * a ^ 2 - 4)
+              ∨ t = -(1 / 2) * √(-4 * a ^ 2 - 4)
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (t^2 + a^2 + 1 = 0)
+
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, b ∈ ℝ
+Input (equation with the parameter b): ((1 / t^2)^2 = b)
+Output (equivalent real solution predicate under the conditions):
+t = 1/2*sqrt(4*1/(1/2*sqrt(4*b))) ∨ t = -1/2*sqrt(4*1/(1/2*sqrt(4*b)))
+∨ t = 1/2*sqrt(4*1/(-1/2*sqrt(4*b))) ∨ t = -1/2*sqrt(4*1/(-1/2*sqrt(4*b)))
+Conditions: b ≥ 0; 4*1/(1/2*sqrt(4*b)) ≥ 0; 4*1/(-1/2*sqrt(4*b)) ≥ 0
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  where the conditions hold
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (b : ℝ),
+          0 ≤ 4 * b →
+            0 ≤ 4 * (1 / (1 / 2 * √(4 * b))) →
+              0 ≤ 4 * (1 / (-(1 / 2) * √(4 * b))) →
+                ∀ (t : ℝ),
+                  (1 / t ^ 2) ^ 2 = b ↔
+                    t = 1 / 2 * √(4 * (1 / (1 / 2 * √(4 * b)))) ∨
+                      t = -(1 / 2) * √(4 * (1 / (1 / 2 * √(4 * b)))) ∨
+                        t = 1 / 2 * √(4 * (1 / (-(1 / 2) * √(4 * b)))) ∨
+                          t = -(1 / 2) * √(4 * (1 / (-(1 / 2) * √(4 * b))))
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] ((1 / t^2)^2 = b)
+
+/-! ### The command: refusals -/
+
 /-- error: solve: the equation has degree 3 in t; with parameters, solve takes degree 1 or 2 -/
 #guard_msgs (error, whitespace := lax) in
 #cas [solve t] (t ^ 3 = b)
@@ -454,6 +756,24 @@ error: solve: t cancels out of the equation, so whether it holds depends only on
 -/
 #guard_msgs (error, whitespace := lax) in
 #cas [solve t] (a * (t + 1) = a * t + b)
+
+/-- error: solve: t does not occur in the equation -/
+#guard_msgs (error, whitespace := lax) in
+#cas [solve t] (a = b)
+
+/--
+error: solve: t occurs inside tan, which solve does not invert; with numbers for the parameters,
+#cas [findRoot t in [lo, hi]] (f = g) finds a certified root in an interval
+-/
+#guard_msgs (error, whitespace := lax) in
+#cas [solve t] (tan t = a)
+
+/--
+error: supported fragment: polynomials with rational coefficients in one real variable; for other
+equations, #cas [findRoot x in [a, b]] (f = g) finds a certified root in an interval
+-/
+#guard_msgs (error, whitespace := lax) in
+#cas [solve x] (1 / x = 2)
 
 /--
 info: 'CAS.Verified.Expr.Alg.isolate_sound' depends on axioms: [propext, Classical.choice,

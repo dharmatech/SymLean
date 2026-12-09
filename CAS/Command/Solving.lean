@@ -274,6 +274,13 @@ Output (equivalent real solution predicate): x = ρ0
 ρ0: the root of x^3 - 2 in (1.25992104, 1.25992105)
 ```
 ```lean
+#cas [solve t] (a * t = b)
+```
+```output
+Output (equivalent real solution predicate under the conditions): t = b/a
+Conditions: a ≠ 0
+```
+```lean
 #cas [solve x, y] (x^2 + y^2 = 5 ∧ x * y = 2)
 ```
 ```output

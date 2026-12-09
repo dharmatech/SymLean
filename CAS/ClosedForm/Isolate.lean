@@ -62,6 +62,13 @@ An `x` inside a function, as in `sin x`, is refused: inverting a function is not
 refusal says why, as an `Isolate.Refusal`: `x` absent, inside a function, of degree 3 or more, or
 cancelling out.
 
+Two limits make answers weaker, never wrong. A double root is returned twice:
+`x ^ 2 - 2 * a * x + a ^ 2 = 0` gives `a + 1 / 2 * √0` and `a - 1 / 2 * √0`. And the conditions
+can be such that they never hold together, so that the theorem is true and says nothing:
+`x ^ 2 + a ^ 2 + 1 = 0` gives two roots under `-4 * a ^ 2 - 4 ≥ 0`, and the conditions of
+`(1 / x ^ 2) ^ 2 = b` hold together only at `b = 0`. An answer of no solution, or a condition for
+each root, would need a case split on the parameters, which is not attempted.
+
 ## Main definitions
 
 * `Isolated`: roots with their nonzero and nonnegative conditions.
@@ -95,6 +102,19 @@ table is asked for the position of the atom solved for and the entry found is co
 and the roots are checked not to mention `x` before they are returned. Neither check fails on the
 outputs of the search, but the theorems need no property of `List.finIdxOf?` or of
 `canonicalForm` to hold.
+
+## References
+
+* Aaron Meurer, Christopher P. Smith, Mateusz Paprocki, Ondřej Čertík, Sergey B. Kirpichev,
+  Matthew Rocklin, AMiT Kumar, Sergiu Ivanov, Jason K. Moore, Sartaj Singh, Thilina Rathnayake,
+  Sean Vig, Brian E. Granger, Richard P. Muller, Francesco Bonazzi, Harsh Gupta, Shivam Vats,
+  Fredrik Johansson, Fabian Pedregosa, Matthew J. Curry, Andy R. Terrel, Štěpán Roučka,
+  Ashutosh Saboo, Isuru Fernando, Sumith Kulal, Robert Cimrman and Anthony Scopatz, "SymPy:
+  symbolic computing in Python", *PeerJ Computer Science* 3 (2017), e103,
+  <https://doi.org/10.7717/peerj-cs.103>. Solving one equation for one symbol with the others
+  kept as symbols, the form of `isolate`, is that of its `solve(eq, x)`,
+  <https://docs.sympy.org/latest/modules/solvers/solvers.html#sympy.solvers.solvers.solve>.
+  Compared with version 1.14.0, which gives the roots without the conditions they need.
 -/
 
 @[expose] public section

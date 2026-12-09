@@ -51,6 +51,19 @@ identifies each side, the unknown, each root and each condition with its printed
 each hypothesis of the statement is literally a condition of `isolate`. The checked steps are
 that theorem and `isolate_sound` for the reflected equation, which the report keeps alone when
 the first fails within its heartbeat budget. Both use the one kernel decision.
+
+## References
+
+* Aaron Meurer, Christopher P. Smith, Mateusz Paprocki, Ondřej Čertík, Sergey B. Kirpichev,
+  Matthew Rocklin, AMiT Kumar, Sergiu Ivanov, Jason K. Moore, Sartaj Singh, Thilina Rathnayake,
+  Sean Vig, Brian E. Granger, Richard P. Muller, Francesco Bonazzi, Harsh Gupta, Shivam Vats,
+  Fredrik Johansson, Fabian Pedregosa, Matthew J. Curry, Andy R. Terrel, Štěpán Roučka,
+  Ashutosh Saboo, Isuru Fernando, Sumith Kulal, Robert Cimrman and Anthony Scopatz, "SymPy:
+  symbolic computing in Python", *PeerJ Computer Science* 3 (2017), e103,
+  <https://doi.org/10.7717/peerj-cs.103>. Solving one equation for one symbol with the others
+  kept as symbols, the form of `#cas [solve t]` with parameters, is that of its `solve(eq, t)`,
+  <https://docs.sympy.org/latest/modules/solvers/solvers.html#sympy.solvers.solvers.solve>.
+  Compared with version 1.14.0, which gives the roots without the conditions they need.
 -/
 
 @[expose] public section
