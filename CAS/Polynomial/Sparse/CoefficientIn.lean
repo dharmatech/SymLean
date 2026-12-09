@@ -22,7 +22,6 @@ it to replace the equation by one in the powers of that unknown.
 
 * `Multivariate.mvPolyVal_eq_sum_coefficientIn_of_lt`: for every bound `N` above the degree in
   `x_i` of each term, `p` is the sum over `d < N` of its coefficients times the powers of `x_i`.
-* `Multivariate.mvPolyVal_eq_sum_coefficientIn`: the same with the bound `degreeIn i p + 1`.
 * `Multivariate.le_degreeIn`, `Multivariate.coefficientIn_eq_nil_of_degreeIn_lt`: every term of
   `p` has degree at most `degreeIn i p` in `x_i`, so every coefficient above it is `[]`.
 * `Multivariate.mvMonomialVal_eq_mul_pow`: a monomial is its part free of `x_i` times its power
@@ -113,14 +112,5 @@ theorem coefficientIn_eq_nil_of_degreeIn_lt {n : Nat} {i : Fin n} {d : Nat} {p :
   have hle := le_degreeIn i p term hterm
   simp only [ite_eq_right_iff, reduceCtorEq, imp_false]
   omega
-
-/-- A sparse polynomial is the sum of its coefficients of `x_i ^ d` times `x_i ^ d`, for `d` up
-to its degree in `x_i`. -/
-theorem mvPolyVal_eq_sum_coefficientIn {n : Nat} (x : ℝ^n) (i : Fin n) (p : MvPoly n) :
-    mvPolyVal x p =
-      ∑ d ∈ Finset.range (degreeIn i p + 1),
-        mvPolyVal x (coefficientIn i d p) * x.ofLp i ^ d :=
-  mvPolyVal_eq_sum_coefficientIn_of_lt x i _ p fun term hterm ↦
-    Nat.lt_succ_of_le (le_degreeIn i p term hterm)
 
 end CAS.Polynomial.Sparse.Multivariate
