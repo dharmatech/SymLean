@@ -39,8 +39,11 @@ condition is needed all the same. `(1/t^2)^2 = b` gives four roots under three c
 together exactly when `b = 0`; the first and the third are needed, and the second holds for every
 `b`, which the check of `dropAutomatic` does not see. The equation `t^2 + a^2 + 1 = 0` has no real
 solution, and an answer that says so, or one with a condition for each root, would need a case
-split on the parameters, which `isolate` does not make. Two refusals end the theorems, the unknown
-inside a function and degree 3, each pinned with its reason (`Isolate.Refusal`).
+split on the parameters, which `isolate` does not make. Two more limits: `t/t = b` gives the root
+`t = 0` under `t ≠ 0`, a root that its own condition excludes, so the answer amounts to no solution
+and says nothing at `b = 1`; and `1/t = 1/a` keeps `a ≠ 0`, the condition of the divisor `a`, which
+the equivalence does not need. Two refusals end the theorems, the unknown inside a function and
+degree 3, each pinned with its reason (`Isolate.Refusal`).
 
 The executed checks at the end run `#cas [solve t]`, the command on top of `isolate`, which
 reports its answer with a theorem about the terms as typed (`CAS.Command.iff_of_isolate`):
@@ -49,7 +52,7 @@ with its first checked step, that theorem, from the simplest up to the refusals:
 `1 / t = b` and `1 / (t - 1) = b`, with no condition; `m / (M + m) = f`, solved for `M` under
 `m ≠ 0` alone; `t ^ 2 = a ^ 2 + 1`, whose condition never fails and is dropped; the kinematics
 equation; `t + 1 / t = b` and `1 / t + 1 / (t + 1) = b`, whose conditions on `t` are stated after
-`∀ t`; and the lens equation, solved for `i`. The three limits come next, then six refusals: five
+`∀ t`; and the lens equation, solved for `i`. The five limits come next, then six refusals: five
 name the unknown and the reason, degree 3, `t` inside `sin`, `t` cancelling out, `t` absent, and
 `t` inside `tan`, named as typed; and `1 / x = 2`, without parameters, keeps the message of the
 polynomial path. The reference page of `solve` (`Site/Pages/ref/solve.md`) shows only reports
@@ -443,6 +446,28 @@ theorem quartic_needs_sign : Needs ((1 / v "t" ^ 2) ^ 2) (v "b") "t" quarticAnsw
   · norm_num [v, assign, quarticAnswer, quarticInner, quarticSqrt, h4,
       Real.sqrt_eq_zero_of_nonpos]
 
+/-- `t/t = b` gives the root `t = 0` under `t ≠ 0` and `b - 1 ≠ 0`. -/
+theorem excluded_answer :
+    answer (v "t" / v "t") (v "b") "t" = some ([0], [v "t", v "b" - 1], []) := by
+  decide +kernel
+
+/-- The root of `t/t = b` fails its condition `t ≠ 0`, so where the conditions hold the equation
+has no solution, which is all that the answer says. At `b = 1`, where every `t ≠ 0` is a
+solution, the condition `b - 1 ≠ 0` fails and the answer says nothing. -/
+theorem excluded_no_solution (b t : ℝ) (ht : t ≠ 0) (hb : b - 1 ≠ 0) : t / t ≠ b := by
+  rw [div_self ht]
+  exact fun h ↦ hb (by rw [← h]; ring)
+
+/-- `1/t = 1/a` gives `t = a/1` under `a ≠ 0`, the condition that the divisor `a` records. -/
+theorem param_divisor_answer :
+    answer (1 / v "t") (1 / v "a") "t" = some ([v "a" / 1], [v "a"], []) := by
+  decide +kernel
+
+/-- `a ≠ 0` is not needed for `1/t = 1/a`: with `1/0 = 0`, the equivalence holds for all real `t`
+and `a`. -/
+theorem param_divisor_not_needed (a t : ℝ) : 1 / t = 1 / a ↔ t = a / 1 := by
+  simp
+
 /-! ### Refusals -/
 
 /-- The unknown inside a function is refused, with the atom that holds it. -/
@@ -710,6 +735,46 @@ Conditions: -4 ≥ 0
 /--
 info: #cas [solve t]
 Domain: t ∈ ℝ, b ∈ ℝ
+Input (equation with the parameter b): (t / t = b)
+Output (equivalent real solution predicate under the conditions): t = 0
+Conditions: t ≠ 0; b - 1 ≠ 0
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  where the conditions hold
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (b : ℝ), b - 1 ≠ 0 → ∀ (t : ℝ), t ≠ 0 → (t / t = b ↔ t = 0)
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (t / t = b)
+
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, a ∈ ℝ
+Input (equation with the parameter a): (1 / t = 1 / a)
+Output (equivalent real solution predicate under the conditions): t = a/1
+Conditions: a ≠ 0
+
+[CAS.Command.details] More details
+  Guarantee: the input and output are equivalent for every real value of t and of the parameters
+  where the conditions hold
+  [CAS.explanation] Proof evidence
+    [CAS.explanation.checkedEvidence] Checked proof steps
+      [CAS.explanation.checkedStep] Solutions for every value of the parameters
+        Proposition: ∀ (a : ℝ), a ≠ 0 → ∀ (t : ℝ), 1 / t = 1 / a ↔ t = a / 1
+        Validation: proof term checked by the kernel against this proposition
+        Theorem: CAS.Command.iff_of_isolate
+-/
+#guard_msgs (info, whitespace := lax, substring := true) in
+#cas [solve t] (1 / t = 1 / a)
+
+/--
+info: #cas [solve t]
+Domain: t ∈ ℝ, b ∈ ℝ
 Input (equation with the parameter b): ((1 / t^2)^2 = b)
 Output (equivalent real solution predicate under the conditions):
 t = 1/2*sqrt(4*1/(1/2*sqrt(4*b))) ∨ t = -1/2*sqrt(4*1/(1/2*sqrt(4*b)))
@@ -752,7 +817,8 @@ error: solve: t occurs inside sin, which solve does not invert; with numbers for
 #cas [solve t] (sin (a * t) = b)
 
 /--
-error: solve: t cancels out of the equation, so whether it holds depends only on the parameters
+error: solve: t cancels out of the equation once its fractions are cleared, so there is no
+equation in t left to solve
 -/
 #guard_msgs (error, whitespace := lax) in
 #cas [solve t] (a * (t + 1) = a * t + b)

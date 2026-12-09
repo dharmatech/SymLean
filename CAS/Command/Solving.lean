@@ -238,23 +238,26 @@ polynomial with coefficient list `a` in the rational interval `(lo, hi)` of widt
 root `ρ0`, `ρ1`, … with its interval (`CAS.Polynomial.RealRoot.solve_of_solveCheck`).
 
 When the equation names symbols besides `x`, they are parameters, and the report proves
-`∀ p₁ … pₘ : ℝ, P₁ → … → Pⱼ → ∀ x : ℝ, lhs = rhs ↔ x = r₁ ∨ … ∨ x = rₙ` for the printed roots
-`rᵢ`, under the conditions `Pᵢ` that its `Conditions` line prints, each `c ≠ 0` or `0 ≤ c`
-(`CAS.Command.iff_of_isolate`).
+`∀ p₁ … pₘ : ℝ, P₁ → … → Pⱼ → ∀ x : ℝ, X₁ → … → Xₖ → (lhs = rhs ↔ x = r₁ ∨ … ∨ x = rₙ)` for
+the printed roots `rᵢ`, under the conditions `Pᵢ` without `x` and `Xᵢ` with `x`, each `c ≠ 0` or
+`0 ≤ c` (`CAS.Command.iff_of_isolate`). The `Conditions` line prints them in an equivalent form,
+which can be simpler: `a > 0` for `√a ≠ 0`.
 
 ## Conditions and limits
 Without parameters, `lhs` and `rhs` are polynomials with rational coefficients in `x`, of any
 degree; an equation whose root certificate needs more than 1,024 cells is refused. A multiple root
 is listed once. With parameters, the equation has degree 1 or 2 in `x`, or in the inverse of the
-one divisor that holds `x`, and `x` occurs inside no function. Its conditions are those the
-equivalence needs under Lean's division, where `1 / 0 = 0`: `1 / x = b` gives `x = 1 / b` with
-none. A divisor that holds `x` and is not solved for as a whole, as in `x + 1 / x = b`, keeps the
-condition `x ≠ 0`, stated after `∀ x`. For several unknowns, `#cas [solve x, y, …] (e₁ ∧ … ∧ eₘ)`
-solves linear systems with rational coefficients by exact elimination, square linear systems whose
-coefficients are polynomials in one parameter by the cases of the parameter, and polynomial
-systems with finitely many complex solutions through a lexicographic Gröbner basis and the
-certified real roots of its eliminant; the theorem `∀ x y … : ℝ, e₁ ∧ … ∧ eₘ ↔ S` lists the
-real solutions `S`.
+one divisor that holds `x`, and `x` occurs inside no function. Its conditions are meant to be
+only those the equivalence needs under Lean's division, where `1 / 0 = 0`: `1 / x = b` gives
+`x = 1 / b` with none. A divisor of the parameters keeps its own condition, which can be more
+than needed: `1 / x = 1 / a` gives `x = a / 1` under `a ≠ 0`. A divisor that holds `x` and is not
+solved for as a whole, as in `x + 1 / x = b`, keeps the condition `x ≠ 0`, stated after `∀ x`,
+and a root can fail it: `x / x = b` gives `x = 0` under `x ≠ 0`. For several unknowns,
+`#cas [solve x, y, …] (e₁ ∧ … ∧ eₘ)` solves linear systems with rational coefficients by exact
+elimination, square linear systems whose coefficients are polynomials in one parameter by the cases
+of the parameter, and polynomial systems with finitely many complex solutions through a
+lexicographic Gröbner basis and the certified real roots of its eliminant; the theorem
+`∀ x y … : ℝ, e₁ ∧ … ∧ eₘ ↔ S` lists the real solutions `S`.
 
 ## Options
 With parameters, under `set_option cas.suggest true` the report also offers the theorem above as

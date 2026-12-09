@@ -21,14 +21,14 @@ tutorials = ["first-hour", "proving"]
 
 Up to degree 2 the roots are written with square roots. From degree 3 on, a rational root is written exactly, and an irrational one as a named algebraic number `ρ0`, `ρ1`, … with an interval of width at most $10^{-8}$ that contains no other root.
 
-When the equation names symbols besides the unknown, they are parameters, and the answer holds where the printed conditions hold. These are only the conditions that the equivalence needs: `a * t = b` gives $t = b/a$ under $a \ne 0$, and `1 / t = b` gives $t = 1/b$ with no condition, since with Lean’s $1/0 = 0$ the equivalence holds at $b = 0$ too.
+When the equation names symbols besides the unknown, they are parameters, and the answer holds where the printed conditions hold. These are meant to be only the conditions that the equivalence needs: `a * t = b` gives $t = b/a$ under $a \ne 0$, and `1 / t = b` gives $t = 1/b$ with no condition, since with Lean’s $1/0 = 0$ the equivalence holds at $b = 0$ too. Possible Issues shows where they are more.
 
 ## Details and Options
 
 - Without parameters, for one unknown the theorem is `∀ x : ℝ, lhs = rhs ↔ P x`, where `P x` is `x = r₁ ∨ … ∨ x = rₖ`, `True` or `False`. A multiple root is listed once.
 - Without parameters, ‹lhs› and ‹rhs› are polynomials in ‹x› alone with rational coefficients, of any degree. From degree 3 on, the search for the real roots works with cells, intervals with no root or exactly one, and an equation that needs more than 1024 cells is refused. An irrational root of an equation of degree 3 or more is `AlgRoot.real a lo hi`, the only root of the polynomial with coefficient list `a` in $(lo, hi)$, and the theorem also states `lo < AlgRoot.real a lo hi < hi`.
 - With parameters, the theorem is `∀ p₁ … pₘ : ℝ, P₁ → … → Pⱼ → ∀ t : ℝ, T₁ → … → Tₖ → (lhs = rhs ↔ t = r₁ ∨ … ∨ t = rₙ)` about the terms as typed, where `p₁ … pₘ` are the parameters, `P₁ … Pⱼ` the conditions without ‹t› and `T₁ … Tₖ` those with it. The equation has degree 1 or 2 in ‹t›, or in the inverse of the one divisor that holds ‹t›, as in `1 / (t - 1) = b`, and ‹t› occurs inside no function. Degree 3 or more is refused. The roots come from `isolate`, a function that programs can call, with its theorem `isolate_sound` (under Applications).
-- Each condition is `c ≠ 0` or `0 ≤ c`, printed as `c ≥ 0`. They are only those that the equivalence needs under Lean’s division, where $1/0 = 0$, and one that can never fail, such as $a^2 + 1 \ne 0$, is dropped. A condition that mentions ‹t›, from a divisor that holds ‹t›, is stated after `∀ t`. The answer is generic: it makes no case split on the parameters, such as $a = 0$ in `a * t = b`, while a linear system with one parameter is solved by cases (under Scope). Possible Issues shows where a condition is more than the equivalence needs, where the conditions never hold, and a double root listed twice.
+- Each condition of the theorem is `c ≠ 0` or `0 ≤ c`. The Conditions line prints it in an equivalent form, which can be simpler: `c ≥ 0`, a factor that is always positive left out, or `a > 0` for $\sqrt{a} \ne 0$. They are meant to be only those that the equivalence needs under Lean’s division, where $1/0 = 0$, and one that can never fail, such as $a^2 + 1 \ne 0$, is dropped. A condition that mentions ‹t›, from a divisor that holds ‹t›, is stated after `∀ t`, and then the roots are exactly the solutions among the values of ‹t› that meet it. The answer is generic: it makes no case split on the parameters, such as $a = 0$ in `a * t = b`, while a linear system with one parameter is solved by cases (under Scope). Possible Issues shows where a condition is more than the equivalence needs, a root that a condition on ‹t› excludes, where the conditions never hold, and a double root listed twice.
 - A system is a conjunction of equations, with two or more unknowns in brackets, and the theorem is `∀ x y … : ℝ, e₁ ∧ … ∧ eₘ ↔ S` for the printed solutions `S`.
 - A linear system with rational coefficients is solved by exact elimination, with free parameters when it has infinitely many solutions.
 - A square linear system whose coefficients are polynomials in one parameter is solved by the cases of the parameter. Its theorem covers every real value of the parameter when the determinant is constant or splits into rational linear factors. Otherwise the real roots of the remaining factor of the determinant are not treated, and the report says so. A system whose determinant vanishes for every value of the parameter is refused.
@@ -240,10 +240,26 @@ Here the conditions on $t$ are needed. At $b = 1$, $t = 0$ solves the equation u
 
 ---
 
+A root can be one that a condition on $t$ excludes. Here the only root is $t = 0$, under $t \ne 0$, so the theorem says that there is no solution where $b \ne 1$, and nothing about $b = 1$, where every $t \ne 0$ is one:
+
+```lean
+#cas [solve t] (t / t = b)
+```
+
+---
+
 A condition can come from how the root is written. The lens equation solved for $i$ needs $f \ne 0$ and $o \ne 0$ for this root, while the root $1/(1/f - 1/o)$ would need neither:
 
 ```lean
 #cas [solve i] (1 / f = 1 / o + 1 / i)
+```
+
+---
+
+A divisor made only of parameters keeps its own condition, as when the equation is cleared of fractions. Here $a \ne 0$ is not needed, since $1/t = 1/a$ exactly when $t = a$, for all real $t$ and $a$:
+
+```lean
+#cas [solve t] (1 / t = 1 / a)
 ```
 
 ---
@@ -312,7 +328,7 @@ With parameters, the unknown inside a function is refused, and the message names
 
 ---
 
-When the unknown cancels out, whether the equation holds depends only on the parameters:
+When the unknown cancels out of the equation cleared of fractions, there is no equation in it left to solve:
 
 ```lean error
 #cas [solve t] (a * (t + 1) = a * t + b)

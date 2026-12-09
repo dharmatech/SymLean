@@ -17,15 +17,17 @@ public meta import CAS.ClosedForm.Isolate
 `#cas [solve t] (lhs = rhs)`, for an equation that names symbols besides `t`, solves it for `t`
 with the other symbols as parameters, by `isolate` of `CAS/ClosedForm/Isolate.lean`: an equation
 of degree 1 or 2 in `t`, or in the inverse of the one divisor that holds `t`. The report gives
-the roots and the conditions under which they are exactly the solutions, and proves
+the roots and the conditions under which, among the values of `t` that meet the conditions on `t`,
+they are exactly the solutions, and proves
 
 `∀ p₁ … pₘ : ℝ, P₁ → … → Pⱼ → ∀ t : ℝ, T₁ → … → Tₖ → (lhs = rhs ↔ t = r₁ ∨ … ∨ t = rₙ)`
 
 about the terms as typed: `p₁ … pₘ` are the parameters, `P₁ … Pⱼ` the conditions that do not
 mention `t` and `T₁ … Tₖ` those that do, each `c ≠ 0` or `0 ≤ c`, and `r₁ … rₙ` the roots. A
 condition mentions `t` only when a divisor that holds `t` is not solved for as a whole, as in
-`t + 1 / t = b`. A refusal names `t` and says why (`Isolate.Refusal`): degree 3 or more, `t`
-inside a function, `t` cancelling out of the equation, or `t` absent from it.
+`t + 1 / t = b`, and a root can then fail it: `t / t = b` gives `t = 0` under `t ≠ 0`. A refusal
+names `t` and says why (`Isolate.Refusal`): degree 3 or more, `t` inside a function, `t` cancelling
+out of the equation, or `t` absent from it.
 
 ## Main definitions
 
@@ -173,8 +175,8 @@ def refusalMessage (reified : ReifiedExpr) (t : Name) (x : Fin reified.names.len
         certified root in an interval"
   | .degree d => s!"solve: the equation has degree {d} in {renderName t}; with parameters, solve \
       takes degree 1 or 2"
-  | .cancels => s!"solve: {renderName t} cancels out of the equation, so whether it holds \
-      depends only on the parameters"
+  | .cancels => s!"solve: {renderName t} cancels out of the equation once its fractions are \
+      cleared, so there is no equation in {renderName t} left to solve"
   | reason@.internal => s!"solve: {reason.message}"
 
 /-- The values `[e₁, …, eₖ]` of the disjunction `t = e₁ ∨ … ∨ t = eₖ` of `count` equations. -/

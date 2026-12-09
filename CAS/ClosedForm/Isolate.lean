@@ -18,7 +18,8 @@ public import CAS.Polynomial.Sparse.CoefficientIn
 or 2 in `x`, every other symbol a parameter. It returns the roots, which do not mention `x`, and
 the conditions they need: expressions that must be nonzero and expressions that must be
 nonnegative. `isolate_sound` proves that wherever the conditions hold, the equation holds exactly
-when `x` is one of the roots, so the roots are all the solutions and nothing else. Division is
+when `x` is one of the roots. So, among the values of `x` that meet the conditions that mention
+`x`, the roots are all the solutions and nothing else. Division is
 Mathlib's, with `1 / 0 = 0`, and the conditions are meant to be only those that this equivalence
 needs: `1 / x = b` gives `x = 1 / b` with none, since that equivalence holds for all real `x` and
 `b`.
@@ -56,18 +57,23 @@ On both routes a nonzero condition that `AutomaticSign.nonzero` proves, such as 
 and a nonnegative one that `AutomaticSign.nonnegative` proves are dropped. A condition on the
 parameters can also be needed only because of how a root is written: `1 / f = 1 / o + 1 / i`
 gives `i = f * o / (o - f)` under `f ≠ 0` and `o ≠ 0`, which this root needs, while the root
-`1 / (1 / f - 1 / o)` would need none.
+`1 / (1 / f - 1 / o)` would need none. And a divisor made only of parameters records its own
+nonzero condition, as `compile` does for every divisor: `1 / x = 1 / a` gives `x = a / 1` under
+`a ≠ 0`, which is not needed.
 
 An `x` inside a function, as in `sin x`, is refused: inverting a function is not attempted. A
 refusal says why, as an `Isolate.Refusal`: `x` absent, inside a function, of degree 3 or more, or
 cancelling out.
 
-Two limits make answers weaker, never wrong. A double root is returned twice:
+Three limits make answers weaker, never wrong. A double root is returned twice:
 `x ^ 2 - 2 * a * x + a ^ 2 = 0` gives `a + 1 / 2 * √0` and `a - 1 / 2 * √0`. And the conditions
 can be such that they never hold together, so that the theorem is true and says nothing:
 `x ^ 2 + a ^ 2 + 1 = 0` gives two roots under `-4 * a ^ 2 - 4 ≥ 0`, and the conditions of
 `(1 / x ^ 2) ^ 2 = b` hold together only at `b = 0`. An answer of no solution, or a condition for
-each root, would need a case split on the parameters, which is not attempted.
+each root, would need a case split on the parameters, which is not attempted. And a root can
+fail a condition that mentions `x`, so that the theorem says nothing about it: `x / x = b` gives
+`x = 0` under `x ≠ 0` and `b - 1 ≠ 0`, which amounts to no solution, and `x ^ 2 / x = b` gives the
+roots `b` and `0` under `x ≠ 0`.
 
 ## Main definitions
 
@@ -612,8 +618,8 @@ end Isolate
 
 /-- Solve `lhs = rhs` for `x`, the other symbols as parameters, when the equation has degree 1
 or 2 in `x`, or in the inverse of the one divisor that holds `x`: the roots, and the conditions
-under which they are exactly the solutions (`isolate_sound`). A refusal says why there are none
-(`Isolate.Refusal`). -/
+under which they are exactly the solutions among the values of `x` that meet the conditions that
+mention `x` (`isolate_sound`). A refusal says why there are none (`Isolate.Refusal`). -/
 def isolate {ι : Type*} [DecidableEq ι] [Ord ι] (lhs rhs : Verified.Expr ι) (x : ι) :
     Except (Isolate.Refusal ι) (Isolated ι) :=
   match Isolate.search (.sub lhs rhs) x with
