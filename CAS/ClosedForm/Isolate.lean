@@ -7,6 +7,7 @@ Authors: SymLean Team
 module
 
 public import CAS.ClosedForm.Canonical
+public import CAS.Expr.AutomaticSign
 public import CAS.Polynomial.Quadratic
 public import CAS.Polynomial.Sparse.CoefficientIn
 
@@ -17,24 +18,53 @@ public import CAS.Polynomial.Sparse.CoefficientIn
 or 2 in `x`, every other symbol a parameter. It returns the roots, which do not mention `x`, and
 the conditions they need: expressions that must be nonzero and expressions that must be
 nonnegative. `isolate_sound` proves that wherever the conditions hold, the equation holds exactly
-when `x` is one of the roots, so the roots are all the solutions and nothing else.
+when `x` is one of the roots, so the roots are all the solutions and nothing else. Division is
+Mathlib's, with `1 / 0 = 0`, and the conditions are meant to be only those that this equivalence
+needs: `1 / x = b` gives `x = 1 / b` with none, since that equivalence holds for all real `x` and
+`b`.
 
-`lhs - rhs` is compiled over its atom table with `Canonical.compile`, into one numerator over one
-denominator, polynomials with rational coefficients in the atoms (the variables, and subterms
-such as `sin a` or `sqrt u`), with the conditions under which the fraction has the value of
-`lhs - rhs` and its denominator is nonzero. Under them the equation holds exactly when the
-numerator vanishes. The numerator, read with `coefficientIn` as a polynomial in the atom `x`
-with coefficients in the other atoms, gives the roots:
+Both routes below use one solver, `Isolate.solveFor`, which solves `expr = 0` for one atom of its
+rational skeleton: a variable, or a subterm such as `sin a`, `sqrt u` or a real power. `expr` is
+compiled over its atom table with `Canonical.compile`, into one numerator over one denominator,
+polynomials with rational coefficients in the atoms, with the conditions under which the fraction
+has the value of `expr` and its denominator is nonzero. Under them `expr = 0` exactly when the
+numerator vanishes. The numerator, read with `coefficientIn` as a polynomial in the atom `u` with
+coefficients in the other atoms, gives the roots:
 
-* degree 1, `c₁ x + c₀`: `x = -c₀ / c₁`, which needs `c₁ ≠ 0`;
-* degree 2, `c₂ x² + c₁ x + c₀`: `x = (-c₁ ± √(c₁² - 4 c₂ c₀)) / (2 c₂)`, which needs `c₂ ≠ 0` and
+* degree 1, `c₁ u + c₀`: `u = -c₀ / c₁`, which needs `c₁ ≠ 0`;
+* degree 2, `c₂ u² + c₁ u + c₀`: `u = (-c₁ ± √(c₁² - 4 c₂ c₀)) / (2 c₂)`, which needs `c₂ ≠ 0` and
   a nonnegative discriminant (`CAS.Polynomial.quadratic_eq_zero_iff_sqrt`).
 
-An `x` inside an atom, as in `sin x`, is refused: inverting a function is not attempted.
+The inverse route, `Isolate.inverseRoute`, is tried first. It takes the first quotient of
+`lhs - rhs` whose divisor `L` mentions `x`, outermost first, and replaces every quotient `n / L`
+by `n * U`, where `U` stands for `L⁻¹`. When `x` then occurs only inside `U`, it solves for `U`,
+and for each root `r` it solves `L = r⁻¹` for `x`, with `r⁻¹` kept whole. Since `n / L = n * L⁻¹`
+and `L⁻¹ = r ↔ L = r⁻¹` for all reals, neither step records a condition on a divisor:
+`1 / (x - 1) = b` gives `x = 1 / b + 1` with none. The route gives nothing when `x` occurs outside
+`U`, when either step has degree 0 or more than 2, or when one of its conditions mentions `x`.
+
+The polynomial route then solves `lhs - rhs = 0` for the atom `x` itself. Its conditions on a
+divisor can mention `x`, and they are sufficient but not always necessary:
+
+* `x + 1 / x = b` keeps `x ≠ 0`, which is not needed: where `b ^ 2 - 4 ≥ 0`, `x = 0` is neither
+  a solution nor a root;
+* `1 / x + 1 / (x + 1) = b` keeps `x ≠ 0` and `x + 1 ≠ 0`, which are needed here: at `b = 1`,
+  `x = 0` solves the equation but is not a root;
+* `1 / (1 + 1 / x) = b` keeps `x ≠ 0` and `x + 1 ≠ 0`.
+
+On both routes a nonzero condition that `AutomaticSign.nonzero` proves, such as `a ^ 2 + 1 ≠ 0`,
+and a nonnegative one that `AutomaticSign.nonnegative` proves are dropped. A condition on the
+parameters can also be needed only because of how a root is written: `1 / f = 1 / o + 1 / i`
+gives `i = f * o / (o - f)` under `f ≠ 0` and `o ≠ 0`, which this root needs, while the root
+`1 / (1 / f - 1 / o)` would need none.
+
+An `x` inside a function, as in `sin x`, is refused: inverting a function is not attempted.
 
 ## Main definitions
 
 * `Isolated`: roots with their nonzero and nonnegative conditions.
+* `Isolate.solveFor`: solving for one atom of the rational skeleton.
+* `Isolate.inverseRoute`: solving for the inverse of the divisor that holds the unknown.
 * `isolate`: the search, as a function that a program can call.
 
 ## Main results
@@ -44,20 +74,24 @@ An `x` inside an atom, as in `sin x`, is refused: inverting a function is not at
 
 ## Implementation notes
 
+`U` and each `r⁻¹` are written as the real powers `L ^ (-1 : ℝ)` and `r ^ (-1 : ℝ)`
+(`Isolate.inverseAtom`), which `compile` treats as atoms, so that nothing is multiplied through;
+their value is the inverse for every real base, zero included (`Real.rpow_neg_one`). `U` mentions
+`x`, so it never reaches a root or a condition. Each `r ^ (-1 : ℝ)` is replaced at the end by the
+reciprocal of `r` (`Isolate.unmark`), `q / p` when `r` is `p / q`, which needs no condition
+(`inv_div`). A real power with exponent `-1` of the input that reaches a root or a condition of
+this route is replaced in the same way, with the same value.
+
 The roots and the discriminant are put through `canonicalForm`, and the conditions it records are
 kept among the nonzero conditions, so that the theorem speaks about the expressions returned. The
 presentation-only `Expr.displayNormalForm` is left to the caller's display, since no theorem
 relates its output to its input.
 
 The search proposes and a check decides where a proof would cost more than the check: the atom
-table is asked for the position of `x` and the entry found is compared with `x`, and the roots are
-checked not to mention `x` before they are returned. Neither check fails on the outputs of the
-search, but the theorems need no property of `List.finIdxOf?` or of `canonicalForm` to hold.
-
-The conditions of the compilation (a divisor of a sum is nonzero) can mention `x`: `1 / x = b`
-records `x ≠ 0`. Such a condition is sufficient but not always necessary, since with Lean's total
-division `1 / x = b ↔ x = 1 / b` for all real `x` and `b`, and a statement over every `x` must
-then keep it as a hypothesis on `x`.
+table is asked for the position of the atom solved for and the entry found is compared with it,
+and the roots are checked not to mention `x` before they are returned. Neither check fails on the
+outputs of the search, but the theorems need no property of `List.finIdxOf?` or of
+`canonicalForm` to hold.
 -/
 
 @[expose] public section
@@ -230,44 +264,39 @@ theorem solveIn_sound {ι : Type*} [DecidableEq ι] [Ord ι] (table : List (Veri
     rw [mvPolyVal_eq_of_atMostQuadratic _ i hquad]
     exact quadratic_sound table ρ _ _ _ hnz hnn _
 
-end Isolate
+/-! ### Solving for one atom -/
 
-/-- Solve `lhs = rhs` for `x`, the other symbols as parameters, when the equation has degree 1
-or 2 in `x`: the roots, and the conditions under which they are exactly the solutions
-(`isolate_sound`). An error says why there are none. -/
-def isolate {ι : Type*} [DecidableEq ι] [Ord ι] (lhs rhs : Verified.Expr ι) (x : ι) :
+/-- Solve `expr = 0` for the atom `target` of its rational skeleton, when `x` occurs in no other
+atom: the roots of the compiled numerator in `target`, with the conditions of the compilation and
+of the roots. The messages speak of `target` as the unknown, as for `x` itself. -/
+def solveFor {ι : Type*} [DecidableEq ι] [Ord ι] (expr target : Verified.Expr ι) (x : ι) :
     Except String (Isolated ι) :=
-  let expr : Verified.Expr ι := .sub lhs rhs
   let table := atoms expr
-  if table.any fun atom ↦ atom.containsVar x && decide (atom ≠ .var x) then
+  if table.any fun atom ↦ atom.containsVar x && decide (atom ≠ target) then
     .error "the unknown occurs inside a function, which isolate does not invert"
   else
-    match table.finIdxOf? (.var x) with
+    match table.finIdxOf? target with
     | none => .error "the unknown does not occur in the equation"
     | some i =>
-        if table.get i = .var x then
+        if table.get i = target then
           let fraction := compile table expr
           let num :=
-            if Isolate.leadingNegative i fraction.num then mvSub [] fraction.num
-            else fraction.num
-          match Isolate.solveIn table i num with
+            if leadingNegative i fraction.num then mvSub [] fraction.num else fraction.num
+          match solveIn table i num with
           | .error message => .error message
           | .ok solved =>
-              let result : Isolated ι :=
-                { solved with
-                  nonzero := cleanSide (fraction.nonzero ++ fraction.divisors ++ solved.nonzero) }
-              if result.roots.all fun root ↦ !root.containsVar x then .ok result
-              else .error "a root mentions the unknown"
+              .ok { solved with
+                nonzero := cleanSide (fraction.nonzero ++ fraction.divisors ++ solved.nonzero) }
         else
           .error "the atom table does not have the unknown where it was found"
 
-/-- Where the nonzero and nonnegative conditions of `isolate` hold, `lhs = rhs` holds exactly when
-`x` is one of the roots. -/
-theorem isolate_sound {ι : Type*} [DecidableEq ι] [Ord ι] {lhs rhs : Verified.Expr ι} {x : ι}
-    {r : Isolated ι} (h : isolate lhs rhs x = .ok r) (ρ : ι → ℝ)
+/-- Where the conditions of `solveFor` hold, `expr = 0` exactly when `target` is one of the
+roots. -/
+theorem solveFor_sound {ι : Type*} [DecidableEq ι] [Ord ι] {expr target : Verified.Expr ι}
+    {x : ι} {r : Isolated ι} (h : solveFor expr target x = .ok r) (ρ : ι → ℝ)
     (hnz : SideHolds ρ r.nonzero) (hnn : ∀ c ∈ r.nonneg, 0 ≤ c.eval ρ) :
-    lhs.eval ρ = rhs.eval ρ ↔ ∃ root ∈ r.roots, ρ x = root.eval ρ := by
-  dsimp only [isolate] at h
+    expr.eval ρ = 0 ↔ ∃ root ∈ r.roots, target.eval ρ = root.eval ρ := by
+  dsimp only [solveFor] at h
   split at h
   · cases h
   split at h
@@ -280,40 +309,296 @@ theorem isolate_sound {ι : Type*} [DecidableEq ι] [Ord ι] {lhs rhs : Verified
   split at h
   · cases h
   rename_i solved hsolved
-  split at h
-  swap
-  · cases h
   cases h
   have hside := sideHolds_of_cleanSide hnz
-  have hvalue := eval_compile _ ρ (nodup_atoms _) (.sub lhs rhs) (fun _ h ↦ mem_atoms h)
+  have hvalue := eval_compile _ ρ (nodup_atoms _) expr (fun _ h ↦ mem_atoms h)
     hside.append_left.append_left
-  have hden := den_ne_zero_of_compile _ ρ (.sub lhs rhs) hside.append_left.append_right
-  have hcore := Isolate.solveIn_sound _ i _ hsolved ρ hside.append_right hnn
-  have hx : (atomPoint (atoms (.sub lhs rhs)) ρ).ofLp i = ρ x := by
-    change ((atoms (.sub lhs rhs)).get i).eval ρ = ρ x
+  have hden := den_ne_zero_of_compile _ ρ expr hside.append_left.append_right
+  have hcore := solveIn_sound _ i _ hsolved ρ hside.append_right hnn
+  have hx : (atomPoint (atoms expr) ρ).ofLp i = target.eval ρ := by
+    change ((atoms expr).get i).eval ρ = target.eval ρ
     rw [hget]
-    rfl
   rw [hx] at hcore
-  rw [← hcore, ← sub_eq_zero]
-  change (Verified.Expr.sub lhs rhs).eval ρ = 0 ↔ _
-  rw [← hvalue, div_eq_zero_iff, or_iff_left hden]
+  rw [← hcore, ← hvalue, div_eq_zero_iff, or_iff_left hden]
   split
   · rw [mvPolyVal_sub]
     simp [mvPolyVal]
   · rfl
+
+/-! ### The inverse route -/
+
+/-- `base ^ (-1 : ℝ)`, an atom of the rational skeleton whose value is the inverse of `base`. -/
+def inverseAtom {ι : Type*} (base : Verified.Expr ι) : Verified.Expr ι :=
+  .rpow base (.int (-1))
+
+/-- `inverseAtom base` has the value `base⁻¹`, for every real `base`, zero included. -/
+theorem eval_inverseAtom {ι : Type*} (ρ : ι → ℝ) (base : Verified.Expr ι) :
+    (inverseAtom base).eval ρ = (base.eval ρ)⁻¹ := by
+  simp [inverseAtom, Real.rpow_neg_one]
+
+/-- The divisor of the first quotient of the rational skeleton that mentions `x`, the outermost
+first and then from left to right. -/
+def divisorWith {ι : Type*} [DecidableEq ι] (x : ι) :
+    Verified.Expr ι → Option (Verified.Expr ι)
+  | .add a b | .sub a b | .mul a b => (divisorWith x a).or (divisorWith x b)
+  | .div a b => if b.containsVar x then some b else divisorWith x a
+  | .neg a | .pow a _ => divisorWith x a
+  | _ => none
+
+/-- Replace every quotient `a / L` of the rational skeleton by `a * U`. -/
+def replaceInverse {ι : Type*} [DecidableEq ι] (L U : Verified.Expr ι) :
+    Verified.Expr ι → Verified.Expr ι
+  | .add a b => .add (replaceInverse L U a) (replaceInverse L U b)
+  | .sub a b => .sub (replaceInverse L U a) (replaceInverse L U b)
+  | .mul a b => .mul (replaceInverse L U a) (replaceInverse L U b)
+  | .div a b =>
+      if b = L then .mul (replaceInverse L U a) U
+      else .div (replaceInverse L U a) (replaceInverse L U b)
+  | .neg a => .neg (replaceInverse L U a)
+  | .pow a k => .pow (replaceInverse L U a) k
+  | other => other
+
+/-- Where `U` has the value `L⁻¹`, replacing the quotients by `L` keeps the value. -/
+theorem eval_replaceInverse {ι : Type*} [DecidableEq ι] (ρ : ι → ℝ) (L U : Verified.Expr ι)
+    (hU : U.eval ρ = (L.eval ρ)⁻¹) (expr : Verified.Expr ι) :
+    (replaceInverse L U expr).eval ρ = expr.eval ρ := by
+  induction expr with
+  | add a b iha ihb | sub a b iha ihb | mul a b iha ihb =>
+      simp only [replaceInverse, eval, iha, ihb]
+  | div a b iha ihb =>
+      simp only [replaceInverse]
+      split
+      · subst b
+        simp only [eval, iha, hU, div_eq_mul_inv]
+      · simp only [eval, iha, ihb]
+  | neg a ih | pow a k ih => simp only [replaceInverse, eval, ih]
+  | _ => rfl
+
+/-- The reciprocal of an expression, without condition: `b / a` for `a / b`, `0` for `0`, and
+`1 / expr` otherwise. -/
+def reciprocal {ι : Type*} : Verified.Expr ι → Verified.Expr ι
+  | .div a b => .div b a
+  | .nat 0 => .nat 0
+  | other => .div (.nat 1) other
+
+/-- `reciprocal expr` has the value `expr⁻¹`. -/
+theorem eval_reciprocal {ι : Type*} (ρ : ι → ℝ) (expr : Verified.Expr ι) :
+    (reciprocal expr).eval ρ = (expr.eval ρ)⁻¹ := by
+  unfold reciprocal
+  split <;> simp [eval, inv_div]
+
+/-- Replace each real power with exponent `-1`, `inverseAtom a`, by `reciprocal a`. -/
+def unmark {ι : Type*} [DecidableEq ι] : Verified.Expr ι → Verified.Expr ι
+  | .add a b => .add (unmark a) (unmark b)
+  | .sub a b => .sub (unmark a) (unmark b)
+  | .mul a b => .mul (unmark a) (unmark b)
+  | .div a b => .div (unmark a) (unmark b)
+  | .neg a => .neg (unmark a)
+  | .pow a k => .pow (unmark a) k
+  | .sin a => .sin (unmark a)
+  | .cos a => .cos (unmark a)
+  | .atan a => .atan (unmark a)
+  | .asin a => .asin (unmark a)
+  | .acos a => .acos (unmark a)
+  | .exp a => .exp (unmark a)
+  | .log a => .log (unmark a)
+  | .sqrt a => .sqrt (unmark a)
+  | .rpow a b => if b = .int (-1) then reciprocal (unmark a) else .rpow (unmark a) (unmark b)
+  | other => other
+
+/-- `unmark` keeps the value. -/
+theorem eval_unmark {ι : Type*} [DecidableEq ι] (ρ : ι → ℝ) (expr : Verified.Expr ι) :
+    (unmark expr).eval ρ = expr.eval ρ := by
+  induction expr with
+  | add a b iha ihb | sub a b iha ihb | mul a b iha ihb | div a b iha ihb =>
+      simp only [unmark, eval, iha, ihb]
+  | neg a ih | pow a k ih | sin a ih | cos a ih | atan a ih | asin a ih | acos a ih | exp a ih
+  | log a ih | sqrt a ih => simp only [unmark, eval, ih]
+  | rpow a b iha ihb =>
+      simp only [unmark]
+      split
+      · subst b
+        rw [eval_reciprocal, iha]
+        simp [Real.rpow_neg_one]
+      · simp only [eval, iha, ihb]
+  | _ => rfl
+
+/-- The second step of the inverse route: solve `L = r⁻¹` for `x`, with `r⁻¹` kept whole as an
+atom, for each `r` of the list; nothing if one of them fails. -/
+def stageTwo {ι : Type*} [DecidableEq ι] [Ord ι] (L : Verified.Expr ι) (x : ι) :
+    List (Verified.Expr ι) → Option (Isolated ι)
+  | [] => some ⟨[], [], []⟩
+  | r :: rest =>
+      match solveFor (.sub L (inverseAtom r)) (.var x) x, stageTwo L x rest with
+      | .ok first, some others =>
+          some ⟨first.roots ++ others.roots, first.nonzero ++ others.nonzero,
+            first.nonneg ++ others.nonneg⟩
+      | _, _ => none
+
+/-- Where the conditions of `stageTwo` hold, `L = r⁻¹` for some `r` of the list exactly when `x`
+is one of the roots. -/
+theorem stageTwo_sound {ι : Type*} [DecidableEq ι] [Ord ι] {L : Verified.Expr ι} {x : ι}
+    (ρ : ι → ℝ) {inverses : List (Verified.Expr ι)} {r : Isolated ι}
+    (h : stageTwo L x inverses = some r) (hnz : SideHolds ρ r.nonzero)
+    (hnn : ∀ c ∈ r.nonneg, 0 ≤ c.eval ρ) :
+    (∃ c ∈ inverses, L.eval ρ = (c.eval ρ)⁻¹) ↔ ∃ root ∈ r.roots, ρ x = root.eval ρ := by
+  induction inverses generalizing r with
+  | nil =>
+      simp only [stageTwo, Option.some.injEq] at h
+      subst h
+      simp
+  | cons c rest ih =>
+      simp only [stageTwo] at h
+      split at h
+      · rename_i first others hfirst hothers
+        cases h
+        have h₁ := solveFor_sound hfirst ρ hnz.append_left
+          fun d hd ↦ hnn d (List.mem_append_left _ hd)
+        have h₂ := ih hothers hnz.append_right fun d hd ↦ hnn d (List.mem_append_right _ hd)
+        simp only [eval, eval_inverseAtom, sub_eq_zero] at h₁
+        simp only [List.mem_cons, or_and_right, exists_or, exists_eq_left, List.mem_append, h₁,
+          h₂]
+      · cases h
+
+/-- The inverse route: when every occurrence of `x` in `expr` lies in quotients by one divisor
+`L`, solve for `L⁻¹`, then solve `L = r⁻¹` for `x` for each root `r`. Nothing when `x` occurs
+elsewhere, when a step fails, or when a condition mentions `x`. -/
+def inverseRoute {ι : Type*} [DecidableEq ι] [Ord ι] (expr : Verified.Expr ι) (x : ι) :
+    Option (Isolated ι) :=
+  match divisorWith x expr with
+  | none => none
+  | some L =>
+      match solveFor (replaceInverse L (inverseAtom L) expr) (inverseAtom L) x with
+      | .error _ => none
+      | .ok first =>
+          match stageTwo L x first.roots with
+          | none => none
+          | some second =>
+              let result : Isolated ι :=
+                { roots := second.roots.map unmark
+                  nonzero := cleanSide ((first.nonzero ++ second.nonzero).map unmark)
+                  nonneg := (first.nonneg ++ second.nonneg).map unmark }
+              if (result.nonzero ++ result.nonneg).all fun c ↦ !c.containsVar x then
+                some result
+              else none
+
+/-- Where the conditions of the inverse route hold, `expr = 0` exactly when `x` is one of the
+roots. -/
+theorem inverseRoute_sound {ι : Type*} [DecidableEq ι] [Ord ι] {expr : Verified.Expr ι} {x : ι}
+    {r : Isolated ι} (h : inverseRoute expr x = some r) (ρ : ι → ℝ)
+    (hnz : SideHolds ρ r.nonzero) (hnn : ∀ c ∈ r.nonneg, 0 ≤ c.eval ρ) :
+    expr.eval ρ = 0 ↔ ∃ root ∈ r.roots, ρ x = root.eval ρ := by
+  dsimp only [inverseRoute] at h
+  split at h
+  · cases h
+  rename_i L _
+  split at h
+  · cases h
+  rename_i first hfirst
+  split at h
+  · cases h
+  rename_i second hsecond
+  split at h
+  swap
+  · cases h
+  cases h
+  have hnz' : SideHolds ρ (first.nonzero ++ second.nonzero) := fun d hd ↦ by
+    have := sideHolds_of_cleanSide hnz (unmark d) (List.mem_map_of_mem hd)
+    rwa [eval_unmark] at this
+  have hnn' : ∀ c ∈ first.nonneg ++ second.nonneg, 0 ≤ c.eval ρ := fun c hc ↦ by
+    have := hnn (unmark c) (List.mem_map_of_mem hc)
+    rwa [eval_unmark] at this
+  have h₁ := solveFor_sound hfirst ρ hnz'.append_left
+    fun c hc ↦ hnn' c (List.mem_append_left _ hc)
+  have h₂ := stageTwo_sound ρ hsecond hnz'.append_right
+    fun c hc ↦ hnn' c (List.mem_append_right _ hc)
+  rw [eval_replaceInverse ρ L _ (eval_inverseAtom ρ L), eval_inverseAtom] at h₁
+  rw [h₁]
+  simp only [inv_eq_iff_eq_inv, List.mem_map, exists_exists_and_eq_and, eval_unmark]
+  exact h₂
+
+/-! ### Conditions that hold everywhere -/
+
+/-- Drop the nonzero conditions that `AutomaticSign.nonzero` proves and the nonnegative ones that
+`AutomaticSign.nonnegative` proves, such as `a ^ 2 + 1`. -/
+def dropAutomatic {ι : Type*} [DecidableEq ι] (r : Isolated ι) : Isolated ι :=
+  { r with
+    nonzero := r.nonzero.filter fun c ↦ !AutomaticSign.nonzero c
+    nonneg := r.nonneg.filter fun c ↦ !AutomaticSign.nonnegative c }
+
+/-- The nonzero conditions that `dropAutomatic` keeps imply all of them. -/
+theorem sideHolds_of_dropAutomatic {ι : Type*} [DecidableEq ι] {r : Isolated ι} {ρ : ι → ℝ}
+    (h : SideHolds ρ (dropAutomatic r).nonzero) : SideHolds ρ r.nonzero := fun c hc ↦ by
+  by_cases hauto : AutomaticSign.nonzero c = true
+  · exact AutomaticSign.eval_ne_zero_of_nonzero_eq_true ρ c hauto
+  · exact h c (List.mem_filter.mpr ⟨hc, by simpa using hauto⟩)
+
+/-- The nonnegative conditions that `dropAutomatic` keeps imply all of them. -/
+theorem nonneg_of_dropAutomatic {ι : Type*} [DecidableEq ι] {r : Isolated ι} {ρ : ι → ℝ}
+    (h : ∀ c ∈ (dropAutomatic r).nonneg, 0 ≤ c.eval ρ) : ∀ c ∈ r.nonneg, 0 ≤ c.eval ρ :=
+  fun c hc ↦ by
+    by_cases hauto : AutomaticSign.nonnegative c = true
+    · exact AutomaticSign.eval_nonneg_of_nonnegative_eq_true ρ c hauto
+    · exact h c (List.mem_filter.mpr ⟨hc, by simpa using hauto⟩)
+
+/-! ### The search -/
+
+/-- Solve `expr = 0` for `x`: the inverse route where it applies, and the polynomial route, for
+the atom `x`, otherwise. -/
+def search {ι : Type*} [DecidableEq ι] [Ord ι] (expr : Verified.Expr ι) (x : ι) :
+    Except String (Isolated ι) :=
+  match inverseRoute expr x with
+  | some r => .ok r
+  | none => solveFor expr (.var x) x
+
+/-- Where the conditions of `search` hold, `expr = 0` exactly when `x` is one of the roots. -/
+theorem search_sound {ι : Type*} [DecidableEq ι] [Ord ι] {expr : Verified.Expr ι} {x : ι}
+    {r : Isolated ι} (h : search expr x = .ok r) (ρ : ι → ℝ) (hnz : SideHolds ρ r.nonzero)
+    (hnn : ∀ c ∈ r.nonneg, 0 ≤ c.eval ρ) :
+    expr.eval ρ = 0 ↔ ∃ root ∈ r.roots, ρ x = root.eval ρ := by
+  dsimp only [search] at h
+  split at h
+  · cases h
+    exact inverseRoute_sound ‹_› ρ hnz hnn
+  · exact solveFor_sound h ρ hnz hnn
+
+end Isolate
+
+/-- Solve `lhs = rhs` for `x`, the other symbols as parameters, when the equation has degree 1
+or 2 in `x`, or in the inverse of the one divisor that holds `x`: the roots, and the conditions
+under which they are exactly the solutions (`isolate_sound`). An error says why there are none. -/
+def isolate {ι : Type*} [DecidableEq ι] [Ord ι] (lhs rhs : Verified.Expr ι) (x : ι) :
+    Except String (Isolated ι) :=
+  match Isolate.search (.sub lhs rhs) x with
+  | .error message => .error message
+  | .ok found =>
+      let result := Isolate.dropAutomatic found
+      if result.roots.all fun root ↦ !root.containsVar x then .ok result
+      else .error "a root mentions the unknown"
+
+/-- Where the nonzero and nonnegative conditions of `isolate` hold, `lhs = rhs` holds exactly when
+`x` is one of the roots. -/
+theorem isolate_sound {ι : Type*} [DecidableEq ι] [Ord ι] {lhs rhs : Verified.Expr ι} {x : ι}
+    {r : Isolated ι} (h : isolate lhs rhs x = .ok r) (ρ : ι → ℝ)
+    (hnz : SideHolds ρ r.nonzero) (hnn : ∀ c ∈ r.nonneg, 0 ≤ c.eval ρ) :
+    lhs.eval ρ = rhs.eval ρ ↔ ∃ root ∈ r.roots, ρ x = root.eval ρ := by
+  dsimp only [isolate] at h
+  split at h
+  · cases h
+  rename_i found hfound
+  split at h
+  swap
+  · cases h
+  cases h
+  rw [← sub_eq_zero]
+  exact Isolate.search_sound hfound ρ (Isolate.sideHolds_of_dropAutomatic hnz)
+    (Isolate.nonneg_of_dropAutomatic hnn)
 
 /-- The roots of `isolate` do not mention `x`. -/
 theorem isolate_roots {ι : Type*} [DecidableEq ι] [Ord ι] {lhs rhs : Verified.Expr ι} {x : ι}
     {r : Isolated ι} (h : isolate lhs rhs x = .ok r) :
     ∀ root ∈ r.roots, root.containsVar x = false := by
   dsimp only [isolate] at h
-  split at h
-  · cases h
-  split at h
-  · cases h
-  split at h
-  swap
-  · cases h
   split at h
   · cases h
   split at h
